@@ -1,0 +1,6 @@
+{
+  "name": "Layanan Pengukuran Terjadwal BPN",
+  "description": "Dashboard Layanan Pengukuran Terjadwal Kantor Pertanahan (BPN) untuk pengelolaan permohonan pengukuran kadastral.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

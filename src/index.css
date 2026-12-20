@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-size: 14px;
+    color: #0f172a;
+    background-color: #f3f6fa;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body.printing-tanda-terima * {
+    visibility: hidden;
+  }
+
+  body.printing-tanda-terima #tanda-terima-printable,
+  body.printing-tanda-terima #tanda-terima-printable * {
+    visibility: visible;
+  }
+
+  body.printing-tanda-terima #tanda-terima-printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  body.printing-ba-penutupan * {
+    visibility: hidden;
+  }
+
+  body.printing-ba-penutupan #ba-penutupan-printable,
+  body.printing-ba-penutupan #ba-penutupan-printable * {
+    visibility: visible;
+  }
+
+  body.printing-ba-penutupan #ba-penutupan-printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
