@@ -96,7 +96,7 @@ export function DashboardLoketView({
                 </p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
           </button>
 
           <button
@@ -115,7 +115,7 @@ export function DashboardLoketView({
                 </p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
           </button>
 
           <button
@@ -134,7 +134,7 @@ export function DashboardLoketView({
                 </p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
           </button>
 
           <button
@@ -153,7 +153,7 @@ export function DashboardLoketView({
                 </p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
           </button>
 
           <button
@@ -174,7 +174,7 @@ export function DashboardLoketView({
                 </p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
           </button>
         </div>
       </section>
@@ -406,7 +406,7 @@ export function DashboardLoketView({
                 </p>
                 <span
                   className={`font-mono text-lg font-bold tabular-nums shrink-0 ${
-                    count > 0 ? 'text-blue-800' : 'text-slate-400'
+                    count > 0 ? 'text-blue-800' : 'text-slate-600'
                   }`}
                 >
                   {count}

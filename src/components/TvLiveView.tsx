@@ -23,6 +23,7 @@ import {
 import type { TvLiveSnapshot } from '../services/dataService';
 import { DB_STORAGE_KEY } from '../services/localDataService';
 import { formatDateTimeId } from '../utils/formatters';
+import { AtrBpnLogo } from './AtrBpnLogo';
 
 interface TvLiveViewProps {
   isAuthenticated: boolean;
@@ -260,26 +261,7 @@ export function TvLiveView({
       <header className="shrink-0 border-b border-slate-800/90 bg-slate-950/95 px-4 lg:px-5 py-2.5">
         <div className="w-full max-w-[1920px] mx-auto flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <svg
-              viewBox="0 0 40 40"
-              className="w-9 h-9 shrink-0"
-              aria-hidden="true"
-            >
-              <rect x="2" y="2" width="36" height="36" rx="9" fill="#1E40AF" />
-              <path
-                d="M10 14L20 10L30 14V26L20 30L10 26V14Z"
-                stroke="#93C5FD"
-                strokeWidth="1.8"
-                fill="none"
-              />
-              <path
-                d="M20 10V30M10 20H30"
-                stroke="#E2E8F0"
-                strokeWidth="1.5"
-                strokeDasharray="2.5 2.5"
-              />
-              <circle cx="20" cy="20" r="3" fill="#FDE68A" />
-            </svg>
+            <AtrBpnLogo className="w-10 h-10" onDark />
             <div className="min-w-0">
               <div className="flex items-center gap-2 min-w-0">
                 <h1 className="text-base sm:text-lg lg:text-xl font-bold tracking-tight text-white truncate">
@@ -295,7 +277,7 @@ export function TvLiveView({
                   <span>{paused ? 'Dijeda' : 'LIVE'}</span>
                 </span>
               </div>
-              <p className="text-xs text-slate-400 truncate">
+              <p className="text-xs text-slate-300 truncate">
                 Kementerian ATR / BPN · Kantor Pertanahan · Pantauan Layanan Langsung
               </p>
             </div>
@@ -306,7 +288,7 @@ export function TvLiveView({
               <p className="text-lg lg:text-xl font-bold font-mono tabular-nums text-white leading-none">
                 {formattedClock} WIB
               </p>
-              <p className="text-[11px] text-slate-400 mt-0.5 whitespace-nowrap">
+              <p className="text-[11px] text-slate-300 mt-0.5 whitespace-nowrap">
                 {formattedToday}
               </p>
             </div>
@@ -383,7 +365,7 @@ export function TvLiveView({
               <p className="text-xs font-semibold text-slate-300 truncate">
                 Berkas Aktif Diproses
               </p>
-              <p className="text-[11px] text-slate-400 truncate">
+              <p className="text-[11px] text-slate-300 truncate">
                 Masuk hingga siap ambil
               </p>
             </div>
@@ -397,7 +379,7 @@ export function TvLiveView({
               <p className="text-xs font-semibold text-blue-200 truncate">
                 Jadwal Ukur Hari Ini
               </p>
-              <p className="text-[11px] text-slate-400 truncate">
+              <p className="text-[11px] text-slate-300 truncate">
                 Siap diukur: {board.kpis.siapDiukurCount} berkas
               </p>
             </div>
@@ -411,7 +393,7 @@ export function TvLiveView({
               <p className="text-xs font-semibold text-purple-200 truncate">
                 Sedang Diolah / Diperiksa
               </p>
-              <p className="text-[11px] text-slate-400 truncate">
+              <p className="text-[11px] text-slate-300 truncate">
                 Pemetaan &amp; cek gambar ukur
               </p>
             </div>
@@ -447,7 +429,7 @@ export function TvLiveView({
             >
               Alur Berkas Layanan Saat Ini
             </h2>
-            <p className="text-[11px] text-slate-400 tabular-nums shrink-0">
+            <p className="text-[11px] text-slate-300 tabular-nums shrink-0">
               Diperbarui: {formatRelativeTimeId(snapshot.updatedAt)}
             </p>
           </div>
@@ -517,7 +499,7 @@ export function TvLiveView({
                           <p className="text-xs font-semibold text-white truncate">
                             {row.namaPemohon}
                           </p>
-                          <p className="text-[10.5px] text-slate-400 truncate">
+                          <p className="text-[10.5px] text-slate-300 truncate">
                             {row.lokasiSingkat}
                           </p>
                         </li>
@@ -546,7 +528,7 @@ export function TvLiveView({
                 <h2 className="text-sm font-bold text-white truncate">
                   Papan Pantau Berkas &amp; Jadwal Pengukuran
                 </h2>
-                <p className="text-[11px] text-slate-400 truncate">
+                <p className="text-[11px] text-slate-300 truncate">
                   Urutan prioritas: siap diambil, jadwal hari ini, lalu proses berjalan
                 </p>
               </div>
@@ -580,18 +562,18 @@ export function TvLiveView({
             </div>
 
             {loading ? (
-              <div className="flex-1 flex items-center justify-center p-6 text-sm text-slate-400">
+              <div className="flex-1 flex items-center justify-center p-6 text-sm text-slate-300">
                 Memuat data alur berkas...
               </div>
             ) : pagedRows.length === 0 ? (
-              <div className="flex-1 flex items-center justify-center p-6 text-sm text-slate-400">
+              <div className="flex-1 flex items-center justify-center p-6 text-sm text-slate-300">
                 Belum ada berkas aktif untuk ditampilkan.
               </div>
             ) : (
               <div className="flex-1 lg:min-h-0 overflow-x-auto lg:overflow-hidden">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-800 bg-slate-950/60 text-[11px] font-semibold text-slate-400">
+                    <tr className="border-b border-slate-800 bg-slate-950/60 text-[11px] font-semibold text-slate-300">
                       <th className="py-1.5 px-3">Nomor &amp; Pemohon</th>
                       <th className="py-1.5 px-3">Lokasi Bidang</th>
                       <th className="py-1.5 px-3">Tahap Saat Ini</th>
@@ -629,7 +611,7 @@ export function TvLiveView({
                           >
                             {row.statusLabel}
                           </span>
-                          <p className="text-[11px] text-slate-400 mt-0.5 tabular-nums whitespace-nowrap">
+                          <p className="text-[11px] text-slate-300 mt-0.5 tabular-nums whitespace-nowrap">
                             Tahap {row.stepNumber}/{row.stepTotal} · {row.stepLabel}
                           </p>
                         </td>
@@ -639,7 +621,7 @@ export function TvLiveView({
                               ? formatDateTimeId(row.jadwal)
                               : 'Menunggu jadwal'}
                           </p>
-                          <p className="text-[11px] text-slate-400 truncate max-w-[200px] mt-0.5">
+                          <p className="text-[11px] text-slate-300 truncate max-w-[200px] mt-0.5">
                             {row.petugasNama
                               ? `Petugas: ${row.petugasNama}`
                               : row.jenisPetugas === 'KJSB'
@@ -675,7 +657,7 @@ export function TvLiveView({
 
               {board.siapDiambilRows.length === 0 ? (
                 <div className="flex-1 flex items-center justify-center rounded-lg bg-slate-950/40 border border-emerald-900/40 px-3 py-2 text-center">
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-300">
                     Belum ada berkas menunggu diambil saat ini.
                   </p>
                 </div>
@@ -717,7 +699,7 @@ export function TvLiveView({
                   </h2>
                 </div>
                 {board.recentUpdates.length > limits.recentUpdateItems && (
-                  <span className="text-[11px] text-slate-400 tabular-nums shrink-0">
+                  <span className="text-[11px] text-slate-300 tabular-nums shrink-0">
                     {board.recentUpdates.length} aktivitas
                   </span>
                 )}
@@ -725,7 +707,7 @@ export function TvLiveView({
 
               {board.recentUpdates.length === 0 ? (
                 <div className="flex-1 flex items-center justify-center rounded-lg bg-slate-950/40 border border-slate-800/70 px-3 py-2 text-center">
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-300">
                     Belum ada pembaruan aktivitas terbaru.
                   </p>
                 </div>
@@ -740,7 +722,7 @@ export function TvLiveView({
                         <span className="font-mono font-bold text-blue-300 truncate">
                           {log.nomorPermohonan}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-slate-400 tabular-nums shrink-0">
+                        <span className="inline-flex items-center gap-1 text-slate-300 tabular-nums shrink-0">
                           <Clock className="w-3 h-3" aria-hidden="true" />
                           {formatRelativeTimeId(log.kapan)}
                         </span>
@@ -759,7 +741,7 @@ export function TvLiveView({
 
       {/* Bilah Kaki Ringkas */}
       <footer className="shrink-0 border-t border-slate-800/80 bg-slate-950/90 px-4 lg:px-5 py-1.5">
-        <div className="w-full max-w-[1920px] mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+        <div className="w-full max-w-[1920px] mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
           <p className="truncate">
             Layar informasi umum · Otomatis diperbarui setiap 15 detik · Tanpa menampilkan data pribadi pemohon
           </p>

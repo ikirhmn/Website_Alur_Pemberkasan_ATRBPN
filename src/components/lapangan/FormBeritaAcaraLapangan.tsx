@@ -486,7 +486,7 @@ export function FormBeritaAcaraLapangan({
                             type="button"
                             onClick={() => handleRemovePatok(patok.key)}
                             aria-label={`Hapus patok ${patok.idPatok}`}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[38px] text-sm font-semibold text-red-700 hover:bg-red-50 rounded-lg cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] text-sm font-semibold text-red-700 hover:bg-red-50 rounded-lg cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" aria-hidden="true" />
                             <span>Hapus</span>

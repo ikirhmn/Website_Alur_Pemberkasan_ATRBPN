@@ -313,7 +313,7 @@ export function JadwalPengukuranView({
                           <button
                             type="button"
                             onClick={() => onOpenDetail(item.id)}
-                            className="px-3 py-1.5 min-h-[38px] text-sm font-semibold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg cursor-pointer"
+                            className="px-3.5 py-2 min-h-[44px] text-sm font-semibold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg cursor-pointer"
                           >
                             Detail
                           </button>
@@ -321,7 +321,7 @@ export function JadwalPengukuranView({
                             <button
                               type="button"
                               onClick={() => onOpenPenugasan(item.id)}
-                              className="px-3 py-1.5 min-h-[38px] text-sm font-semibold text-white bg-blue-800 hover:bg-blue-900 rounded-lg cursor-pointer"
+                              className="px-3.5 py-2 min-h-[44px] text-sm font-semibold text-white bg-blue-800 hover:bg-blue-900 rounded-lg cursor-pointer"
                             >
                               Tunjuk
                             </button>

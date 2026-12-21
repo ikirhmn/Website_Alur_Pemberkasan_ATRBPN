@@ -90,6 +90,14 @@ test('parseHashRoute mendukung alias tugas-saya, beranda, query id, serta route 
   const legacyPenugasan = parseHashRoute('#/penugasan?id=prm-004');
   assert.equal(legacyPenugasan.key, 'kasi-penugasan');
   assert.equal(legacyPenugasan.permohonanId, 'prm-004');
+
+  const publicTrack = parseHashRoute('#/lacak-publik?nomor=2026%2FBPN-3273%2F001');
+  assert.equal(publicTrack.key, 'lacak-publik');
+  assert.equal(publicTrack.nomor, '2026/BPN-3273/001');
+
+  const publicAlias = parseHashRoute('#/cek-berkas?nomor=2026%2FBPN-3273%2F002');
+  assert.equal(publicAlias.key, 'lacak-publik');
+  assert.equal(publicAlias.nomor, '2026/BPN-3273/002');
 });
 
 test('Route guards tetap melindungi seluruh route sekunder per role', () => {

@@ -40,6 +40,11 @@ import {
   sanitizePermohonanForTvLive,
 } from '../domain/tvLive';
 import {
+  findPermohonanByNomor,
+  sanitizePermohonanForPublicTracking,
+  type PublicTrackingResult,
+} from '../domain/lacakPublik';
+import {
   canUserViewPermohonan,
   ubahStatus as transitionPermohonanStatus,
 } from '../domain/workflow';
@@ -2480,6 +2485,23 @@ export class LocalDataService implements IDataService {
       logs: sanitizeLogsForTvLive(db.logs, 8),
       updatedAt: new Date().toISOString(),
     };
+  }
+
+  async getPublicTrackingByNomor(
+    nomor: string
+  ): Promise<PublicTrackingResult | null> {
+    const db = this.readDb();
+    const matched = findPermohonanByNomor(db.permohonan, nomor);
+    if (!matched) return null;
+    return sanitizePermohonanForPublicTracking(matched, db.logs);
+  }
+
+  async listPublicTrackingSampleNomors(): Promise<string[]> {
+    const db = this.readDb();
+    return [...db.permohonan]
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+      .slice(0, 3)
+      .map((p) => p.nomor);
   }
 }
 

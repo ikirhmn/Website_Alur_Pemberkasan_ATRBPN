@@ -424,7 +424,7 @@ export function AdminUsersView({
                             type="button"
                             onClick={() => openEditModal(u)}
                             aria-label={`Ubah pengguna ${u.nama}`}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[38px] text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg cursor-pointer"
                           >
                             <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Ubah</span>
@@ -435,7 +435,7 @@ export function AdminUsersView({
                             disabled={isSelf}
                             onClick={() => handleToggleAktif(u)}
                             aria-label={`${u.aktif ? 'Nonaktifkan' : 'Aktifkan'} pengguna ${u.nama}`}
-                            className="inline-flex items-center px-3 py-1.5 min-h-[38px] text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg cursor-pointer"
+                            className="inline-flex items-center px-3 py-1.5 min-h-[44px] text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg cursor-pointer"
                           >
                             {u.aktif ? 'Nonaktifkan' : 'Aktifkan'}
                           </button>
@@ -445,7 +445,7 @@ export function AdminUsersView({
                             disabled={isSelf}
                             onClick={() => setDeleteTarget(u)}
                             aria-label={`Hapus pengguna ${u.nama}`}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[38px] text-sm font-medium text-red-700 bg-white border border-red-200 hover:bg-red-50 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] text-sm font-medium text-red-700 bg-white border border-red-200 hover:bg-red-50 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Hapus</span>
@@ -546,7 +546,7 @@ export function AdminUsersView({
                 type="button"
                 onClick={() => setFormModal(null)}
                 aria-label="Tutup modal pengguna"
-                className="p-1.5 text-slate-400 hover:text-slate-700 rounded-md"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -578,7 +578,7 @@ export function AdminUsersView({
                     setFormModal({ ...formModal, nama: e.target.value })
                   }
                   placeholder="Contoh: Andi Wijaya, S.T."
-                  className="w-full px-3 py-2 min-h-[44px] text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full px-3 py-2 min-h-[44px] text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                 />
               </div>
 
@@ -598,7 +598,7 @@ export function AdminUsersView({
                     setFormModal({ ...formModal, email: e.target.value })
                   }
                   placeholder="nama@bpn.go.id"
-                  className="w-full px-3 py-2 min-h-[44px] text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full px-3 py-2 min-h-[44px] text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                 />
               </div>
 
@@ -620,7 +620,7 @@ export function AdminUsersView({
                     setFormModal({ ...formModal, password: e.target.value })
                   }
                   placeholder="Minimal 6 karakter"
-                  className="w-full px-3 py-2 min-h-[44px] text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full px-3 py-2 min-h-[44px] text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                 />
               </div>
 

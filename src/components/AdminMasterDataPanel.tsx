@@ -335,7 +335,7 @@ export function AdminMasterDataPanel({
                 type="button"
                 onClick={() => setModal(null)}
                 aria-label="Tutup modal master data"
-                className="p-1.5 text-slate-400 hover:text-slate-700 rounded-md cursor-pointer"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -365,7 +365,7 @@ export function AdminMasterDataPanel({
                   value={modal.kode}
                   onChange={(e) => setModal({ ...modal, kode: e.target.value })}
                   placeholder={modal.kategori === 'alatUkur' ? 'ALT-05' : 'MTD-05'}
-                  className="w-full px-3 py-2 min-h-[44px] text-sm font-mono uppercase border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full px-3 py-2 min-h-[44px] text-sm font-mono uppercase border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                 />
               </div>
 
@@ -387,7 +387,7 @@ export function AdminMasterDataPanel({
                       ? 'Contoh: Total Station Leica TS07'
                       : 'Contoh: Drone Fotogrametri RTK'
                   }
-                  className="w-full px-3 py-2 min-h-[44px] text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full px-3 py-2 min-h-[44px] text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                 />
               </div>
 
@@ -406,7 +406,7 @@ export function AdminMasterDataPanel({
                     setModal({ ...modal, keterangan: e.target.value })
                   }
                   placeholder="Keterangan spesifikasi atau catatan penggunaan"
-                  className="w-full px-3 py-2 min-h-[44px] text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full px-3 py-2 min-h-[44px] text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                 />
               </div>
 
@@ -418,7 +418,7 @@ export function AdminMasterDataPanel({
                   onChange={(e) =>
                     setModal({ ...modal, aktif: e.target.checked })
                   }
-                  className="w-4 h-4 text-teal-700 border-slate-300 rounded focus:ring-teal-700"
+                  className="w-4 h-4 text-blue-800 border-slate-300 rounded focus:ring-blue-800"
                 />
                 <label
                   htmlFor="master-aktif"

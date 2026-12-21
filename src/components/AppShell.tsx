@@ -31,6 +31,7 @@ import {
   type AppRouteKey,
   type NavItemConfig,
 } from '../routing/routes';
+import { AtrBpnLogo } from './AtrBpnLogo';
 import { NotifikasiBell } from './NotifikasiBell';
 import { OfflineIndicator, PWAInstallButton } from './PWAInstallButton';
 
@@ -142,31 +143,12 @@ export function AppShell({
     <div className="flex flex-col h-full bg-slate-950 text-slate-100">
       <div className="px-5 py-5 border-b border-slate-800/80 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <svg
-            viewBox="0 0 36 36"
-            className="w-9 h-9 shrink-0"
-            aria-hidden="true"
-          >
-            <rect x="2" y="2" width="32" height="32" rx="9" fill="#1E40AF" />
-            <path
-              d="M9 12.5L18 9L27 12.5V23.5L18 27L9 23.5V12.5Z"
-              stroke="#93C5FD"
-              strokeWidth="1.6"
-              fill="none"
-            />
-            <path
-              d="M18 9V27M9 18H27"
-              stroke="#E2E8F0"
-              strokeWidth="1.4"
-              strokeDasharray="2 2"
-            />
-            <circle cx="18" cy="18" r="2.6" fill="#FDE68A" />
-          </svg>
+          <AtrBpnLogo className="w-10 h-10" onDark />
           <div className="min-w-0">
             <p className="text-sm font-bold tracking-tight text-white truncate">
               Pengukuran BPN
             </p>
-            <p className="text-sm text-slate-400 truncate">
+            <p className="text-sm text-slate-300 truncate">
               Kantor Pertanahan
             </p>
           </div>
@@ -221,7 +203,7 @@ export function AppShell({
             <p className="text-sm font-semibold text-white truncate">
               {user.nama}
             </p>
-            <p className="text-sm text-slate-400 truncate">
+            <p className="text-sm text-slate-300 truncate">
               {ROLE_PLAIN_LABELS[user.role]}
             </p>
           </div>
@@ -240,6 +222,12 @@ export function AppShell({
 
   return (
     <div className="min-h-screen bg-[#f3f6fa] text-slate-900 flex">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-blue-800 focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+      >
+        Lewati ke konten utama
+      </a>
       {/* Sidebar Desktop */}
       <aside className="no-print hidden lg:block w-64 shrink-0 border-r border-slate-200">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
@@ -273,11 +261,11 @@ export function AppShell({
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
             <div className="flex items-center gap-2 min-w-0 text-sm sm:text-base">
-              <span className="hidden sm:inline text-slate-500 whitespace-nowrap">
+              <span className="hidden sm:inline text-slate-600 whitespace-nowrap">
                 Layanan Pengukuran
               </span>
               <span
-                className="hidden sm:inline text-slate-300"
+                className="hidden sm:inline text-slate-400"
                 aria-hidden="true"
               >
                 /
@@ -287,7 +275,7 @@ export function AppShell({
           </div>
 
           <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-            <span className="hidden xl:inline text-sm text-slate-500 whitespace-nowrap">
+            <span className="hidden xl:inline text-sm text-slate-600 whitespace-nowrap">
               {todayFormatted}
             </span>
             <span
@@ -318,7 +306,7 @@ export function AppShell({
               <p className="font-semibold text-slate-900 whitespace-nowrap">
                 {user.nama}
               </p>
-              <p className="text-slate-500 whitespace-nowrap">
+              <p className="text-slate-600 whitespace-nowrap">
                 {ROLE_PLAIN_LABELS[user.role]}
               </p>
             </div>
@@ -333,7 +321,11 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto focus:outline-none"
+        >
           {redirectWarning && (
             <div
               role="alert"

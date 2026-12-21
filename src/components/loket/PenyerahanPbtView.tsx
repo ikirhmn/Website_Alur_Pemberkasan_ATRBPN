@@ -364,14 +364,14 @@ export function PenyerahanPbtView({
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-teal-800">Petugas Loket</dt>
+                          <dt className="text-blue-800">Petugas Loket</dt>
                           <dd className="text-slate-900 mt-0.5">
                             {selected.penyerahanPbt.diserahkanOlehNama}
                           </dd>
                         </div>
                         {selected.penyerahanPbt.fileKutipanPbt && (
                           <div>
-                            <dt className="text-teal-800">File Kutipan PBT</dt>
+                            <dt className="text-blue-800">File Kutipan PBT</dt>
                             <dd className="font-semibold text-slate-900 mt-0.5 break-all">
                               {selected.penyerahanPbt.fileKutipanPbt.namaFile}
                             </dd>
@@ -379,7 +379,7 @@ export function PenyerahanPbtView({
                         )}
                         {selected.penyerahanPbt.linkBhumiAtrBpn && (
                           <div className="sm:col-span-2">
-                            <dt className="text-teal-800">
+                            <dt className="text-blue-800">
                               Tautan Bhumi ATR/BPN
                             </dt>
                             <dd className="mt-0.5">
@@ -387,7 +387,7 @@ export function PenyerahanPbtView({
                                 href={selected.penyerahanPbt.linkBhumiAtrBpn}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 font-mono text-teal-900 underline break-all"
+                                className="inline-flex items-center gap-1 font-mono text-blue-900 underline break-all"
                               >
                                 <ExternalLink
                                   className="w-3.5 h-3.5 shrink-0"

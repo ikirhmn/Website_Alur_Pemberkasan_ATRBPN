@@ -7,6 +7,7 @@ import {
   FileBarChart2,
   FileCheck2,
   FileX2,
+  MapPin,
   UserCheck,
 } from 'lucide-react';
 import { computeKasiDashboardStats, getJakartaDateStr } from '../../domain/kasi';
@@ -18,6 +19,7 @@ import type { Permohonan, PublicUser } from '../../domain/types';
 import { formatDateTimeId } from '../../utils/formatters';
 import { StatusBadge } from '../StatusBadge';
 import { TermTooltip } from '../TermTooltip';
+import { OsmSebaranBidangMap } from '../maps/OsmSebaranBidangMap';
 import { PeringatanBadgeList } from './PeringatanBadgeList';
 
 interface DashboardKasiViewProps {
@@ -164,7 +166,7 @@ export function DashboardKasiView({
           </p>
           <p className="text-3xl font-bold font-mono tabular-nums text-blue-800 mt-1.5">
             {stats.jadwalHariIni.length}{' '}
-            <span className="text-lg font-semibold text-slate-400">
+            <span className="text-lg font-semibold text-slate-600">
               / {stats.jadwalMingguIni.length}
             </span>
           </p>
@@ -200,6 +202,30 @@ export function DashboardKasiView({
             <TermTooltip term="Berita acara" /> / <TermTooltip term="Verifikasi" /> lewat batas
           </p>
         </div>
+      </section>
+
+      {/* Peta Sebaran Bidang Pengukuran (Gratis · OpenStreetMap) */}
+      <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4">
+        <div className="border-b border-slate-200 pb-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-blue-800 shrink-0" aria-hidden="true" />
+              <span>Sebaran Bidang Pengukuran</span>
+            </h3>
+            <p className="text-sm text-slate-600 mt-0.5">
+              Klik pin berwarna untuk melihat ringkasan berkas, jadwal ukur, dan membuka detailnya. Peta menggunakan OpenStreetMap &amp; Citra Satelit gratis tanpa API key.
+            </p>
+          </div>
+          <span className="font-mono text-sm font-semibold text-slate-700 tabular-nums whitespace-nowrap shrink-0">
+            {permohonanList.length} berkas
+          </span>
+        </div>
+
+        <OsmSebaranBidangMap
+          permohonanList={permohonanList}
+          petugasOptions={petugasOptions}
+          onOpenPermohonan={(id) => onNavigate(`/permohonan/${id}`)}
+        />
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

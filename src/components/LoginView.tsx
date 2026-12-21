@@ -1,20 +1,19 @@
 import { useState, type FormEvent } from 'react';
-import { Lock, Mail, ArrowRight, Monitor, ShieldAlert } from 'lucide-react';
-import { ROLE_PLAIN_LABELS } from '../domain/statusDisplay';
+import { Lock, Mail, ArrowRight, Monitor, Search, ShieldAlert, ShieldCheck } from 'lucide-react';
 import type { PublicUser } from '../domain/types';
-import type { DemoAccountInfo } from '../services/dataService';
+import { AtrBpnLogo } from './AtrBpnLogo';
 import { TermTooltip } from './TermTooltip';
 
 interface LoginViewProps {
-  demoAccounts: DemoAccountInfo[];
   onLogin: (email: string, password: string) => Promise<PublicUser>;
   onOpenTvLive?: () => void;
+  onOpenLacakPublik?: () => void;
 }
 
 export function LoginView({
-  demoAccounts,
   onLogin,
   onOpenTvLive,
+  onOpenLacakPublik,
 }: LoginViewProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -36,12 +35,6 @@ export function LoginView({
     }
   }
 
-  function fillDemoCredentials(account: DemoAccountInfo) {
-    setEmail(account.email);
-    setPassword(account.password);
-    setError(null);
-  }
-
   return (
     <div className="min-h-screen bg-[#f3f6fa] text-slate-900 flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -49,26 +42,7 @@ export function LoginView({
         <section className="lg:col-span-6 bg-slate-950 text-slate-100 rounded-xl border border-slate-800 p-7 sm:p-9 flex flex-col justify-between gap-8">
           <div className="space-y-6">
             <div className="flex items-center gap-3.5">
-              <svg
-                viewBox="0 0 40 40"
-                className="w-11 h-11 shrink-0"
-                aria-hidden="true"
-              >
-                <rect x="2" y="2" width="36" height="36" rx="9" fill="#1E40AF" />
-                <path
-                  d="M10 14L20 10L30 14V26L20 30L10 26V14Z"
-                  stroke="#93C5FD"
-                  strokeWidth="1.8"
-                  fill="none"
-                />
-                <path
-                  d="M20 10V30M10 20H30"
-                  stroke="#E2E8F0"
-                  strokeWidth="1.5"
-                  strokeDasharray="2.5 2.5"
-                />
-                <circle cx="20" cy="20" r="3" fill="#FDE68A" />
-              </svg>
+              <AtrBpnLogo className="w-12 h-12" onDark />
               <div>
                 <p className="text-sm font-medium text-blue-300">
                   Kementerian ATR / BPN · Kantor Pertanahan
@@ -111,7 +85,7 @@ export function LoginView({
                   <p className="font-semibold text-white">
                     Loket terima, cek berkas &amp; atur jadwal
                   </p>
-                  <p className="text-slate-400">
+                  <p className="text-slate-300">
                     Pemohon menyerahkan berkas fisik ke loket, lalu dijadwalkan ke hari kerja.
                   </p>
                 </div>
@@ -124,7 +98,7 @@ export function LoginView({
                   <p className="font-semibold text-white">
                     Kasi tunjuk petugas &amp; pengukuran lapangan
                   </p>
-                  <p className="text-slate-400">
+                  <p className="text-slate-300">
                     Petugas ukur mengisi berita acara lapangan dan mengunggah gambar hasil ukur.
                   </p>
                 </div>
@@ -137,30 +111,42 @@ export function LoginView({
                   <p className="font-semibold text-white">
                     Periksa gambar &amp; serahkan hasil akhir
                   </p>
-                  <p className="text-slate-400">
+                  <p className="text-slate-300">
                     Setelah gambar lolos pemeriksaan Kasi, loket menyerahkan hasil ke pemohon.
                   </p>
                 </div>
               </li>
             </ol>
 
-            {onOpenTvLive && (
-              <div className="pt-3 border-t border-slate-800/80">
-                <button
-                  type="button"
-                  onClick={onOpenTvLive}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sm font-semibold text-blue-200 hover:text-white transition-colors cursor-pointer"
-                >
-                  <Monitor className="w-4 h-4 text-blue-400" aria-hidden="true" />
-                  <span>Buka Layar TV Live Kantor</span>
-                </button>
+            {(onOpenLacakPublik || onOpenTvLive) && (
+              <div className="pt-3 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {onOpenLacakPublik && (
+                  <button
+                    type="button"
+                    onClick={onOpenLacakPublik}
+                    className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 min-h-[44px] rounded-lg bg-blue-800 hover:bg-blue-700 border border-blue-700 text-sm font-semibold text-white transition-colors cursor-pointer"
+                  >
+                    <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Cek Status Berkas</span>
+                  </button>
+                )}
+                {onOpenTvLive && (
+                  <button
+                    type="button"
+                    onClick={onOpenTvLive}
+                    className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 min-h-[44px] rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sm font-semibold text-blue-200 hover:text-white transition-colors cursor-pointer"
+                  >
+                    <Monitor className="w-4 h-4 text-blue-400 shrink-0" aria-hidden="true" />
+                    <span>TV Live Kantor</span>
+                  </button>
+                )}
               </div>
             )}
           </div>
         </section>
 
-        {/* Panel Kanan: Formulir Masuk + Akun Demo */}
-        <section className="lg:col-span-6 bg-white rounded-xl border border-slate-200 shadow-xs p-7 sm:p-9 flex flex-col justify-between gap-7">
+        {/* Panel Kanan: Formulir Masuk */}
+        <section className="lg:col-span-6 bg-white rounded-xl border border-slate-200 shadow-xs p-7 sm:p-10 flex flex-col justify-center gap-8">
           <div>
             <div className="mb-6">
               <h2 className="text-2xl font-bold text-slate-900">
@@ -194,7 +180,7 @@ export function LoginView({
                 </label>
                 <div className="relative">
                   <Mail
-                    className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                     aria-hidden="true"
                   />
                   <input
@@ -220,7 +206,7 @@ export function LoginView({
                 </label>
                 <div className="relative">
                   <Lock
-                    className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                     aria-hidden="true"
                   />
                   <input
@@ -248,32 +234,16 @@ export function LoginView({
             </form>
           </div>
 
-          <div className="border-t border-slate-200 pt-5 space-y-2.5">
-            <h3 className="text-sm font-semibold text-slate-800">
-              Coba Cepat Akun Demo (Klik untuk isi otomatis)
-            </h3>
-            <div className="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden">
-              {demoAccounts.map((acc) => (
-                <button
-                  key={acc.email}
-                  type="button"
-                  onClick={() => fillDemoCredentials(acc)}
-                  className="w-full text-left px-3.5 py-2.5 bg-slate-50/60 hover:bg-blue-50/60 transition-colors flex items-center justify-between gap-3 min-h-[44px] focus-visible:outline-2 focus-visible:outline-blue-800 cursor-pointer"
-                >
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-900 truncate">
-                      {ROLE_PLAIN_LABELS[acc.role]} · {acc.nama}
-                    </p>
-                    <p className="text-sm font-mono text-slate-600 truncate">
-                      {acc.email} · {acc.password}
-                    </p>
-                  </div>
-                  <span className="text-sm font-semibold text-blue-800 shrink-0 whitespace-nowrap">
-                    Isi akun
-                  </span>
-                </button>
-              ))}
-            </div>
+          <div className="border-t border-slate-200 pt-5 flex items-start gap-2.5 text-sm text-slate-600">
+            <ShieldCheck
+              className="w-5 h-5 text-blue-800 shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
+            <p className="leading-relaxed">
+              Akses khusus petugas Kantor Pertanahan dan mitra KJSB terdaftar.
+              Jika lupa kata sandi atau membutuhkan akun baru, silakan hubungi
+              Admin Kantor Pertanahan.
+            </p>
           </div>
         </section>
       </div>

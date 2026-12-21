@@ -46,7 +46,9 @@ import { DB_STORAGE_KEY, dataService } from './services/localDataService';
 import { AdminUsersView } from './components/AdminUsersView';
 import { AppShell } from './components/AppShell';
 import { AuditLogView } from './components/AuditLogView';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { LacakPermohonanView } from './components/LacakPermohonanView';
+import { LacakPublikView } from './components/LacakPublikView';
 import { LoginView } from './components/LoginView';
 import { PermohonanDetailView } from './components/PermohonanDetailView';
 import { PermohonanListView } from './components/PermohonanListView';
@@ -94,8 +96,6 @@ export default function App() {
   });
   const [dataLoading, setDataLoading] = useState(false);
   const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
-
-  const demoAccounts = useMemo(() => dataService.getDemoAccounts(), []);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -306,6 +306,25 @@ export default function App() {
     window.location.hash = `#${normalized}`;
     setRawHash(`#${normalized}`);
   }
+
+  const handlePublicLookup = useCallback(
+    (nomor: string) => dataService.getPublicTrackingByNomor(nomor),
+    []
+  );
+
+  const handleLoadPublicSamples = useCallback(
+    () => dataService.listPublicTrackingSampleNomors(),
+    []
+  );
+
+  const handleUpdatePublicUrlNomor = useCallback((nomor: string) => {
+    const targetHash = nomor.trim()
+      ? `#/lacak-publik?nomor=${encodeURIComponent(nomor.trim())}`
+      : '#/lacak-publik';
+    if (window.location.hash !== targetHash) {
+      window.history.replaceState(null, '', targetHash);
+    }
+  }, []);
 
   async function refreshPermohonanAndLogs(user: PublicUser) {
     const [permohonan, logs, notifs] = await Promise.all([
@@ -724,22 +743,50 @@ export default function App() {
     );
   }
 
+  if (parsedRawRoute.key === 'lacak-publik') {
+    return (
+      <ErrorBoundary
+        variant="fullscreen"
+        resetKey={parsedRawRoute.nomor ?? 'lacak-publik'}
+        onGoHome={() => navigateTo(currentUser ? '/tugas-saya' : '/masuk')}
+        homeLabel={currentUser ? 'Kembali ke Tugas saya' : 'Kembali ke halaman masuk'}
+      >
+        <LacakPublikView
+          initialNomor={parsedRawRoute.nomor}
+          isAuthenticated={Boolean(currentUser)}
+          onLookup={handlePublicLookup}
+          onLoadSamples={handleLoadPublicSamples}
+          onBack={() => navigateTo(currentUser ? '/tugas-saya' : '/masuk')}
+          onOpenTvLive={() => navigateTo('/tv-live')}
+          onUpdateUrlNomor={handleUpdatePublicUrlNomor}
+        />
+      </ErrorBoundary>
+    );
+  }
+
   if (parsedRawRoute.key === 'tv-live') {
     return (
-      <TvLiveView
-        isAuthenticated={Boolean(currentUser)}
-        onLoadSnapshot={() => dataService.listTvLiveSnapshot()}
-        onBack={() => navigateTo(currentUser ? '/tugas-saya' : '/masuk')}
-      />
+      <ErrorBoundary
+        variant="fullscreen"
+        resetKey="tv-live"
+        onGoHome={() => navigateTo(currentUser ? '/tugas-saya' : '/masuk')}
+        homeLabel={currentUser ? 'Kembali ke Tugas saya' : 'Kembali ke halaman masuk'}
+      >
+        <TvLiveView
+          isAuthenticated={Boolean(currentUser)}
+          onLoadSnapshot={() => dataService.listTvLiveSnapshot()}
+          onBack={() => navigateTo(currentUser ? '/tugas-saya' : '/masuk')}
+        />
+      </ErrorBoundary>
     );
   }
 
   if (!currentUser || !guardedRoute) {
     return (
       <LoginView
-        demoAccounts={demoAccounts}
         onLogin={handleLogin}
         onOpenTvLive={() => navigateTo('/tv-live')}
+        onOpenLacakPublik={() => navigateTo('/lacak-publik')}
       />
     );
   }
@@ -786,6 +833,11 @@ export default function App() {
       onNavigate={navigateTo}
       onLogout={handleLogout}
     >
+      <ErrorBoundary
+        variant="section"
+        resetKey={activeRoute.path}
+        onGoHome={() => navigateTo('/tugas-saya')}
+      >
       {workspaceError && (
         <div
           role="alert"
@@ -1025,6 +1077,7 @@ export default function App() {
           onOpenPermohonan={(id) => navigateTo(`/permohonan/${id}`)}
         />
       )}
+      </ErrorBoundary>
     </AppShell>
   );
 }

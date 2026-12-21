@@ -21,6 +21,8 @@ import { formatKoordinat } from '../../domain/workflow';
 import type { CreatePermohonanInput } from '../../services/dataService';
 import { StatusBadge } from '../StatusBadge';
 import { TermTooltip } from '../TermTooltip';
+import { OsmBidangMapPicker } from '../maps/OsmBidangMapPicker';
+import { formatKoordinatInputValue } from '../maps/leafletHelpers';
 
 interface PermohonanBaruViewProps {
   existingPermohonan: Permohonan[];
@@ -346,7 +348,7 @@ export function PermohonanBaruView({
                   value={namaPemohon}
                   onChange={(e) => setNamaPemohon(e.target.value)}
                   placeholder="Contoh: Ir. Bambang Hermawan"
-                  className="w-full px-3 py-2.5 min-h-[44px] text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full px-3 py-2.5 min-h-[44px] text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                 />
               </div>
 
@@ -366,7 +368,7 @@ export function PermohonanBaruView({
                   value={nik}
                   onChange={(e) => setNik(e.target.value.replace(/\D/g, ''))}
                   placeholder="3273011505800001"
-                  className="w-full px-3 py-2.5 min-h-[44px] text-sm font-mono tabular-nums border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full px-3 py-2.5 min-h-[44px] text-sm font-mono tabular-nums border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                 />
                 <p
                   className={`text-sm mt-1 font-mono tabular-nums ${
@@ -396,7 +398,7 @@ export function PermohonanBaruView({
                   value={kontakWa}
                   onChange={(e) => setKontakWa(e.target.value)}
                   placeholder="081234567890"
-                  className="w-full px-3 py-2.5 min-h-[44px] text-sm font-mono tabular-nums border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full px-3 py-2.5 min-h-[44px] text-sm font-mono tabular-nums border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                 />
               </div>
 
@@ -414,7 +416,7 @@ export function PermohonanBaruView({
                   value={kontakEmail}
                   onChange={(e) => setKontakEmail(e.target.value)}
                   placeholder="pemohon@contoh.id"
-                  className="w-full px-3 py-2.5 min-h-[44px] text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full px-3 py-2.5 min-h-[44px] text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                 />
               </div>
 
@@ -432,7 +434,7 @@ export function PermohonanBaruView({
                   value={alamatPemohon}
                   onChange={(e) => setAlamatPemohon(e.target.value)}
                   placeholder="Alamat lengkap sesuai KTP pemohon"
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                 />
               </div>
             </div>
@@ -464,7 +466,7 @@ export function PermohonanBaruView({
                   value={alamatLokasi}
                   onChange={(e) => setAlamatLokasi(e.target.value)}
                   placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota/Kabupaten"
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                 />
               </div>
 
@@ -483,7 +485,7 @@ export function PermohonanBaruView({
                   value={koordinatInput}
                   onChange={(e) => setKoordinatInput(e.target.value)}
                   placeholder="-6.890241, 107.596812 atau https://maps.google.com/?q=-6.890241,107.596812"
-                  className="w-full px-3 py-2.5 min-h-[44px] text-sm font-mono border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full px-3 py-2.5 min-h-[44px] text-sm font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                 />
                 {koordinatInput.trim().length > 0 && (
                   <div className="mt-2 flex items-center gap-2 text-sm">
@@ -507,6 +509,15 @@ export function PermohonanBaruView({
                     )}
                   </div>
                 )}
+              </div>
+              <div className="pt-1">
+                <OsmBidangMapPicker
+                  koordinat={parsedKoordinat?.koordinat ?? null}
+                  shareLocationUrl={parsedKoordinat?.shareLocationUrl}
+                  onChangeKoordinat={(next) =>
+                    setKoordinatInput(formatKoordinatInputValue(next))
+                  }
+                />
               </div>
             </div>
           </section>

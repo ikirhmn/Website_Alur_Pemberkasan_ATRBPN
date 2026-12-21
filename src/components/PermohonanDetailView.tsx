@@ -31,6 +31,7 @@ import {
 import { formatDateTimeId } from '../utils/formatters';
 import { StatusBadge } from './StatusBadge';
 import { TermTooltip } from './TermTooltip';
+import { OsmSebaranBidangMap } from './maps/OsmSebaranBidangMap';
 
 interface PermohonanDetailViewProps {
   permohonan: Permohonan | null;
@@ -518,6 +519,33 @@ export function PermohonanDetailView({
             </dd>
           </div>
         </dl>
+
+        {/* Pratinjau Peta Lokasi Bidang (Gratis · OpenStreetMap) */}
+        <div className="pt-5 border-t border-slate-200 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm font-semibold text-slate-800">
+              Peta lokasi bidang tanah
+            </h3>
+            <a
+              href={buildMapUrl(
+                permohonan.koordinat,
+                permohonan.shareLocationUrl
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-800 hover:text-blue-950 underline"
+            >
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+              <span>Buka navigasi di Google Maps</span>
+            </a>
+          </div>
+          <OsmSebaranBidangMap
+            permohonanList={[permohonan]}
+            heightClassName="h-[240px] sm:h-[260px]"
+            showLegendAndControls={false}
+            singlePinZoom={16}
+          />
+        </div>
       </section>
 
       {/* Riwayat (Timeline Vertikal StatusLog) */}

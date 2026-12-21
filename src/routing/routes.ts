@@ -21,7 +21,8 @@ export type AppRouteKey =
   | 'tugas-saya'
   | 'log-aktivitas'
   | 'admin-pengguna'
-  | 'tv-live';
+  | 'tv-live'
+  | 'lacak-publik';
 
 export interface NavItemConfig {
   key: AppRouteKey;
@@ -194,6 +195,14 @@ export const SIDEBAR_NAV_ITEMS: readonly NavItemConfig[] = [
     allowedRoles: ['LOKET', 'KASI', 'PETUGAS_UKUR', 'KJSB', 'ADMIN'],
     section: 'Utama',
   },
+  {
+    key: 'lacak-publik',
+    path: '/lacak-publik',
+    label: 'Cek Status Berkas',
+    description: 'Halaman pelacakan status permohonan untuk pemohon tanpa login',
+    allowedRoles: ['LOKET', 'KASI', 'PETUGAS_UKUR', 'KJSB', 'ADMIN'],
+    section: 'Utama',
+  },
 ];
 
 const SIDEBAR_KEYS_BY_ROLE: Record<UserRole, readonly AppRouteKey[]> = {
@@ -233,6 +242,7 @@ export interface ParsedRoute {
   key: AppRouteKey;
   path: string;
   permohonanId?: string;
+  nomor?: string;
 }
 
 export function parseHashRoute(rawHash: string): ParsedRoute {
@@ -243,10 +253,22 @@ export function parseHashRoute(rawHash: string): ParsedRoute {
     : `/${rawPathPart ?? ''}`;
 
   let queryId: string | undefined;
+  let queryNomor: string | undefined;
   if (rawQueryPart) {
     const params = new URLSearchParams(rawQueryPart);
     const idParam = params.get('id')?.trim();
     if (idParam) queryId = idParam;
+    const nomorParam = params.get('nomor')?.trim();
+    if (nomorParam) queryNomor = nomorParam;
+  }
+
+  if (normalized === '/lacak-publik' || normalized === '/cek-berkas') {
+    return {
+      key: 'lacak-publik',
+      path: '/lacak-publik',
+      permohonanId: queryId,
+      nomor: queryNomor,
+    };
   }
 
   if (

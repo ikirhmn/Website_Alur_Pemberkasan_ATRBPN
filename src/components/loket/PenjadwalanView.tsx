@@ -363,7 +363,7 @@ export function PenjadwalanView({
                     disabled={!canScheduleSelected}
                     value={tanggal}
                     onChange={(e) => setTanggal(e.target.value)}
-                    className="w-full px-3 py-2.5 min-h-[44px] text-sm font-mono tabular-nums border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-700 disabled:bg-slate-50"
+                    className="w-full px-3 py-2.5 min-h-[44px] text-sm font-mono tabular-nums border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800 disabled:bg-slate-50"
                   />
                   {tanggal && !dateIsWeekday && (
                     <p
@@ -387,7 +387,7 @@ export function PenjadwalanView({
                     disabled={!canScheduleSelected}
                     value={jam}
                     onChange={(e) => setJam(e.target.value)}
-                    className="w-full px-3 py-2.5 min-h-[44px] text-sm font-mono border border-slate-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-teal-700 disabled:bg-slate-50"
+                    className="w-full px-3 py-2.5 min-h-[44px] text-sm font-mono tabular-nums border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-800 disabled:bg-slate-50"
                   >
                     {TIME_SLOTS.map((slot) => (
                       <option key={slot} value={slot}>

@@ -15,6 +15,7 @@ import type {
   UserRole,
   ValidasiItemKey,
 } from '../domain/types';
+import type { PublicTrackingResult } from '../domain/lacakPublik';
 
 export interface TvLiveSnapshot {
   items: TvLivePermohonanItem[];
@@ -319,4 +320,6 @@ export interface IDataService {
     user: PublicUser
   ): Promise<void>;
   listTvLiveSnapshot(): Promise<TvLiveSnapshot>;
+  getPublicTrackingByNomor(nomor: string): Promise<PublicTrackingResult | null>;
+  listPublicTrackingSampleNomors(): Promise<string[]>;
 }

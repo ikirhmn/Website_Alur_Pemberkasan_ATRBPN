@@ -185,7 +185,7 @@ export function TugasSayaView({
         {/* Tautan cepat bersih dengan pemisah halus */}
         {(user.role === 'KASI' || user.role === 'LOKET') && (
           <div className="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-            <span className="text-slate-500 font-medium">Akses cepat:</span>
+            <span className="text-slate-600 font-medium">Akses cepat:</span>
             {user.role === 'KASI' && (
               <>
                 <button
@@ -288,7 +288,7 @@ export function TugasSayaView({
               <h3 className="text-sm sm:text-base font-bold text-slate-900">
                 Aktifkan notifikasi langsung ke HP Anda
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 {deviceNotifState === 'diblokir'
                   ? 'Izin notifikasi sedang diblokir browser. Buka ikon gembok di bilah alamat situs lalu ubah Notifikasi ke Izinkan.'
                   : deviceNotifState === 'ios-install-required'
@@ -300,7 +300,7 @@ export function TugasSayaView({
               {deviceNotifFeedback && (
                 <p
                   role="status"
-                  className="text-xs sm:text-sm font-medium text-blue-900 pt-1"
+                  className="text-sm font-medium text-blue-900 pt-1"
                 >
                   {deviceNotifFeedback}
                 </p>
@@ -336,15 +336,15 @@ export function TugasSayaView({
             </div>
             {deviceNotifState === 'aktif' && (
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
-                  <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800">
+                  <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                   Notif HP aktif
                 </span>
                 {onTestDeviceNotif && (
                   <button
                     type="button"
                     onClick={onTestDeviceNotif}
-                    className="px-2.5 py-1 rounded-md border border-blue-300 bg-white hover:bg-blue-50 text-xs font-semibold text-blue-900 cursor-pointer whitespace-nowrap"
+                    className="px-3.5 py-2 min-h-[44px] rounded-lg border border-blue-300 bg-white hover:bg-blue-50 text-sm font-semibold text-blue-900 cursor-pointer whitespace-nowrap"
                   >
                     Tes notif
                   </button>
@@ -371,7 +371,7 @@ export function TugasSayaView({
                     <button
                       type="button"
                       onClick={() => onSelectNotifikasi(notif)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-sm font-semibold cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-sm font-semibold cursor-pointer whitespace-nowrap"
                     >
                       <span>Buka berkas</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -381,7 +381,7 @@ export function TugasSayaView({
                     <button
                       type="button"
                       onClick={() => onMarkNotifRead(notif.id)}
-                      className="px-3 py-2 min-h-[40px] rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold cursor-pointer whitespace-nowrap"
+                      className="px-3 py-2 min-h-[44px] rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold cursor-pointer whitespace-nowrap"
                     >
                       Tandai dibaca
                     </button>
@@ -414,13 +414,13 @@ export function TugasSayaView({
             <div className="flex items-baseline justify-between gap-2">
               <span
                 className={`text-2xl sm:text-3xl font-bold font-mono tabular-nums ${
-                  card.count > 0 ? 'text-blue-800' : 'text-slate-400'
+                  card.count > 0 ? 'text-blue-800' : 'text-slate-600'
                 }`}
               >
                 {card.count}
               </span>
               <ArrowRight
-                className="w-4 h-4 text-slate-300 group-hover:text-blue-800 group-hover:translate-x-0.5 transition-all shrink-0"
+                className="w-4 h-4 text-slate-500 group-hover:text-blue-800 group-hover:translate-x-0.5 transition-all shrink-0"
                 aria-hidden="true"
               />
             </div>
@@ -429,7 +429,7 @@ export function TugasSayaView({
                 {card.title}
               </p>
               {!isFieldRole && (
-                <p className="text-sm text-slate-500 mt-0.5 line-clamp-1">
+                <p className="text-sm text-slate-600 mt-1 leading-snug">
                   {card.actionLabel}
                 </p>
               )}
@@ -518,10 +518,10 @@ export function TugasSayaView({
                   role="tab"
                   aria-selected={selectedQueueId === 'SEMUA'}
                   onClick={() => setSelectedQueueId('SEMUA')}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-3.5 py-2 min-h-[44px] rounded-lg text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     selectedQueueId === 'SEMUA'
                       ? 'bg-slate-900 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
                   }`}
                 >
                   Semua ({summary.actionableItems.length})
@@ -535,10 +535,10 @@ export function TugasSayaView({
                       role="tab"
                       aria-selected={selectedQueueId === card.id}
                       onClick={() => setSelectedQueueId(card.id)}
-                      className={`px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`px-3.5 py-2 min-h-[44px] rounded-lg text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                         selectedQueueId === card.id
                           ? 'bg-slate-900 text-white'
-                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
                       }`}
                     >
                       {card.title} ({card.count})
@@ -584,13 +584,13 @@ export function TugasSayaView({
                           {item.nomor}
                         </button>
                         <StatusBadge status={item.status} />
-                        <span className="text-sm text-slate-500 whitespace-nowrap">
+                        <span className="text-sm text-slate-600 whitespace-nowrap">
                           Tahap {activeStep.number}/7 · {activeStep.label}
                         </span>
                       </div>
                       <p className="text-base font-semibold text-slate-900">
                         {item.namaPemohon}{' '}
-                        <span className="font-mono text-sm font-normal text-slate-500">
+                        <span className="font-mono text-sm font-normal text-slate-600">
                           · NIK {maskNik(item.nik)}
                         </span>
                       </p>
