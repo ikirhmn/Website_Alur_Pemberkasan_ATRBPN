@@ -256,7 +256,7 @@ export function TvLiveView({
   }).format(now);
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#0b1220] text-slate-100 flex flex-col">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden petak text-slate-100 flex flex-col">
       {/* Bilah Atas TV Ringkas */}
       <header className="shrink-0 border-b border-slate-800/90 bg-slate-950/95 px-4 lg:px-5 py-2.5">
         <div className="w-full max-w-[1920px] mx-auto flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">

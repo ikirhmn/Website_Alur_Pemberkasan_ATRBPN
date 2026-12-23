@@ -33,7 +33,7 @@ import {
 } from '../routing/routes';
 import { AtrBpnLogo } from './AtrBpnLogo';
 import { NotifikasiBell } from './NotifikasiBell';
-import { OfflineIndicator, PWAInstallButton } from './PWAInstallButton';
+import { OfflineIndicator } from './PWAInstallButton';
 
 interface AppShellProps {
   user: PublicUser;
@@ -221,7 +221,7 @@ export function AppShell({
   );
 
   return (
-    <div className="min-h-screen bg-[#f3f6fa] text-slate-900 flex">
+    <div className="min-h-screen bg-slate-50 latar text-slate-900 flex">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-blue-800 focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
@@ -282,7 +282,6 @@ export function AppShell({
               className="hidden xl:inline h-4 w-px bg-slate-200"
               aria-hidden="true"
             />
-            <PWAInstallButton />
             <button
               type="button"
               onClick={() => onNavigate('/tv-live')}

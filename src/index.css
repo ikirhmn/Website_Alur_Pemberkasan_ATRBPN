@@ -1,8 +1,34 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --color-blue-50: #eefaf7;
+  --color-blue-100: #d5f2ea;
+  --color-blue-200: #ade4d6;
+  --color-blue-300: #79cfbd;
+  --color-blue-400: #45b3a0;
+  --color-blue-500: #249787;
+  --color-blue-600: #17796d;
+  --color-blue-700: #156158;
+  --color-blue-800: #144e48;
+  --color-blue-900: #0f3d39;
+  --color-blue-950: #072623;
+  --color-slate-50: #f6f8f6;
+  --color-slate-100: #edf1ee;
+  --color-slate-200: #dde4df;
+  --color-slate-300: #c4cfc8;
+  --color-slate-400: #92a29a;
+  --color-slate-500: #66776f;
+  --color-slate-600: #4b5b54;
+  --color-slate-700: #384740;
+  --color-slate-800: #24332d;
+  --color-slate-900: #14231e;
+  --color-slate-950: #0a1613;
 }
 
 @layer base {
@@ -14,8 +40,8 @@
 
   body {
     font-size: 14px;
-    color: #0f172a;
-    background-color: #f3f6fa;
+    color: #14231e;
+    background-color: #f6f8f6;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -24,7 +50,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #1e40af;
+    outline: 2px solid #17796d;
     outline-offset: 2px;
   }
 }
@@ -65,7 +91,7 @@
     padding: 0;
     margin: 0;
     background: #ffffff;
-    color: #0f172a;
+    color: #14231e;
     box-shadow: none !important;
     border: none !important;
   }
@@ -87,8 +113,61 @@
     padding: 0;
     margin: 0;
     background: #ffffff;
-    color: #0f172a;
+    color: #14231e;
     box-shadow: none !important;
     border: none !important;
   }
+}
+
+/* Latar lembut untuk halaman */
+.latar {
+  background-image: radial-gradient(60rem 30rem at 100% 0%, rgb(36 151 135 / 0.12), transparent),
+    radial-gradient(50rem 30rem at 0% 100%, rgb(217 169 65 / 0.12), transparent);
+  background-attachment: fixed;
+}
+
+/* Motif garis bidang tanah */
+.petak {
+  background-image:
+    repeating-linear-gradient(105deg, transparent 0 89px, rgb(255 255 255 / 0.07) 89px 90px),
+    repeating-linear-gradient(12deg, transparent 0 57px, rgb(255 255 255 / 0.07) 57px 58px),
+    linear-gradient(135deg, #072623, #156158);
+}
+
+@keyframes muncul {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.muncul { animation: muncul 0.35s ease-out both; }
+
+/* Sentuhan modern untuk semua form, kartu, tombol, dan tabel */
+@media screen {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea {
+    border-radius: 0.875rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):focus, select:focus, textarea:focus {
+    border-color: #249787;
+    box-shadow: 0 0 0 4px rgb(36 151 135 / 0.18);
+    outline: none;
+  }
+  input[type="checkbox"], input[type="radio"] { accent-color: #17796d; }
+
+  .bg-white.border:is(.rounded-xl, .rounded-2xl) {
+    box-shadow: 0 1px 2px rgb(10 22 19 / 0.04), 0 8px 24px -16px rgb(10 22 19 / 0.18);
+  }
+  main > * { animation: muncul 0.35s ease-out both; }
+
+  button:is(.bg-blue-700, .bg-blue-800, .bg-blue-900) {
+    background-image: linear-gradient(135deg, #0f3d39, #17796d);
+    box-shadow: 0 6px 16px -8px rgb(15 61 57 / 0.7);
+  }
+  button:not(:disabled):active { transform: translateY(1px); }
+
+  aside.bg-slate-950, aside .bg-slate-950 {
+    background-image:
+      repeating-linear-gradient(105deg, transparent 0 89px, rgb(255 255 255 / 0.05) 89px 90px),
+      linear-gradient(180deg, #072623, #0f3d39);
+  }
+  thead th { background-color: #edf1ee; }
+  tbody tr:hover { background-color: #eefaf7; }
 }

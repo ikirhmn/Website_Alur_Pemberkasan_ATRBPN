@@ -133,7 +133,7 @@ export class ErrorBoundary extends Component<
 
     if (isFullscreen) {
       return (
-        <main className="min-h-screen bg-[#f3f6fa] flex items-center justify-center p-4 sm:p-6">
+        <main className="min-h-screen bg-slate-50 flex items-center justify-center p-4 sm:p-6">
           {card}
         </main>
       );

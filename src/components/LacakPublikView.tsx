@@ -118,7 +118,7 @@ export function LacakPublikView({
   }
 
   return (
-    <div className="min-h-screen bg-[#f3f6fa] text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       <a
         href="#public-tracking-main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-blue-800 focus:text-white focus:text-sm focus:font-semibold"

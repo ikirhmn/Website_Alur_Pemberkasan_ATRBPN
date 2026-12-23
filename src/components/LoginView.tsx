@@ -36,10 +36,10 @@ export function LoginView({
   }
 
   return (
-    <div className="min-h-screen bg-[#f3f6fa] text-slate-900 flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50 latar text-slate-900 flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Panel Kiri: Identitas & Alur Kerja Singkat */}
-        <section className="lg:col-span-6 bg-slate-950 text-slate-100 rounded-xl border border-slate-800 p-7 sm:p-9 flex flex-col justify-between gap-8">
+        <section className="muncul lg:col-span-6 petak text-slate-100 rounded-3xl shadow-2xl p-7 sm:p-9 flex flex-col justify-between gap-8">
           <div className="space-y-6">
             <div className="flex items-center gap-3.5">
               <AtrBpnLogo className="w-12 h-12" onDark />
