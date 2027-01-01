@@ -666,3 +666,50 @@
     letter-spacing: -0.03em;
   }
 }
+
+/* ===== Detail berkas ===== */
+@media screen {
+  .detail[data-tab="data"] :is(.d-peta, .d-riwayat),
+  .detail[data-tab="peta"] :is(.d-data, .d-riwayat),
+  .detail[data-tab="riwayat"] :is(.d-data, .d-peta) {
+    display: none;
+  }
+
+  /* kepala berkas: panel navy, tombol utama emas */
+  .app .detail section > div.border-b.flex.flex-col {
+    background:
+      radial-gradient(at 0% 0%, rgb(12 156 204 / 0.55), transparent 55%),
+      radial-gradient(at 100% 100%, rgb(252 204 36 / 0.25), transparent 45%),
+      #061d38;
+    border: 0;
+    border-radius: 1.75rem;
+    padding: 1.75rem;
+  }
+  .app
+    .detail
+    section
+    > div.border-b.flex.flex-col
+    > div:first-child
+    :is(h2, p, p span, span.font-mono) {
+    color: #fff;
+  }
+  .app .detail section > div.border-b.flex.flex-col > div:first-child h2 {
+    font-size: 2.25rem;
+  }
+  .app
+    .detail
+    section
+    > div.border-b.flex.flex-col
+    > div:last-child
+    > button.bg-blue-800 {
+    background: #fccc24;
+    color: #061d38;
+  }
+
+  /* data jadi kotak-kotak rapi */
+  .detail .d-data > div {
+    background: #f4f7fb;
+    border-radius: 1.25rem;
+    padding: 1rem 1.25rem;
+  }
+}

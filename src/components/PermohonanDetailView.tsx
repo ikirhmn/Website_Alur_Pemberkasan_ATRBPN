@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from "react";
 import {
   AlertCircle,
   ArrowLeft,
@@ -8,30 +8,30 @@ import {
   Clock,
   ExternalLink,
   XCircle,
-} from 'lucide-react';
-import { buildMapUrl } from '../domain/lapangan';
+} from "lucide-react";
+import { buildMapUrl } from "../domain/lapangan";
 import {
   ROLE_PLAIN_LABELS,
   getDetailPrimaryAction,
   getStatusDisplay,
   getStepperState,
-} from '../domain/statusDisplay';
+} from "../domain/statusDisplay";
 import type {
   Permohonan,
   PublicUser,
   StatusLog,
   StatusPermohonan,
-} from '../domain/types';
+} from "../domain/types";
 import {
   STATUS_REQUIRES_NOTE,
   formatKoordinat,
   getAllowedTransitionsForRole,
   maskNik,
-} from '../domain/workflow';
-import { formatDateTimeId } from '../utils/formatters';
-import { StatusBadge } from './StatusBadge';
-import { TermTooltip } from './TermTooltip';
-import { OsmSebaranBidangMap } from './maps/OsmSebaranBidangMap';
+} from "../domain/workflow";
+import { formatDateTimeId } from "../utils/formatters";
+import { StatusBadge } from "./StatusBadge";
+import { TermTooltip } from "./TermTooltip";
+import { OsmSebaranBidangMap } from "./maps/OsmSebaranBidangMap";
 
 interface PermohonanDetailViewProps {
   permohonan: Permohonan | null;
@@ -43,7 +43,7 @@ interface PermohonanDetailViewProps {
   onUbahStatus: (
     permohonanId: string,
     statusBaru: StatusPermohonan,
-    catatan: string
+    catatan: string,
   ) => Promise<void>;
 }
 
@@ -61,18 +61,19 @@ export function PermohonanDetailView({
     : [];
 
   const [lainnyaOpen, setLainnyaOpen] = useState(false);
+  const [tab, setTab] = useState("data");
   const [manualModalOpen, setManualModalOpen] = useState(false);
-  const [selectedStatus, setSelectedStatus] = useState<StatusPermohonan | ''>(
-    allowedNext[0] ?? ''
+  const [selectedStatus, setSelectedStatus] = useState<StatusPermohonan | "">(
+    allowedNext[0] ?? "",
   );
-  const [catatan, setCatatan] = useState('');
+  const [catatan, setCatatan] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    setSelectedStatus(allowedNext[0] ?? '');
-    setCatatan('');
+    setSelectedStatus(allowedNext[0] ?? "");
+    setCatatan("");
     setError(null);
     setLainnyaOpen(false);
     setManualModalOpen(false);
@@ -111,8 +112,8 @@ export function PermohonanDetailView({
   const { steps, failureBanner } = getStepperState(permohonan, logs);
   const actionPlan = getDetailPrimaryAction(permohonan, currentUser);
   const isNoteRequired =
-    selectedStatus !== '' && STATUS_REQUIRES_NOTE.has(selectedStatus);
-  const activeStep = steps.find((s) => s.state === 'current');
+    selectedStatus !== "" && STATUS_REQUIRES_NOTE.has(selectedStatus);
+  const activeStep = steps.find((s) => s.state === "current");
 
   async function handleSubmitStatus(e: FormEvent) {
     e.preventDefault();
@@ -123,23 +124,23 @@ export function PermohonanDetailView({
     setSubmitting(true);
     try {
       await onUbahStatus(permohonan.id, selectedStatus, catatan);
-      setCatatan('');
+      setCatatan("");
       setManualModalOpen(false);
       setSuccessMsg(
-        `Status berkas diperbarui menjadi ${getStatusDisplay(selectedStatus).label}.`
+        `Status berkas diperbarui menjadi ${getStatusDisplay(selectedStatus).label}.`,
       );
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : 'Gagal memperbarui status berkas.'
+        err instanceof Error ? err.message : "Gagal memperbarui status berkas.",
       );
     } finally {
       setSubmitting(false);
     }
   }
 
-  function handleSelectSecondary(action: (typeof actionPlan.secondaryActions)[number]) {
+  function handleSelectSecondary(
+    action: (typeof actionPlan.secondaryActions)[number],
+  ) {
     setLainnyaOpen(false);
     if (action.targetPath) {
       onNavigate(action.targetPath);
@@ -147,14 +148,14 @@ export function PermohonanDetailView({
     }
     if (action.statusTarget) {
       setSelectedStatus(action.statusTarget);
-      setCatatan('');
+      setCatatan("");
       setError(null);
       setManualModalOpen(true);
     }
   }
 
   return (
-    <div className="space-y-6">
+    <div className="detail space-y-6" data-tab={tab}>
       <div>
         <button
           type="button"
@@ -177,32 +178,36 @@ export function PermohonanDetailView({
           </h2>
           {activeStep && (
             <span className="text-sm font-semibold text-blue-800">
-              Posisi saat ini: Tahap {activeStep.number} dari 7 ({activeStep.label})
+              Posisi saat ini: Tahap {activeStep.number} dari 7 (
+              {activeStep.label})
             </span>
           )}
         </div>
         <div className="overflow-x-auto pb-1">
           <ol className="grid grid-cols-7 gap-2 min-w-[680px]">
             {steps.map((step, index) => {
-              const isDone = step.state === 'done';
-              const isCurrent = step.state === 'current';
+              const isDone = step.state === "done";
+              const isCurrent = step.state === "current";
               return (
-                <li key={step.number} className="relative flex flex-col items-center text-center">
+                <li
+                  key={step.number}
+                  className="relative flex flex-col items-center text-center"
+                >
                   {index < steps.length - 1 && (
                     <span
                       aria-hidden="true"
                       className={`hidden sm:block absolute top-4 left-1/2 w-full h-0.5 ${
-                        isDone ? 'bg-emerald-500' : 'bg-slate-200'
+                        isDone ? "bg-emerald-500" : "bg-slate-200"
                       }`}
                     />
                   )}
                   <span
                     className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
                       isDone
-                        ? 'bg-emerald-600 text-white'
+                        ? "bg-emerald-600 text-white"
                         : isCurrent
-                        ? 'bg-blue-800 text-white ring-4 ring-blue-100'
-                        : 'bg-slate-200 text-slate-600'
+                          ? "bg-blue-800 text-white ring-4 ring-blue-100"
+                          : "bg-slate-200 text-slate-600"
                     }`}
                   >
                     {isDone ? (
@@ -214,10 +219,10 @@ export function PermohonanDetailView({
                   <span
                     className={`mt-2 text-sm leading-tight px-1 ${
                       isDone
-                        ? 'font-semibold text-emerald-800'
+                        ? "font-semibold text-emerald-800"
                         : isCurrent
-                        ? 'font-bold text-blue-900'
-                        : 'font-medium text-slate-500'
+                          ? "font-bold text-blue-900"
+                          : "font-medium text-slate-500"
                     }`}
                   >
                     {step.label}
@@ -235,7 +240,10 @@ export function PermohonanDetailView({
           role="alert"
           className="bg-red-50 border border-red-300 rounded-xl p-5 flex items-start gap-3 text-red-950"
         >
-          <XCircle className="w-6 h-6 text-red-700 shrink-0 mt-0.5" aria-hidden="true" />
+          <XCircle
+            className="w-6 h-6 text-red-700 shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
           <div className="space-y-1">
             <h3 className="text-base font-bold text-red-900">
               {failureBanner.title}
@@ -274,8 +282,8 @@ export function PermohonanDetailView({
               {permohonan.namaPemohon}
             </h2>
             <p className="text-sm text-slate-700">
-              NIK: <span className="font-mono">{maskNik(permohonan.nik)}</span> · Diperbarui{' '}
-              {formatDateTimeId(permohonan.updatedAt)} WIB
+              NIK: <span className="font-mono">{maskNik(permohonan.nik)}</span>{" "}
+              · Diperbarui {formatDateTimeId(permohonan.updatedAt)} WIB
             </p>
           </div>
 
@@ -296,7 +304,8 @@ export function PermohonanDetailView({
               </div>
             )}
 
-            {(actionPlan.secondaryActions.length > 0 || allowedNext.length > 0) && (
+            {(actionPlan.secondaryActions.length > 0 ||
+              allowedNext.length > 0) && (
               <div className="relative">
                 <button
                   type="button"
@@ -363,7 +372,10 @@ export function PermohonanDetailView({
                 role="alert"
                 className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-sm text-red-900 flex items-start gap-2"
               >
-                <AlertCircle className="w-4 h-4 shrink-0 text-red-700 mt-0.5" aria-hidden="true" />
+                <AlertCircle
+                  className="w-4 h-4 shrink-0 text-red-700 mt-0.5"
+                  aria-hidden="true"
+                />
                 <span>{error}</span>
               </div>
             )}
@@ -397,7 +409,7 @@ export function PermohonanDetailView({
                   htmlFor="catatan-status"
                   className="block text-sm font-semibold text-slate-800 mb-1.5"
                 >
-                  Catatan {isNoteRequired ? '(Wajib diisi)' : '(Opsional)'}
+                  Catatan {isNoteRequired ? "(Wajib diisi)" : "(Opsional)"}
                 </label>
                 <input
                   id="catatan-status"
@@ -417,16 +429,34 @@ export function PermohonanDetailView({
                 disabled={submitting || !selectedStatus}
                 className="px-5 py-2.5 min-h-[44px] text-sm font-semibold text-white bg-blue-800 hover:bg-blue-900 disabled:opacity-60 rounded-lg cursor-pointer"
               >
-                {submitting ? 'Menyimpan...' : 'Simpan perubahan'}
+                {submitting ? "Menyimpan..." : "Simpan perubahan"}
               </button>
             </div>
           </form>
         )}
-
+        <div className="flex gap-1 p-1 bg-slate-100 rounded-full w-fit">
+          {[
+            ["data", "Data pemohon"],
+            ["peta", "Peta lokasi"],
+            ["riwayat", "Riwayat"],
+          ].map(([kunci, label]) => (
+            <button
+              key={kunci}
+              type="button"
+              onClick={() => setTab(kunci)}
+              aria-pressed={tab === kunci}
+              className={`px-5 min-h-[42px] rounded-full text-sm font-bold cursor-pointer ${tab === kunci ? "bg-blue-950 text-white" : "text-slate-600"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
         {/* Rincian Data Pemohon & Bidang (Ringkas & Mudah Dipindai) */}
-        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5 text-sm">
+        <dl className="d-data grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
           <div>
-            <dt className="text-sm font-medium text-slate-500">Nomor WhatsApp</dt>
+            <dt className="text-sm font-medium text-slate-500">
+              Nomor WhatsApp
+            </dt>
             <dd className="font-mono tabular-nums text-slate-900 font-semibold mt-1">
               {permohonan.kontakWa}
             </dd>
@@ -441,18 +471,20 @@ export function PermohonanDetailView({
 
           <div>
             <dt className="text-sm font-medium text-slate-500">
-              Pelaksana pengukuran{' '}
-              {permohonan.jenisPetugas === 'KJSB' && <TermTooltip term="KJSB" />}
+              Pelaksana pengukuran{" "}
+              {permohonan.jenisPetugas === "KJSB" && (
+                <TermTooltip term="KJSB" />
+              )}
             </dt>
             <dd className="text-slate-900 font-medium mt-1">
-              {permohonan.jenisPetugas === 'KJSB'
-                ? 'KJSB (Surveyor swasta)'
-                : permohonan.jenisPetugas === 'ASN'
-                ? 'Petugas Ukur BPN (ASN)'
-                : 'Belum ditentukan'}
+              {permohonan.jenisPetugas === "KJSB"
+                ? "KJSB (Surveyor swasta)"
+                : permohonan.jenisPetugas === "ASN"
+                  ? "Petugas Ukur BPN (ASN)"
+                  : "Belum ditentukan"}
               {permohonan.suratTugas?.petugasNama
                 ? ` · ${permohonan.suratTugas.petugasNama}`
-                : ''}
+                : ""}
             </dd>
           </div>
 
@@ -466,13 +498,15 @@ export function PermohonanDetailView({
           </div>
 
           <div>
-            <dt className="text-sm font-medium text-slate-500">Titik koordinat</dt>
+            <dt className="text-sm font-medium text-slate-500">
+              Titik koordinat
+            </dt>
             <dd className="font-mono tabular-nums text-slate-900 mt-1 space-y-1.5">
               <div>{formatKoordinat(permohonan.koordinat)}</div>
               <a
                 href={buildMapUrl(
                   permohonan.koordinat,
-                  permohonan.shareLocationUrl
+                  permohonan.shareLocationUrl,
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -489,39 +523,39 @@ export function PermohonanDetailView({
             <dd className="tabular-nums text-slate-900 font-medium mt-1">
               {permohonan.jadwal
                 ? `${formatDateTimeId(permohonan.jadwal)} WIB`
-                : 'Belum dijadwalkan'}
+                : "Belum dijadwalkan"}
             </dd>
           </div>
 
           <div>
             <dt className="text-sm font-medium text-slate-500">
-              Tagihan (<TermTooltip term="SPS" label="SPS" /> &amp;{' '}
+              Tagihan (<TermTooltip term="SPS" label="SPS" /> &amp;{" "}
               <TermTooltip term="PNBP" label="PNBP" />)
             </dt>
             <dd className="text-slate-900 font-medium mt-1">
               {permohonan.sps
-                ? `${permohonan.sps.nomorSps} · Rp ${permohonan.sps.nominal.toLocaleString('id-ID')}`
-                : 'Belum diterbitkan'}
+                ? `${permohonan.sps.nomorSps} · Rp ${permohonan.sps.nominal.toLocaleString("id-ID")}`
+                : "Belum diterbitkan"}
             </dd>
           </div>
 
           <div>
             <dt className="text-sm font-medium text-slate-500">
-              <TermTooltip term="Surat tugas" label="Surat tugas" /> &amp;{' '}
+              <TermTooltip term="Surat tugas" label="Surat tugas" /> &amp;{" "}
               <TermTooltip term="PBT" label="PBT" />
             </dt>
             <dd className="text-slate-900 font-medium mt-1">
               {permohonan.penyerahanPbt?.linkBhumiAtrBpn
-                ? 'Hasil PBT sudah diserahkan'
+                ? "Hasil PBT sudah diserahkan"
                 : permohonan.suratTugas?.nomorSuratTugas
-                ? permohonan.suratTugas.nomorSuratTugas
-                : 'Belum terbit'}
+                  ? permohonan.suratTugas.nomorSuratTugas
+                  : "Belum terbit"}
             </dd>
           </div>
         </dl>
 
         {/* Pratinjau Peta Lokasi Bidang (Gratis · OpenStreetMap) */}
-        <div className="pt-5 border-t border-slate-200 space-y-2.5">
+        <div className="d-peta space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-semibold text-slate-800">
               Peta lokasi bidang tanah
@@ -529,7 +563,7 @@ export function PermohonanDetailView({
             <a
               href={buildMapUrl(
                 permohonan.koordinat,
-                permohonan.shareLocationUrl
+                permohonan.shareLocationUrl,
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -549,12 +583,13 @@ export function PermohonanDetailView({
       </section>
 
       {/* Riwayat (Timeline Vertikal StatusLog) */}
-      <section className="bg-white border border-slate-200/90 shadow-xs rounded-xl overflow-hidden">
+      <section className="d-riwayat bg-white border border-slate-200/90 shadow-xs rounded-xl overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
           <div>
             <h3 className="text-base font-bold text-slate-900">Riwayat</h3>
             <p className="text-sm text-slate-600 mt-0.5">
-              Jejak lengkap petugas yang memproses berkas dari awal hingga akhir.
+              Jejak lengkap petugas yang memproses berkas dari awal hingga
+              akhir.
             </p>
           </div>
           <span className="font-mono text-sm tabular-nums text-slate-600">
@@ -580,8 +615,8 @@ export function PermohonanDetailView({
                   aria-hidden="true"
                   className={`absolute left-0 top-1.5 w-4 h-4 rounded-full border-2 ${
                     idx === 0
-                      ? 'bg-blue-800 border-blue-200'
-                      : 'bg-white border-slate-300'
+                      ? "bg-blue-800 border-blue-200"
+                      : "bg-white border-slate-300"
                   }`}
                 />
 
