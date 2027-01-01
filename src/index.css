@@ -4,9 +4,9 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --radius-lg: 0.875rem;
-  --radius-xl: 1.125rem;
-  --radius-2xl: 1.5rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
   --color-blue-50: #eefaf7;
   --color-blue-100: #d5f2ea;
   --color-blue-200: #ade4d6;
@@ -18,14 +18,14 @@
   --color-blue-800: #144e48;
   --color-blue-900: #0f3d39;
   --color-blue-950: #072623;
-  --color-slate-50: #f6f8f6;
-  --color-slate-100: #edf1ee;
-  --color-slate-200: #dde4df;
-  --color-slate-300: #c4cfc8;
-  --color-slate-400: #92a29a;
-  --color-slate-500: #66776f;
-  --color-slate-600: #4b5b54;
-  --color-slate-700: #384740;
+  --color-slate-50: #f8f9fb;
+  --color-slate-100: #f1f3f6;
+  --color-slate-200: #e5e8ee;
+  --color-slate-300: #d0d5de;
+  --color-slate-400: #98a1b0;
+  --color-slate-500: #667085;
+  --color-slate-600: #475467;
+  --color-slate-700: #344054;
   --color-slate-800: #24332d;
   --color-slate-900: #14231e;
   --color-slate-950: #0a1613;
@@ -40,8 +40,8 @@
 
   body {
     font-size: 14px;
-    color: #14231e;
-    background-color: #f6f8f6;
+    color: #111827;
+    background-color: #f8f9fb;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -119,55 +119,216 @@
   }
 }
 
-/* Latar lembut untuk halaman */
+/* Latar halaman polos */
 .latar {
-  background-image: radial-gradient(60rem 30rem at 100% 0%, rgb(36 151 135 / 0.12), transparent),
-    radial-gradient(50rem 30rem at 0% 100%, rgb(217 169 65 / 0.12), transparent);
-  background-attachment: fixed;
+  background-color: #f8f9fb;
 }
-
-/* Motif garis bidang tanah */
 .petak {
-  background-image:
-    repeating-linear-gradient(105deg, transparent 0 89px, rgb(255 255 255 / 0.07) 89px 90px),
-    repeating-linear-gradient(12deg, transparent 0 57px, rgb(255 255 255 / 0.07) 57px 58px),
-    linear-gradient(135deg, #072623, #156158);
+  background-color: #072623;
 }
 
 @keyframes muncul {
-  from { opacity: 0; transform: translateY(8px); }
-}
-.muncul { animation: muncul 0.35s ease-out both; }
-
-/* Sentuhan modern untuk semua form, kartu, tombol, dan tabel */
-@media screen {
-  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea {
-    border-radius: 0.875rem;
-    transition: border-color 0.15s, box-shadow 0.15s;
+  from {
+    opacity: 0;
   }
-  input:not([type="checkbox"]):not([type="radio"]):focus, select:focus, textarea:focus {
-    border-color: #249787;
-    box-shadow: 0 0 0 4px rgb(36 151 135 / 0.18);
+}
+.muncul {
+  animation: muncul 0.2s ease-out both;
+}
+
+@media screen {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea {
+    border-radius: 0.5rem;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):focus,
+  select:focus,
+  textarea:focus {
+    border-color: #17796d;
+    box-shadow: 0 0 0 3px rgb(23 121 109 / 0.15);
     outline: none;
   }
-  input[type="checkbox"], input[type="radio"] { accent-color: #17796d; }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: #17796d;
+  }
 
   .bg-white.border:is(.rounded-xl, .rounded-2xl) {
-    box-shadow: 0 1px 2px rgb(10 22 19 / 0.04), 0 8px 24px -16px rgb(10 22 19 / 0.18);
+    box-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
   }
-  main > * { animation: muncul 0.35s ease-out both; }
+  thead th {
+    background-color: #f8f9fb;
+  }
+  tbody tr:hover {
+    background-color: #f1f3f6;
+  }
+}
+/* ===== TV Live ===== */
+.tv-live {
+  background-image:
+    radial-gradient(at 10% 0%, rgb(36 151 135 / 0.35), transparent 45%),
+    radial-gradient(at 95% 100%, rgb(121 207 189 / 0.18), transparent 45%);
+}
+.tv-live header {
+  background: transparent;
+  border: 0;
+  padding-block: 1rem;
+}
+.tv-live header button {
+  border-radius: 999px;
+}
+.tv-live footer {
+  display: none;
+}
+.tv-live main {
+  gap: 1.25rem;
+  padding-bottom: 1.25rem;
+}
 
-  button:is(.bg-blue-700, .bg-blue-800, .bg-blue-900) {
-    background-image: linear-gradient(135deg, #0f3d39, #17796d);
-    box-shadow: 0 6px 16px -8px rgb(15 61 57 / 0.7);
-  }
-  button:not(:disabled):active { transform: translateY(1px); }
+/* kartu kaca */
+.tv-live section[aria-label] > div,
+.tv-live section[aria-labelledby] > div:last-child > div,
+.tv-live main > section:last-child > div:first-child,
+.tv-live main > section:last-child > div:last-child > div {
+  background: rgb(255 255 255 / 0.05);
+  border-color: rgb(255 255 255 / 0.1);
+  border-radius: 1.25rem;
+}
+.tv-live section[aria-label] > div {
+  padding: 1rem 1.25rem;
+}
+.tv-live section[aria-label] > div > p {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+.tv-live section[aria-labelledby] li {
+  background: rgb(255 255 255 / 0.06);
+  border: 0;
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.7rem;
+}
+.tv-live section[aria-labelledby] > div:last-child > div > div.flex-1 {
+  background: transparent;
+  border: 1px dashed rgb(255 255 255 / 0.12);
+}
 
-  aside.bg-slate-950, aside .bg-slate-950 {
-    background-image:
-      repeating-linear-gradient(105deg, transparent 0 89px, rgb(255 255 255 / 0.05) 89px 90px),
-      linear-gradient(180deg, #072623, #0f3d39);
-  }
-  thead th { background-color: #edf1ee; }
-  tbody tr:hover { background-color: #eefaf7; }
+/* tabel gelap */
+.tv-live thead th {
+  background: transparent;
+  padding-block: 0.6rem;
+}
+.tv-live tbody tr:hover {
+  background: rgb(255 255 255 / 0.04);
+}
+.tv-live tbody td {
+  padding-block: 0.6rem;
+}
+
+/* sembunyikan teks tambahan dan panel Pembaruan Terbaru */
+.tv-live section[aria-label] p + p:not(.tabular-nums),
+.tv-live main > section:last-child > div:first-child > div:first-child p,
+.tv-live main > section:last-child > div:last-child > div:last-child {
+  display: none;
+}
+
+/* ===== Cek Status Berkas ===== */
+.lacak {
+  background-image: radial-gradient(
+    at 50% 0%,
+    rgb(36 151 135 / 0.12),
+    transparent 55%
+  );
+}
+.lacak header {
+  background: rgb(255 255 255 / 0.75);
+  backdrop-filter: blur(12px);
+  border: 0;
+}
+.lacak header button {
+  border-radius: 999px;
+}
+.lacak footer {
+  background: transparent;
+  border: 0;
+}
+.lacak main section {
+  border-color: rgb(7 38 35 / 0.06);
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 32px rgb(7 38 35 / 0.06);
+}
+
+/* kartu pencarian */
+.lacak main > section:first-child {
+  background:
+    radial-gradient(at 15% 0%, rgb(36 151 135 / 0.6), transparent 55%),
+    radial-gradient(at 90% 100%, rgb(121 207 189 / 0.3), transparent 50%),
+    #072623;
+  border-radius: 2rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+.lacak main > section:first-child h1 {
+  color: #fff;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+.lacak main > section:first-child h1 + p {
+  color: rgb(255 255 255 / 0.75);
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.lacak main > section:first-child form {
+  background: #fff;
+  padding: 0.5rem;
+  border-radius: 1.25rem;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.lacak #public-nomor-input {
+  border: 0;
+}
+.lacak main > section:first-child form button[type="submit"] {
+  border-radius: 0.9rem;
+}
+.lacak main > section:first-child > p[role="alert"] {
+  color: #fecaca;
+  justify-content: center;
+}
+.lacak main > section:first-child > div.flex-wrap {
+  border: 0;
+  justify-content: center;
+}
+.lacak main > section:first-child > div.flex-wrap span {
+  color: rgb(255 255 255 / 0.7);
+}
+.lacak main > section:first-child > div.flex-wrap button {
+  background: rgb(255 255 255 / 0.1);
+  border-color: rgb(255 255 255 / 0.15);
+  color: #fff;
+  border-radius: 999px;
+}
+.lacak main > section:first-child > div.flex-wrap button:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+
+/* catatan privasi, kotak info, dan riwayat */
+.lacak main > section:first-child + div {
+  background: transparent;
+  border: 0;
+  justify-content: center;
+  color: #667085;
+  font-size: 0.75rem;
+}
+.lacak main .grid > div.rounded-lg,
+.lacak main .grid > div.rounded-xl {
+  border-color: transparent;
+  border-radius: 1rem;
+}
+.lacak main ol li > div {
+  background: transparent;
+  border: 0;
+  padding: 0 0 0 0.5rem;
 }

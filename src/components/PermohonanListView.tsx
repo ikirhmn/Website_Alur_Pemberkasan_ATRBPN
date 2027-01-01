@@ -174,7 +174,7 @@ export function PermohonanListView({
                       Nomor berkas
                     </th>
                     <th scope="col" className="py-3.5 px-4">
-                      Pemohon &amp; NIK
+Pemohon
                     </th>
                     <th scope="col" className="py-3.5 px-4">
                       Lokasi bidang
@@ -211,16 +211,10 @@ export function PermohonanListView({
                           <p className="font-semibold text-slate-900">
                             {item.namaPemohon}
                           </p>
-                          <p className="font-mono text-sm text-slate-500 tabular-nums mt-0.5">
-                            NIK {maskNik(item.nik)}
-                          </p>
                         </td>
                         <td className="py-4 px-4 align-top max-w-xs">
                           <p className="text-slate-800 line-clamp-2">
                             {item.alamatLokasi}
-                          </p>
-                          <p className="font-mono text-sm text-slate-500 tabular-nums mt-0.5">
-                            {formatKoordinat(item.koordinat)}
                           </p>
                         </td>
                         <td className="py-4 px-4 align-top whitespace-nowrap">

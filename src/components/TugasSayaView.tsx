@@ -148,7 +148,7 @@ export function TugasSayaView({
   return (
     <div className="space-y-6">
       {/* Header Tugas Saya */}
-      <section className="bg-white border border-slate-200/90 shadow-xs rounded-xl p-5 sm:p-6">
+<section className="px-1">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
@@ -182,69 +182,6 @@ export function TugasSayaView({
           </div>
         </div>
 
-        {/* Tautan cepat bersih dengan pemisah halus */}
-        {(user.role === 'KASI' || user.role === 'LOKET') && (
-          <div className="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-            <span className="text-slate-600 font-medium">Akses cepat:</span>
-            {user.role === 'KASI' && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/kasi/jadwal')}
-                  className="font-semibold text-slate-700 hover:text-blue-800 hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
-                >
-                  Jadwal ukur
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/kasi/penutupan')}
-                  className="font-semibold text-slate-700 hover:text-blue-800 hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
-                >
-                  Penutupan berkas
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/kasi/scoring')}
-                  className="font-semibold text-slate-700 hover:text-blue-800 hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
-                >
-                  Nilai petugas
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/kasi')}
-                  className="font-semibold text-slate-700 hover:text-blue-800 hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
-                >
-                  Ringkasan &amp; grafik
-                </button>
-              </>
-            )}
-            {user.role === 'LOKET' && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/loket/validasi')}
-                  className="font-semibold text-slate-700 hover:text-blue-800 hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
-                >
-                  Cek kelengkapan
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/loket/penjadwalan')}
-                  className="font-semibold text-slate-700 hover:text-blue-800 hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
-                >
-                  Atur jadwal ukur
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/lacak')}
-                  className="font-semibold text-slate-700 hover:text-blue-800 hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
-                >
-                  Lacak berkas
-                </button>
-              </>
-            )}
-          </div>
-        )}
       </section>
 
       {autoBatalBanner && (
@@ -394,49 +331,17 @@ export function TugasSayaView({
       )}
 
       {/* Strip Ringkasan Tugas Terpadu (Ringkas, Sejajar & Mudah Dipindai) */}
-      <section
-        aria-label="Ringkasan tugas saya"
-        className={`bg-white border border-slate-200/90 shadow-xs rounded-xl overflow-hidden grid ${
-          isFieldRole
-            ? 'grid-cols-2 divide-x divide-slate-200'
-            : summary.cards.length >= 4
-            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200'
-            : 'grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200'
-        }`}
-      >
-        {summary.cards.map((card) => (
-          <button
-            key={card.id}
-            type="button"
-            onClick={() => onNavigate(card.targetPath)}
-            className="text-left p-4 sm:p-5 hover:bg-slate-50/90 transition-colors flex flex-col justify-between gap-2 cursor-pointer group"
-          >
-            <div className="flex items-baseline justify-between gap-2">
-              <span
-                className={`text-2xl sm:text-3xl font-bold font-mono tabular-nums ${
-                  card.count > 0 ? 'text-blue-800' : 'text-slate-600'
-                }`}
-              >
-                {card.count}
-              </span>
-              <ArrowRight
-                className="w-4 h-4 text-slate-500 group-hover:text-blue-800 group-hover:translate-x-0.5 transition-all shrink-0"
-                aria-hidden="true"
-              />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-slate-900 leading-snug">
-                {card.title}
-              </p>
-              {!isFieldRole && (
-                <p className="text-sm text-slate-600 mt-1 leading-snug">
-                  {card.actionLabel}
-                </p>
-              )}
-            </div>
-          </button>
-        ))}
-      </section>
+<section aria-label="Ringkasan tugas saya" className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+{summary.cards.map((card) => (
+<button key={card.id} type="button" onClick={() => onNavigate(card.targetPath)}
+className="text-left p-4 bg-white border border-slate-200 rounded-xl hover:border-blue-400 transition-colors cursor-pointer">
+<span className={`block text-2xl font-bold tabular-nums ${card.count > 0 ? 'text-blue-700' : 'text-slate-400'}`}>
+{card.count}
+</span>
+<span className="block text-sm text-slate-600 leading-snug mt-1">{card.title}</span>
+</button>
+))}
+</section>
 
       {/* Peringatan Keterlambatan Kasi jika ada */}
       {user.role === 'KASI' && kasiWarnings.length > 0 && (
@@ -498,54 +403,12 @@ export function TugasSayaView({
                 <h3 className="text-base sm:text-lg font-bold text-slate-900">
                   Daftar berkas butuh tindakan
                 </h3>
-                <p className="text-sm text-slate-600 mt-0.5">
-                  Pilih berkas atau tekan tombol biru untuk langsung memproses langkah berikutnya.
-                </p>
               </div>
               <span className="text-sm font-semibold text-slate-700 font-mono tabular-nums">
                 {displayedItems.length} berkas
               </span>
             </div>
 
-            {summary.actionableItems.length > 0 && (
-              <div
-                role="tablist"
-                aria-label="Saring jenis tugas"
-                className="flex flex-wrap items-center gap-1.5 pt-1"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={selectedQueueId === 'SEMUA'}
-                  onClick={() => setSelectedQueueId('SEMUA')}
-                  className={`px-3.5 py-2 min-h-[44px] rounded-lg text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                    selectedQueueId === 'SEMUA'
-                      ? 'bg-slate-900 text-white'
-                      : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-                  }`}
-                >
-                  Semua ({summary.actionableItems.length})
-                </button>
-                {summary.cards
-                  .filter((card) => card.count > 0)
-                  .map((card) => (
-                    <button
-                      key={card.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selectedQueueId === card.id}
-                      onClick={() => setSelectedQueueId(card.id)}
-                      className={`px-3.5 py-2 min-h-[44px] rounded-lg text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                        selectedQueueId === card.id
-                          ? 'bg-slate-900 text-white'
-                          : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-                      }`}
-                    >
-                      {card.title} ({card.count})
-                    </button>
-                  ))}
-              </div>
-            )}
           </div>
 
           {displayedItems.length === 0 ? (
@@ -590,16 +453,10 @@ export function TugasSayaView({
                       </div>
                       <p className="text-base font-semibold text-slate-900">
                         {item.namaPemohon}{' '}
-                        <span className="font-mono text-sm font-normal text-slate-600">
-                          · NIK {maskNik(item.nik)}
-                        </span>
                       </p>
                       <p className="text-sm text-slate-600">
                         {item.alamatLokasi}
                         {item.jadwal ? ` · Jadwal: ${formatDateTimeId(item.jadwal)} WIB` : ''}
-                      </p>
-                      <p className="text-sm font-medium text-blue-900">
-                        Langkah berikutnya: {getNextStepHint(item)}
                       </p>
                     </div>
 

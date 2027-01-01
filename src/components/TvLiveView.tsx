@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
   CalendarClock,
@@ -11,19 +11,19 @@ import {
   Pause,
   Play,
   RefreshCw,
-} from 'lucide-react';
-import { formatRelativeTimeId } from '../domain/notifikasi';
-import type { StatusBadgeColor } from '../domain/statusDisplay';
+} from "lucide-react";
+import { formatRelativeTimeId } from "../domain/notifikasi";
+import type { StatusBadgeColor } from "../domain/statusDisplay";
 import {
   buildTvLiveBoardData,
   getTvLiveLimits,
   sliceRotatingWindow,
   type TvLiveRow,
-} from '../domain/tvLive';
-import type { TvLiveSnapshot } from '../services/dataService';
-import { DB_STORAGE_KEY } from '../services/localDataService';
-import { formatDateTimeId } from '../utils/formatters';
-import { AtrBpnLogo } from './AtrBpnLogo';
+} from "../domain/tvLive";
+import type { TvLiveSnapshot } from "../services/dataService";
+import { DB_STORAGE_KEY } from "../services/localDataService";
+import { formatDateTimeId } from "../utils/formatters";
+import { AtrBpnLogo } from "./AtrBpnLogo";
 
 interface TvLiveViewProps {
   isAuthenticated: boolean;
@@ -32,7 +32,7 @@ interface TvLiveViewProps {
 }
 
 const STAGE_ACCENT: Record<
-  'slate' | 'amber' | 'blue' | 'purple' | 'emerald' | 'teal',
+  "slate" | "amber" | "blue" | "purple" | "emerald" | "teal",
   {
     headerBorder: string;
     countBg: string;
@@ -41,50 +41,50 @@ const STAGE_ACCENT: Record<
   }
 > = {
   slate: {
-    headerBorder: 'border-slate-700/90',
-    countBg: 'bg-slate-800 text-slate-100 border-slate-700',
-    stepBg: 'bg-slate-700 text-slate-100',
-    dotBg: 'bg-slate-400',
+    headerBorder: "border-slate-700/90",
+    countBg: "bg-slate-800 text-slate-100 border-slate-700",
+    stepBg: "bg-slate-700 text-slate-100",
+    dotBg: "bg-slate-400",
   },
   amber: {
-    headerBorder: 'border-amber-500/40',
-    countBg: 'bg-amber-500/15 text-amber-200 border-amber-500/30',
-    stepBg: 'bg-amber-600 text-white',
-    dotBg: 'bg-amber-400',
+    headerBorder: "border-amber-500/40",
+    countBg: "bg-amber-500/15 text-amber-200 border-amber-500/30",
+    stepBg: "bg-amber-600 text-white",
+    dotBg: "bg-amber-400",
   },
   blue: {
-    headerBorder: 'border-blue-500/40',
-    countBg: 'bg-blue-500/15 text-blue-200 border-blue-500/30',
-    stepBg: 'bg-blue-600 text-white',
-    dotBg: 'bg-blue-400',
+    headerBorder: "border-blue-500/40",
+    countBg: "bg-blue-500/15 text-blue-200 border-blue-500/30",
+    stepBg: "bg-blue-600 text-white",
+    dotBg: "bg-blue-400",
   },
   purple: {
-    headerBorder: 'border-purple-500/40',
-    countBg: 'bg-purple-500/15 text-purple-200 border-purple-500/30',
-    stepBg: 'bg-purple-600 text-white',
-    dotBg: 'bg-purple-400',
+    headerBorder: "border-purple-500/40",
+    countBg: "bg-purple-500/15 text-purple-200 border-purple-500/30",
+    stepBg: "bg-purple-600 text-white",
+    dotBg: "bg-purple-400",
   },
   emerald: {
-    headerBorder: 'border-emerald-500/40',
-    countBg: 'bg-emerald-500/15 text-emerald-200 border-emerald-500/30',
-    stepBg: 'bg-emerald-600 text-white',
-    dotBg: 'bg-emerald-400',
+    headerBorder: "border-emerald-500/40",
+    countBg: "bg-emerald-500/15 text-emerald-200 border-emerald-500/30",
+    stepBg: "bg-emerald-600 text-white",
+    dotBg: "bg-emerald-400",
   },
   teal: {
-    headerBorder: 'border-teal-500/40',
-    countBg: 'bg-teal-500/15 text-teal-200 border-teal-500/30',
-    stepBg: 'bg-teal-600 text-white',
-    dotBg: 'bg-teal-400',
+    headerBorder: "border-teal-500/40",
+    countBg: "bg-teal-500/15 text-teal-200 border-teal-500/30",
+    stepBg: "bg-teal-600 text-white",
+    dotBg: "bg-teal-400",
   },
 };
 
 const ROW_STATUS_BADGE: Record<StatusBadgeColor, string> = {
-  gray: 'bg-slate-800 text-slate-200 border-slate-600',
-  red: 'bg-red-950/70 text-red-200 border-red-700/70',
-  blue: 'bg-blue-950/80 text-blue-200 border-blue-700/70',
-  yellow: 'bg-amber-950/70 text-amber-200 border-amber-700/70',
-  purple: 'bg-purple-950/70 text-purple-200 border-purple-700/70',
-  green: 'bg-emerald-950/70 text-emerald-200 border-emerald-700/70',
+  gray: "bg-slate-800 text-slate-200 border-slate-600",
+  red: "bg-red-950/70 text-red-200 border-red-700/70",
+  blue: "bg-blue-950/80 text-blue-200 border-blue-700/70",
+  yellow: "bg-amber-950/70 text-amber-200 border-amber-700/70",
+  purple: "bg-purple-950/70 text-purple-200 border-purple-700/70",
+  green: "bg-emerald-950/70 text-emerald-200 border-emerald-700/70",
 };
 
 const ROTATE_INTERVAL_MS = 8_000;
@@ -105,20 +105,20 @@ export function TvLiveView({
   const [now, setNow] = useState(() => new Date());
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [viewportHeight, setViewportHeight] = useState(() =>
-    typeof window !== 'undefined' ? window.innerHeight : 720
+    typeof window !== "undefined" ? window.innerHeight : 720,
   );
 
   useEffect(() => {
     const onResize = () => {
       setViewportHeight(window.innerHeight);
     };
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
 
   const limits = useMemo(
     () => getTvLiveLimits(viewportHeight),
-    [viewportHeight]
+    [viewportHeight],
   );
 
   const fetchSnapshot = useCallback(async () => {
@@ -141,10 +141,10 @@ export function TvLiveView({
         void fetchSnapshot();
       }
     };
-    window.addEventListener('storage', onStorage);
+    window.addEventListener("storage", onStorage);
 
     if (paused) {
-      return () => window.removeEventListener('storage', onStorage);
+      return () => window.removeEventListener("storage", onStorage);
     }
 
     const timer = window.setInterval(() => {
@@ -152,7 +152,7 @@ export function TvLiveView({
     }, 15_000);
 
     return () => {
-      window.removeEventListener('storage', onStorage);
+      window.removeEventListener("storage", onStorage);
       window.clearInterval(timer);
     };
   }, [fetchSnapshot, paused]);
@@ -170,18 +170,18 @@ export function TvLiveView({
     const onFsChange = () => {
       setIsFullscreen(Boolean(document.fullscreenElement));
     };
-    document.addEventListener('fullscreenchange', onFsChange);
-    return () => document.removeEventListener('fullscreenchange', onFsChange);
+    document.addEventListener("fullscreenchange", onFsChange);
+    return () => document.removeEventListener("fullscreenchange", onFsChange);
   }, []);
 
   const board = useMemo(
     () => buildTvLiveBoardData(snapshot.items, snapshot.logs),
-    [snapshot.items, snapshot.logs]
+    [snapshot.items, snapshot.logs],
   );
 
   const totalTablePages = Math.max(
     1,
-    Math.ceil(board.boardRows.length / limits.tableRows)
+    Math.ceil(board.boardRows.length / limits.tableRows),
   );
   const hasAnyOverflow = useMemo(
     () =>
@@ -189,7 +189,7 @@ export function TvLiveView({
       board.pipelineStages.some((s) => s.items.length > limits.stageItems) ||
       board.siapDiambilRows.length > limits.siapDiambilItems ||
       board.recentUpdates.length > limits.recentUpdateItems,
-    [board, limits, totalTablePages]
+    [board, limits, totalTablePages],
   );
 
   const safePage = rotationTick % totalTablePages;
@@ -212,9 +212,9 @@ export function TvLiveView({
       sliceRotatingWindow(
         board.siapDiambilRows,
         rotationTick,
-        limits.siapDiambilItems
+        limits.siapDiambilItems,
       ),
-    [board.siapDiambilRows, rotationTick, limits.siapDiambilItems]
+    [board.siapDiambilRows, rotationTick, limits.siapDiambilItems],
   );
 
   const visibleUpdates = useMemo(
@@ -222,9 +222,9 @@ export function TvLiveView({
       sliceRotatingWindow(
         board.recentUpdates,
         rotationTick,
-        limits.recentUpdateItems
+        limits.recentUpdateItems,
       ),
-    [board.recentUpdates, rotationTick, limits.recentUpdateItems]
+    [board.recentUpdates, rotationTick, limits.recentUpdateItems],
   );
 
   async function toggleFullscreen() {
@@ -239,24 +239,24 @@ export function TvLiveView({
     }
   }
 
-  const formattedClock = new Intl.DateTimeFormat('id-ID', {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
+  const formattedClock = new Intl.DateTimeFormat("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
     hour12: false,
-    timeZone: 'Asia/Jakarta',
+    timeZone: "Asia/Jakarta",
   }).format(now);
 
-  const formattedToday = new Intl.DateTimeFormat('id-ID', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'Asia/Jakarta',
+  const formattedToday = new Intl.DateTimeFormat("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Jakarta",
   }).format(now);
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden petak text-slate-100 flex flex-col">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden tv-live petak text-slate-100 flex flex-col">
       {/* Bilah Atas TV Ringkas */}
       <header className="shrink-0 border-b border-slate-800/90 bg-slate-950/95 px-4 lg:px-5 py-2.5">
         <div className="w-full max-w-[1920px] mx-auto flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
@@ -270,15 +270,16 @@ export function TvLiveView({
                 <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-700/70 text-[11px] font-semibold text-emerald-300 whitespace-nowrap shrink-0">
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      paused ? 'bg-amber-400' : 'bg-emerald-400 animate-pulse'
+                      paused ? "bg-amber-400" : "bg-emerald-400 animate-pulse"
                     }`}
                     aria-hidden="true"
                   />
-                  <span>{paused ? 'Dijeda' : 'LIVE'}</span>
+                  <span>{paused ? "Dijeda" : "LIVE"}</span>
                 </span>
               </div>
               <p className="text-xs text-slate-300 truncate">
-                Kementerian ATR / BPN · Kantor Pertanahan · Pantauan Layanan Langsung
+                Kementerian ATR / BPN · Kantor Pertanahan · Pantauan Layanan
+                Langsung
               </p>
             </div>
           </div>
@@ -301,12 +302,18 @@ export function TvLiveView({
               >
                 {paused ? (
                   <>
-                    <Play className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                    <Play
+                      className="w-3.5 h-3.5 text-emerald-400"
+                      aria-hidden="true"
+                    />
                     <span>Lanjut</span>
                   </>
                 ) : (
                   <>
-                    <Pause className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
+                    <Pause
+                      className="w-3.5 h-3.5 text-amber-300"
+                      aria-hidden="true"
+                    />
                     <span>Jeda</span>
                   </>
                 )}
@@ -324,7 +331,9 @@ export function TvLiveView({
               <button
                 type="button"
                 onClick={() => void toggleFullscreen()}
-                aria-label={isFullscreen ? 'Keluar layar penuh' : 'Mode layar penuh'}
+                aria-label={
+                  isFullscreen ? "Keluar layar penuh" : "Mode layar penuh"
+                }
                 className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[38px] rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-100 transition-colors cursor-pointer whitespace-nowrap"
               >
                 {isFullscreen ? (
@@ -346,7 +355,7 @@ export function TvLiveView({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg bg-blue-700 hover:bg-blue-600 text-xs font-semibold text-white transition-colors cursor-pointer whitespace-nowrap"
               >
                 <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{isAuthenticated ? 'Dashboard' : 'Masuk'}</span>
+                <span>{isAuthenticated ? "Dashboard" : "Masuk"}</span>
               </button>
             </div>
           </div>
@@ -440,15 +449,15 @@ export function TvLiveView({
               const visibleItems = sliceRotatingWindow(
                 stage.items,
                 rotationTick,
-                limits.stageItems
+                limits.stageItems,
               );
               const overflowCount = Math.max(
                 0,
-                stage.count - visibleItems.length
+                stage.count - visibleItems.length,
               );
               const stagePages = Math.max(
                 1,
-                Math.ceil(stage.items.length / limits.stageItems)
+                Math.ceil(stage.items.length / limits.stageItems),
               );
 
               return (
@@ -509,7 +518,7 @@ export function TvLiveView({
 
                   {overflowCount > 0 && (
                     <p className="mt-auto shrink-0 text-[10.5px] font-semibold text-slate-300 text-center pt-0.5 border-t border-slate-800/80 tabular-nums leading-tight">
-                      +{overflowCount} lainnya · Hal{' '}
+                      +{overflowCount} lainnya · Hal{" "}
                       {(rotationTick % stagePages) + 1}/{stagePages}
                     </p>
                   )}
@@ -529,7 +538,8 @@ export function TvLiveView({
                   Papan Pantau Berkas &amp; Jadwal Pengukuran
                 </h2>
                 <p className="text-[11px] text-slate-300 truncate">
-                  Urutan prioritas: siap diambil, jadwal hari ini, lalu proses berjalan
+                  Urutan prioritas: siap diambil, jadwal hari ini, lalu proses
+                  berjalan
                 </p>
               </div>
               {totalTablePages > 1 && (
@@ -539,7 +549,7 @@ export function TvLiveView({
                     aria-label="Halaman sebelumnya"
                     onClick={() =>
                       setRotationTick(
-                        (p) => (p - 1 + totalTablePages) % totalTablePages
+                        (p) => (p - 1 + totalTablePages) % totalTablePages,
                       )
                     }
                     className="w-7 h-7 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-slate-200 cursor-pointer"
@@ -612,21 +622,22 @@ export function TvLiveView({
                             {row.statusLabel}
                           </span>
                           <p className="text-[11px] text-slate-300 mt-0.5 tabular-nums whitespace-nowrap">
-                            Tahap {row.stepNumber}/{row.stepTotal} · {row.stepLabel}
+                            Tahap {row.stepNumber}/{row.stepTotal} ·{" "}
+                            {row.stepLabel}
                           </p>
                         </td>
                         <td className="py-1.5 px-3 align-middle leading-tight">
                           <p className="text-slate-200 font-medium tabular-nums whitespace-nowrap">
                             {row.jadwal
                               ? formatDateTimeId(row.jadwal)
-                              : 'Menunggu jadwal'}
+                              : "Menunggu jadwal"}
                           </p>
                           <p className="text-[11px] text-slate-300 truncate max-w-[200px] mt-0.5">
                             {row.petugasNama
                               ? `Petugas: ${row.petugasNama}`
-                              : row.jenisPetugas === 'KJSB'
-                              ? 'Mitra KJSB'
-                              : 'Petugas belum ditunjuk'}
+                              : row.jenisPetugas === "KJSB"
+                                ? "Mitra KJSB"
+                                : "Petugas belum ditunjuk"}
                           </p>
                         </td>
                       </tr>
@@ -677,9 +688,9 @@ export function TvLiveView({
                         </p>
                       </div>
                       <span className="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-semibold shrink-0 whitespace-nowrap">
-                        {item.status === 'BERKAS_DITUTUP'
-                          ? 'Ambil BA'
-                          : 'Ambil PBT'}
+                        {item.status === "BERKAS_DITUTUP"
+                          ? "Ambil BA"
+                          : "Ambil PBT"}
                       </span>
                     </li>
                   ))}
@@ -714,10 +725,7 @@ export function TvLiveView({
               ) : (
                 <ul className="divide-y divide-slate-800/80 lg:min-h-0 lg:overflow-hidden">
                   {visibleUpdates.map((log) => (
-                    <li
-                      key={log.id}
-                      className="py-1.5 first:pt-0 last:pb-0"
-                    >
+                    <li key={log.id} className="py-1.5 first:pt-0 last:pb-0">
                       <div className="flex items-center justify-between gap-2 text-[11px]">
                         <span className="font-mono font-bold text-blue-300 truncate">
                           {log.nomorPermohonan}
@@ -743,14 +751,15 @@ export function TvLiveView({
       <footer className="shrink-0 border-t border-slate-800/80 bg-slate-950/90 px-4 lg:px-5 py-1.5">
         <div className="w-full max-w-[1920px] mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
           <p className="truncate">
-            Layar informasi umum · Otomatis diperbarui setiap 15 detik · Tanpa menampilkan data pribadi pemohon
+            Layar informasi umum · Otomatis diperbarui setiap 15 detik · Tanpa
+            menampilkan data pribadi pemohon
           </p>
           <p className="tabular-nums shrink-0">
             {paused
-              ? 'Pembaruan & pergantian halaman dijeda'
+              ? "Pembaruan & pergantian halaman dijeda"
               : hasAnyOverflow
-              ? `Pergantian halaman otomatis setiap ${ROTATE_INTERVAL_MS / 1000} detik`
-              : 'Semua berkas tampil di 1 layar penuh'}
+                ? `Pergantian halaman otomatis setiap ${ROTATE_INTERVAL_MS / 1000} detik`
+                : "Semua berkas tampil di 1 layar penuh"}
           </p>
         </div>
       </footer>

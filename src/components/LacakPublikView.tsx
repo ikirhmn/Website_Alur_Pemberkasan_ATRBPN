@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   AlertCircle,
   ArrowLeft,
@@ -12,11 +12,11 @@ import {
   ShieldCheck,
   UserCheck,
   X,
-} from 'lucide-react';
-import type { PublicTrackingResult } from '../domain/lacakPublik';
-import { formatDateTimeId } from '../utils/formatters';
-import { AtrBpnLogo } from './AtrBpnLogo';
-import { StatusBadge } from './StatusBadge';
+} from "lucide-react";
+import type { PublicTrackingResult } from "../domain/lacakPublik";
+import { formatDateTimeId } from "../utils/formatters";
+import { AtrBpnLogo } from "./AtrBpnLogo";
+import { StatusBadge } from "./StatusBadge";
 
 interface LacakPublikViewProps {
   initialNomor?: string;
@@ -37,8 +37,8 @@ export function LacakPublikView({
   onOpenTvLive,
   onUpdateUrlNomor,
 }: LacakPublikViewProps) {
-  const [inputNomor, setInputNomor] = useState(initialNomor ?? '');
-  const [searchedNomor, setSearchedNomor] = useState('');
+  const [inputNomor, setInputNomor] = useState(initialNomor ?? "");
+  const [searchedNomor, setSearchedNomor] = useState("");
   const [result, setResult] = useState<PublicTrackingResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -48,9 +48,9 @@ export function LacakPublikView({
     async (rawNomor: string, syncUrl = true) => {
       const cleaned = rawNomor.trim();
       if (!cleaned) {
-        setErrorMsg('Masukkan nomor permohonan terlebih dahulu.');
+        setErrorMsg("Masukkan nomor permohonan terlebih dahulu.");
         setResult(null);
-        setSearchedNomor('');
+        setSearchedNomor("");
         return;
       }
 
@@ -69,13 +69,13 @@ export function LacakPublikView({
         setErrorMsg(
           err instanceof Error
             ? err.message
-            : 'Gagal memeriksa status berkas. Silakan coba kembali.'
+            : "Gagal memeriksa status berkas. Silakan coba kembali.",
         );
       } finally {
         setLoading(false);
       }
     },
-    [onLookup, onUpdateUrlNomor]
+    [onLookup, onUpdateUrlNomor],
   );
 
   useEffect(() => {
@@ -110,15 +110,15 @@ export function LacakPublikView({
   }
 
   function handleReset() {
-    setInputNomor('');
-    setSearchedNomor('');
+    setInputNomor("");
+    setSearchedNomor("");
     setResult(null);
     setErrorMsg(null);
-    onUpdateUrlNomor('');
+    onUpdateUrlNomor("");
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div className="lacak min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       <a
         href="#public-tracking-main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-blue-800 focus:text-white focus:text-sm focus:font-semibold"
@@ -194,7 +194,10 @@ export function LacakPublikView({
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col sm:flex-row gap-3"
+          >
             <div className="relative flex-1">
               <label htmlFor="public-nomor-input" className="sr-only">
                 Nomor Permohonan
@@ -233,7 +236,7 @@ export function LacakPublikView({
               className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] rounded-lg bg-blue-800 hover:bg-blue-900 disabled:opacity-60 text-white text-sm sm:text-base font-semibold transition-colors cursor-pointer shrink-0"
             >
               <Search className="w-4 h-4" aria-hidden="true" />
-              <span>{loading ? 'Mencari...' : 'Lacak Berkas'}</span>
+              <span>{loading ? "Mencari..." : "Lacak Berkas"}</span>
             </button>
           </form>
 
@@ -293,223 +296,138 @@ export function LacakPublikView({
               Nomor Berkas Tidak Ditemukan
             </h2>
             <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-              Kami tidak menemukan permohonan dengan nomor{' '}
+              Kami tidak menemukan permohonan dengan nomor{" "}
               <span className="font-mono font-semibold text-slate-900">
                 {searchedNomor}
               </span>
-              . Pastikan penulisan tanda garis miring (<span className="font-mono">/</span>)
-              dan angka sudah sesuai dengan Tanda Terima Berkas Anda.
+              . Pastikan penulisan tanda garis miring (
+              <span className="font-mono">/</span>) dan angka sudah sesuai
+              dengan Tanda Terima Berkas Anda.
             </p>
           </section>
         )}
 
         {/* Hasil Pelacakan */}
         {!loading && result && (
-          <div className="space-y-6">
-            <section className="bg-white border border-slate-200 rounded-xl shadow-xs p-5 sm:p-7 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-slate-200 pb-5">
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="font-mono text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
-                      {result.nomor}
-                    </span>
-                    <StatusBadge status={result.status} />
-                  </div>
-                  <p className="text-sm text-slate-700">
-                    Pemohon:{' '}
-                    <span className="font-semibold text-slate-900">
-                      {result.namaPemohonMasked}
-                    </span>
+          <section className="muncul bg-white border border-slate-200 overflow-hidden">
+            <div className="p-6 sm:p-8 space-y-8">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <p className="text-xs text-slate-500">Nomor berkas</p>
+                  <p className="text-2xl font-bold tracking-tight tabular-nums">
+                    {result.nomor}
+                  </p>
+                  <p className="text-sm text-slate-500 mt-1">
+                    {result.namaPemohonMasked}
                   </p>
                 </div>
-                <p className="text-sm text-slate-600 sm:text-right shrink-0">
-                  Tahap{' '}
-                  <strong className="font-mono tabular-nums text-slate-900">
-                    {result.activeStepNumber}/{result.steps.length}
-                  </strong>
-                  <span className="block text-xs font-mono tabular-nums mt-0.5 text-slate-600">
-                    Diperbarui: {formatDateTimeId(result.updatedAt)} WIB
-                  </span>
-                </p>
+                <StatusBadge status={result.status} />
               </div>
 
               {result.isTerminalError && result.terminalBannerText && (
-                <div
+                <p
                   role="alert"
-                  className="p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-900 flex items-start gap-2.5"
+                  className="p-4 rounded-2xl bg-red-50 text-sm text-red-800"
                 >
-                  <AlertCircle
-                    className="w-5 h-5 text-red-700 shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <span>{result.terminalBannerText}</span>
-                </div>
+                  {result.terminalBannerText}
+                </p>
               )}
-
               {result.tenggatBayar && (
-                <div
+                <p
                   role="status"
-                  className="p-4 rounded-xl bg-amber-50 border border-amber-300 text-sm text-amber-950 flex items-start gap-2.5"
+                  className="flex gap-2.5 p-4 rounded-2xl bg-amber-50 text-sm text-amber-900"
                 >
-                  <Clock
-                    className="w-5 h-5 text-amber-800 shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <p>
-                    Batas akhir pembayaran biaya pengukuran (SPS):{' '}
-                    <strong className="font-mono tabular-nums">
-                      {formatDateTimeId(result.tenggatBayar)} WIB
-                    </strong>
-                    . Harap melunasi sebelum tenggat agar berkas tidak
-                    dibatalkan otomatis.
-                  </p>
-                </div>
+                  <Clock className="w-5 h-5 shrink-0" aria-hidden="true" />
+                  Bayar biaya pengukuran sebelum{" "}
+                  {formatDateTimeId(result.tenggatBayar)} WIB agar berkas tidak
+                  batal otomatis.
+                </p>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                  <div className="flex items-center gap-1.5 text-slate-600 font-medium">
-                    <MapPin className="w-4 h-4 text-blue-800" aria-hidden="true" />
-                    <span>Wilayah Bidang</span>
-                  </div>
-                  <p className="font-semibold text-slate-900">
-                    {result.lokasiSingkat}
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                  <div className="flex items-center gap-1.5 text-slate-600 font-medium">
-                    <Calendar
-                      className="w-4 h-4 text-blue-800"
-                      aria-hidden="true"
+              <ol className="flex gap-2">
+                {result.phases.map((phase) => (
+                  <li key={phase.id} className="flex-1 min-w-0">
+                    <span
+                      className={`block h-1.5 rounded-full ${phase.completed ? "bg-blue-600" : phase.current ? "bg-blue-300 animate-pulse" : "bg-slate-200"}`}
                     />
-                    <span>Jadwal Pengukuran</span>
-                  </div>
-                  <p className="font-semibold font-mono tabular-nums text-slate-900">
-                    {result.jadwal
-                      ? `${formatDateTimeId(result.jadwal)} WIB`
-                      : 'Belum dijadwalkan'}
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                  <div className="flex items-center gap-1.5 text-slate-600 font-medium">
-                    <UserCheck
-                      className="w-4 h-4 text-blue-800"
-                      aria-hidden="true"
-                    />
-                    <span>Tim Pelaksana</span>
-                  </div>
-                  <p className="font-semibold text-slate-900">
-                    {result.jenisPetugas === 'KJSB'
-                      ? 'Petugas KJSB'
-                      : result.jenisPetugas === 'ASN'
-                      ? 'Petugas Ukur BPN'
-                      : 'Belum ditentukan'}
-                  </p>
-                </div>
-              </div>
-
-              {/* Progres 5 Fase */}
-              <div className="space-y-2.5">
-                <h2 className="text-sm font-bold text-slate-900">
-                  Tahapan Layanan
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
-                  {result.phases.map((phase) => (
-                    <div
-                      key={phase.id}
-                      className={`p-3 rounded-lg border text-sm ${
-                        phase.completed
-                          ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
-                          : phase.current
-                          ? 'bg-blue-800 border-blue-800 text-white'
-                          : 'bg-slate-50 border-slate-200 text-slate-600'
-                      }`}
+                    <span
+                      className={`mt-2 flex items-start gap-1 text-[11px] sm:text-xs leading-snug ${phase.current ? "font-bold text-blue-800" : phase.completed ? "text-slate-700" : "text-slate-400"}`}
                     >
-                      <div className="flex items-center gap-1.5 font-semibold">
-                        {phase.completed ? (
-                          <CheckCircle2
-                            className="w-4 h-4 text-emerald-700 shrink-0"
-                            aria-hidden="true"
-                          />
-                        ) : (
-                          <Clock
-                            className="w-4 h-4 shrink-0"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span>{phase.label}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* Riwayat Publik */}
-            <section className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
-              <div className="px-5 py-4 border-b border-slate-200 bg-slate-50">
-                <h2 className="text-base font-bold text-slate-900">
-                  Riwayat Perjalanan Berkas
-                </h2>
-                <p className="text-sm text-slate-600 mt-0.5">
-                  Ringkasan perubahan status dari awal diterima hingga saat ini.
-                </p>
-              </div>
-
-              {result.riwayat.length === 0 ? (
-                <p className="p-6 text-sm text-slate-600 text-center">
-                  Belum ada catatan riwayat untuk berkas ini.
-                </p>
-              ) : (
-                <ol className="p-5 sm:p-6 space-y-0">
-                  {result.riwayat.map((entry, idx) => {
-                    const isLast = idx === result.riwayat.length - 1;
-                    return (
-                      <li
-                        key={entry.id}
-                        className="relative pl-7 pb-5 last:pb-0"
-                      >
-                        {!isLast && (
-                          <span
-                            aria-hidden="true"
-                            className="absolute left-[9px] top-4 bottom-0 w-0.5 bg-slate-200"
-                          />
-                        )}
-                        <span
+                      {phase.completed && (
+                        <CheckCircle2
+                          className="w-3.5 h-3.5 shrink-0 text-blue-600"
                           aria-hidden="true"
-                          className={`absolute left-0 top-1.5 w-5 h-5 rounded-full border-2 bg-white flex items-center justify-center ${
-                            isLast ? 'border-blue-800' : 'border-slate-400'
-                          }`}
-                        >
-                          <span
-                            className={`w-2 h-2 rounded-full ${
-                              isLast ? 'bg-blue-800' : 'bg-slate-400'
-                            }`}
-                          />
-                        </span>
-                        <div className="border border-slate-200 rounded-xl p-4 bg-slate-50/40 space-y-1.5">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <StatusBadge status={entry.keStatus} />
-                            <time
-                              dateTime={entry.kapan}
-                              className="font-mono text-xs sm:text-sm tabular-nums text-slate-600"
-                            >
-                              {formatDateTimeId(entry.kapan)} WIB
-                            </time>
-                          </div>
-                          <p className="text-sm text-slate-800 leading-relaxed">
-                            {entry.ringkasan}
-                          </p>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ol>
-              )}
-            </section>
-          </div>
+                        />
+                      )}
+                      {phase.label}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+
+              <dl className="grid sm:grid-cols-3 gap-5 pt-6 border-t border-slate-100">
+                {[
+                  {
+                    Icon: MapPin,
+                    label: "Wilayah",
+                    value: result.lokasiSingkat,
+                  },
+                  {
+                    Icon: Calendar,
+                    label: "Jadwal ukur",
+                    value: result.jadwal
+                      ? `${formatDateTimeId(result.jadwal)} WIB`
+                      : "Belum dijadwalkan",
+                  },
+                  {
+                    Icon: UserCheck,
+                    label: "Pelaksana",
+                    value:
+                      result.jenisPetugas === "KJSB"
+                        ? "Petugas KJSB"
+                        : result.jenisPetugas === "ASN"
+                          ? "Petugas Ukur BPN"
+                          : "Belum ditentukan",
+                  },
+                ].map(({ Icon, label, value }) => (
+                  <div key={label} className="flex gap-3">
+                    <span className="w-10 h-10 shrink-0 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center">
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <span>
+                      <dt className="text-xs text-slate-500">{label}</dt>
+                      <dd className="text-sm font-semibold">{value}</dd>
+                    </span>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <details className="border-t border-slate-100 bg-slate-50 px-6 sm:px-8">
+              <summary className="py-4 text-sm font-semibold text-blue-800 cursor-pointer">
+                Lihat riwayat ({result.riwayat.length})
+              </summary>
+              <ol className="pb-6 ml-1 border-l-2 border-slate-200">
+                {[...result.riwayat].reverse().map((entry) => (
+                  <li key={entry.id} className="relative pl-5 pb-5 last:pb-0">
+                    <span
+                      className="absolute -left-[6px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-600"
+                      aria-hidden="true"
+                    />
+                    <time
+                      dateTime={entry.kapan}
+                      className="block text-xs text-slate-500"
+                    >
+                      {formatDateTimeId(entry.kapan)} WIB
+                    </time>
+                    <p className="text-sm text-slate-800 mt-0.5">
+                      {entry.ringkasan}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          </section>
         )}
       </main>
 

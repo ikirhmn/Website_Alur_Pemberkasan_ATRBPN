@@ -261,27 +261,11 @@ export function AppShell({
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
             <div className="flex items-center gap-2 min-w-0 text-sm sm:text-base">
-              <span className="hidden sm:inline text-slate-600 whitespace-nowrap">
-                Layanan Pengukuran
-              </span>
-              <span
-                className="hidden sm:inline text-slate-400"
-                aria-hidden="true"
-              >
-                /
-              </span>
               <h1 className="font-bold text-slate-900 truncate">{pageTitle}</h1>
             </div>
           </div>
 
           <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-            <span className="hidden xl:inline text-sm text-slate-600 whitespace-nowrap">
-              {todayFormatted}
-            </span>
-            <span
-              className="hidden xl:inline h-4 w-px bg-slate-200"
-              aria-hidden="true"
-            />
             <button
               type="button"
               onClick={() => onNavigate('/tv-live')}
@@ -301,22 +285,6 @@ export function AppShell({
               onSelectItem={onSelectNotifikasi}
               onMarkAllRead={onMarkAllNotifRead}
             />
-            <div className="hidden md:block text-right text-sm">
-              <p className="font-semibold text-slate-900 whitespace-nowrap">
-                {user.nama}
-              </p>
-              <p className="text-slate-600 whitespace-nowrap">
-                {ROLE_PLAIN_LABELS[user.role]}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={onLogout}
-              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[44px] text-sm font-semibold text-slate-800 hover:text-slate-950 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <LogOut className="w-4 h-4" aria-hidden="true" />
-              <span className="hidden sm:inline">Keluar</span>
-            </button>
           </div>
         </header>
 
