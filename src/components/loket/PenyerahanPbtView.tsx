@@ -1,4 +1,10 @@
-import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -9,29 +15,29 @@ import {
   MessageCircle,
   Send,
   Upload,
-} from 'lucide-react';
+} from "lucide-react";
 import {
   buildKutipanPbtNotificationLinks,
   isValidBhumiUrl,
-} from '../../domain/akhir';
-import type { LampiranBerkas, Permohonan } from '../../domain/types';
-import { maskNik } from '../../domain/workflow';
-import type { SerahkanKutipanPbtInput } from '../../services/dataService';
-import { formatDateTimeId } from '../../utils/formatters';
-import { StatusBadge } from '../StatusBadge';
-import { TermTooltip } from '../TermTooltip';
+} from "../../domain/akhir";
+import type { LampiranBerkas, Permohonan } from "../../domain/types";
+import { maskNik } from "../../domain/workflow";
+import type { SerahkanKutipanPbtInput } from "../../services/dataService";
+import { formatDateTimeId } from "../../utils/formatters";
+import { StatusBadge } from "../StatusBadge";
+import { TermTooltip } from "../TermTooltip";
 
 interface PenyerahanPbtViewProps {
   permohonanList: Permohonan[];
   initialSelectedId?: string;
   onSerahkanPbt: (
     permohonanId: string,
-    input: SerahkanKutipanPbtInput
+    input: SerahkanKutipanPbtInput,
   ) => Promise<Permohonan>;
   onOpenDetail: (permohonanId: string) => void;
 }
 
-type PbtQueueTab = 'pbt' | 'ditutup' | 'selesai';
+type PbtQueueTab = "pbt" | "ditutup" | "selesai";
 
 export function PenyerahanPbtView({
   permohonanList,
@@ -40,20 +46,24 @@ export function PenyerahanPbtView({
   onOpenDetail,
 }: PenyerahanPbtViewProps) {
   const siapPbtList = useMemo(
-    () => permohonanList.filter((p) => p.status === 'VERIFIKASI_LOLOS'),
-    [permohonanList]
+    () => permohonanList.filter((p) => p.status === "VERIFIKASI_LOLOS"),
+    [permohonanList],
   );
   const berkasDitutupList = useMemo(
-    () => permohonanList.filter((p) => p.status === 'BERKAS_DITUTUP'),
-    [permohonanList]
+    () => permohonanList.filter((p) => p.status === "BERKAS_DITUTUP"),
+    [permohonanList],
   );
   const selesaiList = useMemo(
-    () => permohonanList.filter((p) => p.status === 'KUTIPAN_PBT_DISERAHKAN'),
-    [permohonanList]
+    () => permohonanList.filter((p) => p.status === "KUTIPAN_PBT_DISERAHKAN"),
+    [permohonanList],
   );
 
   const [tab, setTab] = useState<PbtQueueTab>(() =>
-    siapPbtList.length > 0 ? 'pbt' : berkasDitutupList.length > 0 ? 'ditutup' : 'selesai'
+    siapPbtList.length > 0
+      ? "pbt"
+      : berkasDitutupList.length > 0
+        ? "ditutup"
+        : "selesai",
   );
   const [selectedId, setSelectedId] = useState<string>(() => {
     if (
@@ -63,10 +73,7 @@ export function PenyerahanPbtView({
       return initialSelectedId;
     }
     return (
-      siapPbtList[0]?.id ??
-      berkasDitutupList[0]?.id ??
-      selesaiList[0]?.id ??
-      ''
+      siapPbtList[0]?.id ?? berkasDitutupList[0]?.id ?? selesaiList[0]?.id ?? ""
     );
   });
 
@@ -75,29 +82,28 @@ export function PenyerahanPbtView({
     const match = permohonanList.find((p) => p.id === initialSelectedId);
     if (!match) return;
     setSelectedId(match.id);
-    if (match.status === 'VERIFIKASI_LOLOS') setTab('pbt');
-    else if (match.status === 'BERKAS_DITUTUP') setTab('ditutup');
-    else if (match.status === 'KUTIPAN_PBT_DISERAHKAN') setTab('selesai');
+    if (match.status === "VERIFIKASI_LOLOS") setTab("pbt");
+    else if (match.status === "BERKAS_DITUTUP") setTab("ditutup");
+    else if (match.status === "KUTIPAN_PBT_DISERAHKAN") setTab("selesai");
   }, [initialSelectedId, permohonanList]);
 
   const activeList = useMemo(() => {
-    if (tab === 'pbt') return siapPbtList;
-    if (tab === 'ditutup') return berkasDitutupList;
+    if (tab === "pbt") return siapPbtList;
+    if (tab === "ditutup") return berkasDitutupList;
     return selesaiList;
   }, [tab, siapPbtList, berkasDitutupList, selesaiList]);
 
   const selected = useMemo(
-    () =>
-      activeList.find((p) => p.id === selectedId) ?? activeList[0] ?? null,
-    [activeList, selectedId]
+    () => activeList.find((p) => p.id === selectedId) ?? activeList[0] ?? null,
+    [activeList, selectedId],
   );
 
   const [fileKutipanPbt, setFileKutipanPbt] = useState<
     LampiranBerkas | undefined
   >(undefined);
-  const [linkBhumi, setLinkBhumi] = useState('');
-  const [penerimaNama, setPenerimaNama] = useState('');
-  const [catatan, setCatatan] = useState('');
+  const [linkBhumi, setLinkBhumi] = useState("");
+  const [penerimaNama, setPenerimaNama] = useState("");
+  const [catatan, setCatatan] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -105,21 +111,21 @@ export function PenyerahanPbtView({
   useEffect(() => {
     if (!selected) return;
     setFileKutipanPbt(selected.penyerahanPbt?.fileKutipanPbt);
-    setLinkBhumi(selected.penyerahanPbt?.linkBhumiAtrBpn ?? '');
+    setLinkBhumi(selected.penyerahanPbt?.linkBhumiAtrBpn ?? "");
     setPenerimaNama(
-      selected.penyerahanPbt?.penerimaNama ?? selected.namaPemohon
+      selected.penyerahanPbt?.penerimaNama ?? selected.namaPemohon,
     );
-    setCatatan('');
+    setCatatan("");
     setErrorMessage(null);
   }, [selected?.id, selected?.status]);
 
   const notificationLinks = useMemo(() => {
     if (!selected) return null;
     const jenis =
-      selected.status === 'BERKAS_DITUTUP' ||
-      selected.penyerahanPbt?.jenisPenyerahan === 'BERKAS_DITUTUP'
-        ? 'BERKAS_DITUTUP'
-        : 'KUTIPAN_PBT';
+      selected.status === "BERKAS_DITUTUP" ||
+      selected.penyerahanPbt?.jenisPenyerahan === "BERKAS_DITUTUP"
+        ? "BERKAS_DITUTUP"
+        : "KUTIPAN_PBT";
     return buildKutipanPbtNotificationLinks(selected, {
       jenisPenyerahan: jenis,
       fileNama: fileKutipanPbt?.namaFile,
@@ -132,13 +138,13 @@ export function PenyerahanPbtView({
     if (!file) return;
     setFileKutipanPbt({
       id: `doc-pbt-${Date.now()}`,
-      jenis: 'kutipanPbt',
+      jenis: "kutipanPbt",
       namaFile: file.name,
       ukuranByte: file.size,
-      tipeMime: file.type || 'application/octet-stream',
+      tipeMime: file.type || "application/octet-stream",
       uploadedAt: new Date().toISOString(),
     });
-    e.target.value = '';
+    e.target.value = "";
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -148,16 +154,16 @@ export function PenyerahanPbtView({
     setErrorMessage(null);
     setSuccessMessage(null);
 
-    if (selected.status === 'VERIFIKASI_LOLOS') {
+    if (selected.status === "VERIFIKASI_LOLOS") {
       if (linkBhumi.trim() && !isValidBhumiUrl(linkBhumi)) {
         setErrorMessage(
-          'Tautan Bhumi ATR/BPN harus diawali dengan https:// atau http://.'
+          "Tautan Bhumi ATR/BPN harus diawali dengan https:// atau http://.",
         );
         return;
       }
       if (!fileKutipanPbt && !linkBhumi.trim()) {
         setErrorMessage(
-          'Unggah file Kutipan Peta Bidang Tanah (PBT) dan/atau isi tautan Bhumi ATR/BPN.'
+          "Unggah file Kutipan Peta Bidang Tanah (PBT) dan/atau isi tautan Bhumi ATR/BPN.",
         );
         return;
       }
@@ -172,19 +178,21 @@ export function PenyerahanPbtView({
         catatan,
       });
       setSuccessMessage(
-        updated.penyerahanPbt?.jenisPenyerahan === 'BERKAS_DITUTUP'
+        updated.penyerahanPbt?.jenisPenyerahan === "BERKAS_DITUTUP"
           ? `Berkas ditutup ${updated.nomor} telah diserahkan kepada ${
               updated.penyerahanPbt.penerimaNama ?? updated.namaPemohon
             }.`
           : `Hasil pengukuran berkas ${updated.nomor} berhasil diserahkan kepada ${
               updated.penyerahanPbt?.penerimaNama ?? updated.namaPemohon
-            }.`
+            }.`,
       );
-      setTab('selesai');
+      setTab("selesai");
       setSelectedId(updated.id);
     } catch (err) {
       setErrorMessage(
-        err instanceof Error ? err.message : 'Gagal menyimpan penyerahan berkas.'
+        err instanceof Error
+          ? err.message
+          : "Gagal menyimpan penyerahan berkas.",
       );
     } finally {
       setSubmitting(false);
@@ -192,13 +200,15 @@ export function PenyerahanPbtView({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="antrean space-y-6">
       <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
         <h2 className="text-xl font-bold text-slate-900">
           Serahkan Hasil ke Pemohon
         </h2>
         <p className="text-sm text-slate-700 mt-1">
-          Unggah kutipan <TermTooltip term="PBT" /> atau tautan peta Bhumi ATR/BPN untuk berkas yang sudah lolos pemeriksaan, atau serahkan berkas yang ditutup ke pemohon.
+          Unggah kutipan <TermTooltip term="PBT" /> atau tautan peta Bhumi
+          ATR/BPN untuk berkas yang sudah lolos pemeriksaan, atau serahkan
+          berkas yang ditutup ke pemohon.
         </p>
       </section>
 
@@ -221,33 +231,33 @@ export function PenyerahanPbtView({
           <div className="p-2 border-b border-slate-200 bg-slate-50 grid grid-cols-3 gap-1">
             <button
               type="button"
-              onClick={() => setTab('pbt')}
+              onClick={() => setTab("pbt")}
               className={`px-2 py-2 min-h-[42px] text-sm font-semibold rounded-lg cursor-pointer ${
-                tab === 'pbt'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-700 hover:text-slate-900'
+                tab === "pbt"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-slate-700 hover:text-slate-900"
               }`}
             >
               Siap serah ({siapPbtList.length})
             </button>
             <button
               type="button"
-              onClick={() => setTab('ditutup')}
+              onClick={() => setTab("ditutup")}
               className={`px-2 py-2 min-h-[42px] text-sm font-semibold rounded-lg cursor-pointer ${
-                tab === 'ditutup'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-700 hover:text-slate-900'
+                tab === "ditutup"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-slate-700 hover:text-slate-900"
               }`}
             >
               Ditutup ({berkasDitutupList.length})
             </button>
             <button
               type="button"
-              onClick={() => setTab('selesai')}
+              onClick={() => setTab("selesai")}
               className={`px-2 py-2 min-h-[42px] text-sm font-semibold rounded-lg cursor-pointer ${
-                tab === 'selesai'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-700 hover:text-slate-900'
+                tab === "selesai"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-slate-700 hover:text-slate-900"
               }`}
             >
               Selesai ({selesaiList.length})
@@ -256,11 +266,11 @@ export function PenyerahanPbtView({
 
           {activeList.length === 0 ? (
             <div className="p-6 text-center text-sm text-slate-600">
-              {tab === 'pbt'
-                ? 'Belum ada tugas. Tidak ada hasil siap diserahkan saat ini.'
-                : tab === 'ditutup'
-                ? 'Belum ada tugas. Tidak ada berkas ditutup yang menunggu diambil pemohon.'
-                : 'Belum ada riwayat berkas yang diserahkan.'}
+              {tab === "pbt"
+                ? "Belum ada tugas. Tidak ada hasil siap diserahkan saat ini."
+                : tab === "ditutup"
+                  ? "Belum ada tugas. Tidak ada berkas ditutup yang menunggu diambil pemohon."
+                  : "Belum ada riwayat berkas yang diserahkan."}
             </div>
           ) : (
             <div className="divide-y divide-slate-200 max-h-[580px] overflow-y-auto">
@@ -273,7 +283,9 @@ export function PenyerahanPbtView({
                     setSuccessMessage(null);
                   }}
                   className={`w-full text-left p-4 space-y-2 transition-colors cursor-pointer ${
-                    item.id === selected?.id ? 'bg-blue-50' : 'hover:bg-slate-50'
+                    item.id === selected?.id
+                      ? "bg-blue-50"
+                      : "hover:bg-slate-50"
                   }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
@@ -314,8 +326,9 @@ export function PenyerahanPbtView({
                     {selected.namaPemohon}
                   </h3>
                   <p className="text-sm text-slate-600 mt-0.5">
-                    NIK: <span className="font-mono">{maskNik(selected.nik)}</span> ·
-                    WA: <span className="font-mono">{selected.kontakWa}</span> ·{' '}
+                    NIK:{" "}
+                    <span className="font-mono">{maskNik(selected.nik)}</span> ·
+                    WA: <span className="font-mono">{selected.kontakWa}</span> ·{" "}
                     {selected.kontakEmail}
                   </p>
                   <p className="text-sm text-slate-600 mt-0.5">
@@ -332,7 +345,7 @@ export function PenyerahanPbtView({
                 </button>
               </div>
 
-              {selected.status === 'KUTIPAN_PBT_DISERAHKAN' ? (
+              {selected.status === "KUTIPAN_PBT_DISERAHKAN" ? (
                 <div className="space-y-4">
                   <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2 text-sm text-emerald-950">
                     <div className="flex items-center gap-2 font-bold">
@@ -342,9 +355,9 @@ export function PenyerahanPbtView({
                       />
                       <span>
                         {selected.penyerahanPbt?.jenisPenyerahan ===
-                        'BERKAS_DITUTUP'
-                          ? 'Berkas Ditutup Telah Diserahkan ke Pemohon'
-                          : 'Kutipan Peta Bidang Tanah (PBT) Telah Diserahkan'}
+                        "BERKAS_DITUTUP"
+                          ? "Berkas Ditutup Telah Diserahkan ke Pemohon"
+                          : "Kutipan Peta Bidang Tanah (PBT) Telah Diserahkan"}
                       </span>
                     </div>
 
@@ -360,7 +373,9 @@ export function PenyerahanPbtView({
                         <div>
                           <dt className="text-slate-600">Waktu penyerahan</dt>
                           <dd className="font-mono text-slate-900 mt-0.5">
-                            {formatDateTimeId(selected.penyerahanPbt.diserahkanAt)}
+                            {formatDateTimeId(
+                              selected.penyerahanPbt.diserahkanAt,
+                            )}
                           </dd>
                         </div>
                         <div>
@@ -442,7 +457,7 @@ export function PenyerahanPbtView({
                     </div>
                   )}
 
-                  {selected.status === 'BERKAS_DITUTUP' ? (
+                  {selected.status === "BERKAS_DITUTUP" ? (
                     <div className="p-4 rounded-xl bg-slate-50 border border-slate-300 space-y-2 text-sm">
                       <div className="flex items-center gap-2 text-base font-bold text-slate-900">
                         <FileX2
@@ -454,26 +469,30 @@ export function PenyerahanPbtView({
                       {selected.penutupanBerkas ? (
                         <>
                           <p>
-                            <strong>Nomor <TermTooltip term="Berita acara" /> Penutupan:</strong>{' '}
+                            <strong>
+                              Nomor <TermTooltip term="Berita acara" />{" "}
+                              Penutupan:
+                            </strong>{" "}
                             <span className="font-mono">
                               {selected.penutupanBerkas.nomorBeritaAcara}
-                            </span>{' '}
+                            </span>{" "}
                             ({selected.penutupanBerkas.tanggalPenutupan})
                           </p>
                           <p>
-                            <strong>Alasan:</strong>{' '}
+                            <strong>Alasan:</strong>{" "}
                             {selected.penutupanBerkas.alasan}
                           </p>
                           {selected.penutupanBerkas.catatan && (
                             <p>
-                              <strong>Catatan Kasi:</strong>{' '}
+                              <strong>Catatan Kasi:</strong>{" "}
                               {selected.penutupanBerkas.catatan}
                             </p>
                           )}
                         </>
                       ) : (
                         <p className="text-slate-700">
-                          Berkas telah ditutup oleh Kasi Survei &amp; Pemetaan dan siap diserahkan kembali kepada pemohon di Loket.
+                          Berkas telah ditutup oleh Kasi Survei &amp; Pemetaan
+                          dan siap diserahkan kembali kepada pemohon di Loket.
                         </p>
                       )}
                     </div>
@@ -482,10 +501,12 @@ export function PenyerahanPbtView({
                       {/* Upload Kutipan PBT + Link Bhumi */}
                       <div className="p-4 rounded-xl border border-slate-200 space-y-2">
                         <p className="text-sm font-bold text-slate-900">
-                          1. Unggah Kutipan <TermTooltip term="PBT" /> (Gambar Peta Bidang)
+                          1. Unggah Kutipan <TermTooltip term="PBT" /> (Gambar
+                          Peta Bidang)
                         </p>
                         <p className="text-sm text-slate-600">
-                          Unggah file gambar peta (PDF/gambar) dan/atau isi tautan Bhumi ATR/BPN di bawah.
+                          Unggah file gambar peta (PDF/gambar) dan/atau isi
+                          tautan Bhumi ATR/BPN di bawah.
                         </p>
                         <div className="flex flex-wrap items-center gap-3 pt-1">
                           <label
@@ -495,8 +516,8 @@ export function PenyerahanPbtView({
                             <Upload className="w-4 h-4" aria-hidden="true" />
                             <span>
                               {fileKutipanPbt
-                                ? 'Ganti File Kutipan PBT'
-                                : 'Pilih File Kutipan PBT'}
+                                ? "Ganti File Kutipan PBT"
+                                : "Pilih File Kutipan PBT"}
                             </span>
                           </label>
                           <input
@@ -509,7 +530,7 @@ export function PenyerahanPbtView({
                           <span className="text-sm text-slate-600 break-all">
                             {fileKutipanPbt
                               ? `Terlampir: ${fileKutipanPbt.namaFile}`
-                              : 'Belum ada file peta.'}
+                              : "Belum ada file peta."}
                           </span>
                         </div>
                       </div>
@@ -519,7 +540,8 @@ export function PenyerahanPbtView({
                           htmlFor="loket-bhumi-url"
                           className="block text-sm font-medium text-slate-800 mb-1.5"
                         >
-                          2. Tautan Bhumi ATR/BPN (Opsional jika file sudah diunggah)
+                          2. Tautan Bhumi ATR/BPN (Opsional jika file sudah
+                          diunggah)
                         </label>
                         <input
                           id="loket-bhumi-url"
@@ -609,15 +631,15 @@ export function PenyerahanPbtView({
                       disabled={submitting}
                       className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] bg-blue-800 hover:bg-blue-900 disabled:opacity-60 text-white text-sm font-semibold rounded-lg cursor-pointer"
                     >
-                      {selected.status === 'BERKAS_DITUTUP' ? (
+                      {selected.status === "BERKAS_DITUTUP" ? (
                         <Send className="w-4 h-4" aria-hidden="true" />
                       ) : (
                         <FileCheck2 className="w-4 h-4" aria-hidden="true" />
                       )}
                       <span>
                         {submitting
-                          ? 'Menyimpan Penyerahan...'
-                          : 'Serahkan hasil ke pemohon'}
+                          ? "Menyimpan Penyerahan..."
+                          : "Serahkan hasil ke pemohon"}
                       </span>
                     </button>
                   </div>

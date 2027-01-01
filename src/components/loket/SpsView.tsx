@@ -1,4 +1,10 @@
-import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import {
   AlertCircle,
   AlertTriangle,
@@ -8,22 +14,26 @@ import {
   Printer,
   Receipt,
   Upload,
-} from 'lucide-react';
+} from "lucide-react";
 import {
   buildSpsNotificationLinks,
   calculateSpsDates,
   formatRupiah,
   isHampirLewatTenggat,
-} from '../../domain/loket';
-import { getStatusDisplay } from '../../domain/statusDisplay';
-import type { LampiranBerkas, Permohonan, PublicUser } from '../../domain/types';
+} from "../../domain/loket";
+import { getStatusDisplay } from "../../domain/statusDisplay";
+import type {
+  LampiranBerkas,
+  Permohonan,
+  PublicUser,
+} from "../../domain/types";
 import type {
   KonfirmasiBayarInput,
   TerbitkanSpsInput,
-} from '../../services/dataService';
-import { StatusBadge } from '../StatusBadge';
-import { TermTooltip } from '../TermTooltip';
-import { TandaTerimaModal } from './TandaTerimaModal';
+} from "../../services/dataService";
+import { StatusBadge } from "../StatusBadge";
+import { TermTooltip } from "../TermTooltip";
+import { TandaTerimaModal } from "./TandaTerimaModal";
 
 interface SpsViewProps {
   permohonanList: Permohonan[];
@@ -31,26 +41,26 @@ interface SpsViewProps {
   initialSelectedId?: string;
   onTerbitkanSps: (
     permohonanId: string,
-    input: TerbitkanSpsInput
+    input: TerbitkanSpsInput,
   ) => Promise<Permohonan>;
   onKonfirmasiBayar: (
     permohonanId: string,
-    input: KonfirmasiBayarInput
+    input: KonfirmasiBayarInput,
   ) => Promise<Permohonan>;
   onRunAutoBatal: () => Promise<Permohonan[]>;
   onOpenDetail: (permohonanId: string) => void;
 }
 
 function formatDateTimeId(iso: string | undefined): string {
-  if (!iso) return '-';
-  return new Intl.DateTimeFormat('id-ID', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
+  if (!iso) return "-";
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
     hour12: false,
-    timeZone: 'Asia/Jakarta',
+    timeZone: "Asia/Jakarta",
   }).format(new Date(iso));
 }
 
@@ -67,13 +77,13 @@ export function SpsView({
     () =>
       permohonanList.filter(
         (p) =>
-          p.status === 'JADWAL_DIPILIH' ||
-          p.status === 'SPS_TERBIT' ||
-          p.status === 'MENUNGGU_BAYAR' ||
-          p.status === 'LUNAS' ||
-          p.status === 'BATAL'
+          p.status === "JADWAL_DIPILIH" ||
+          p.status === "SPS_TERBIT" ||
+          p.status === "MENUNGGU_BAYAR" ||
+          p.status === "LUNAS" ||
+          p.status === "BATAL",
       ),
-    [permohonanList]
+    [permohonanList],
   );
 
   const [selectedId, setSelectedId] = useState<string>(() => {
@@ -85,11 +95,11 @@ export function SpsView({
     }
     const firstActionable = queueItems.find(
       (p) =>
-        p.status === 'JADWAL_DIPILIH' ||
-        p.status === 'SPS_TERBIT' ||
-        p.status === 'MENUNGGU_BAYAR'
+        p.status === "JADWAL_DIPILIH" ||
+        p.status === "SPS_TERBIT" ||
+        p.status === "MENUNGGU_BAYAR",
     );
-    return firstActionable?.id ?? queueItems[0]?.id ?? '';
+    return firstActionable?.id ?? queueItems[0]?.id ?? "";
   });
 
   useEffect(() => {
@@ -103,34 +113,34 @@ export function SpsView({
 
   const selected = useMemo(
     () => permohonanList.find((p) => p.id === selectedId) ?? null,
-    [permohonanList, selectedId]
+    [permohonanList, selectedId],
   );
 
-  const [nomorSps, setNomorSps] = useState('');
-  const [nominalStr, setNominalStr] = useState('');
-  const [catatanSps, setCatatanSps] = useState('');
+  const [nomorSps, setNomorSps] = useState("");
+  const [nominalStr, setNominalStr] = useState("");
+  const [catatanSps, setCatatanSps] = useState("");
 
-  const [ntpn, setNtpn] = useState('');
+  const [ntpn, setNtpn] = useState("");
   const [buktiBayar, setBuktiBayar] = useState<LampiranBerkas | null>(null);
-  const [catatanBayar, setCatatanBayar] = useState('');
+  const [catatanBayar, setCatatanBayar] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [statusFeedback, setStatusFeedback] = useState<string | null>(null);
   const [tandaTerimaTarget, setTandaTerimaTarget] = useState<Permohonan | null>(
-    null
+    null,
   );
 
   useEffect(() => {
     if (!selected) return;
-    const seq = selected.nomor.split('/').pop() ?? '001';
+    const seq = selected.nomor.split("/").pop() ?? "001";
     const year = new Date().getFullYear();
     setNomorSps(selected.sps?.nomorSps ?? `SPS/${year}/${seq}`);
-    setNominalStr(selected.sps ? String(selected.sps.nominal) : '');
-    setCatatanSps('');
-    setNtpn(selected.sps?.ntpn ?? '');
+    setNominalStr(selected.sps ? String(selected.sps.nominal) : "");
+    setCatatanSps("");
+    setNtpn(selected.sps?.ntpn ?? "");
     setBuktiBayar(selected.sps?.buktiBayar ?? null);
-    setCatatanBayar('');
+    setCatatanBayar("");
     setErrorMessage(null);
   }, [selected?.id, selected?.updatedAt]);
 
@@ -148,20 +158,20 @@ export function SpsView({
     return buildSpsNotificationLinks(selected);
   }, [selected]);
 
-  const parsedNominal = Number.parseInt(nominalStr.replace(/\D/g, ''), 10);
+  const parsedNominal = Number.parseInt(nominalStr.replace(/\D/g, ""), 10);
 
   function handleBuktiBayarSelect(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
     setBuktiBayar({
       id: `doc-pnbp-${Date.now()}`,
-      jenis: 'buktiBayarPnbp',
+      jenis: "buktiBayarPnbp",
       namaFile: file.name,
       ukuranByte: file.size,
-      tipeMime: file.type || 'application/octet-stream',
+      tipeMime: file.type || "application/octet-stream",
       uploadedAt: new Date().toISOString(),
     });
-    e.target.value = '';
+    e.target.value = "";
   }
 
   async function handleTerbitkanSpsSubmit(e: FormEvent) {
@@ -171,11 +181,11 @@ export function SpsView({
     setStatusFeedback(null);
 
     if (!nomorSps.trim()) {
-      setErrorMessage('Nomor SPS wajib diisi.');
+      setErrorMessage("Nomor SPS wajib diisi.");
       return;
     }
     if (!Number.isFinite(parsedNominal) || parsedNominal <= 0) {
-      setErrorMessage('Nominal SPS harus lebih besar dari 0.');
+      setErrorMessage("Nominal SPS harus lebih besar dari 0.");
       return;
     }
 
@@ -187,11 +197,11 @@ export function SpsView({
         catatan: catatanSps,
       });
       setStatusFeedback(
-        `Tagihan ${updated.sps?.nomorSps} diterbitkan. Status berubah menjadi Menunggu pembayaran dengan batas waktu H-1.`
+        `Tagihan ${updated.sps?.nomorSps} diterbitkan. Status berubah menjadi Menunggu pembayaran dengan batas waktu H-1.`,
       );
     } catch (err) {
       setErrorMessage(
-        err instanceof Error ? err.message : 'Gagal menerbitkan tagihan.'
+        err instanceof Error ? err.message : "Gagal menerbitkan tagihan.",
       );
     } finally {
       setSubmitting(false);
@@ -205,7 +215,7 @@ export function SpsView({
     setStatusFeedback(null);
 
     if (!buktiBayar) {
-      setErrorMessage('Unggah file bukti pembayaran terlebih dahulu.');
+      setErrorMessage("Unggah file bukti pembayaran terlebih dahulu.");
       return;
     }
 
@@ -217,13 +227,11 @@ export function SpsView({
         catatan: catatanBayar,
       });
       setStatusFeedback(
-        `Pembayaran berkas ${updated.nomor} sudah dicatat. Status menjadi Siap diukur.`
+        `Pembayaran berkas ${updated.nomor} sudah dicatat. Status menjadi Siap diukur.`,
       );
     } catch (err) {
       setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : 'Gagal mencatat pembayaran.'
+        err instanceof Error ? err.message : "Gagal mencatat pembayaran.",
       );
     } finally {
       setSubmitting(false);
@@ -239,16 +247,16 @@ export function SpsView({
       const updated = await onKonfirmasiBayar(selected.id, {
         catatan:
           catatanBayar.trim() ||
-          'Pembayaran mengikuti mekanisme KJSB (tanpa tagihan BPN).',
+          "Pembayaran mengikuti mekanisme KJSB (tanpa tagihan BPN).",
       });
       setStatusFeedback(
-        `Berkas KJSB ${updated.nomor} dilanjutkan ke tahap Siap diukur.`
+        `Berkas KJSB ${updated.nomor} dilanjutkan ke tahap Siap diukur.`,
       );
     } catch (err) {
       setErrorMessage(
         err instanceof Error
           ? err.message
-          : 'Gagal melanjutkan status berkas KJSB.'
+          : "Gagal melanjutkan status berkas KJSB.",
       );
     } finally {
       setSubmitting(false);
@@ -260,26 +268,29 @@ export function SpsView({
     const cancelled = await onRunAutoBatal();
     if (cancelled.length === 0) {
       setStatusFeedback(
-        'Pemeriksaan batas waktu selesai: tidak ada berkas yang melewati batas bayar.'
+        "Pemeriksaan batas waktu selesai: tidak ada berkas yang melewati batas bayar.",
       );
     } else {
       setStatusFeedback(
         `${cancelled.length} berkas melewati batas bayar dan otomatis dibatalkan (${cancelled
           .map((c) => c.nomor)
-          .join(', ')}).`
+          .join(", ")}).`,
       );
     }
   }
 
   return (
-    <div className="space-y-6">
+    <div className="antrean space-y-6">
       <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-slate-900">
             Tagihan &amp; Pembayaran
           </h2>
           <p className="text-sm text-slate-700 mt-1">
-            Terbitkan tagihan biaya ukur (<TermTooltip term="SPS" /> / <TermTooltip term="PNBP" />), kirim pemberitahuan ke pemohon, dan catat pelunasan. Berkas <TermTooltip term="KJSB" /> langsung lanjut tanpa tagihan kantor.
+            Terbitkan tagihan biaya ukur (<TermTooltip term="SPS" /> /{" "}
+            <TermTooltip term="PNBP" />
+            ), kirim pemberitahuan ke pemohon, dan catat pelunasan. Berkas{" "}
+            <TermTooltip term="KJSB" /> langsung lanjut tanpa tagihan kantor.
           </p>
         </div>
         <button
@@ -317,7 +328,8 @@ export function SpsView({
           </div>
           {queueItems.length === 0 ? (
             <p className="p-6 text-sm text-slate-600 text-center">
-              Belum ada tugas. Tidak ada berkas pada tahap tagihan atau pembayaran.
+              Belum ada tugas. Tidak ada berkas pada tahap tagihan atau
+              pembayaran.
             </p>
           ) : (
             <div className="divide-y divide-slate-200 max-h-[560px] overflow-y-auto">
@@ -332,7 +344,9 @@ export function SpsView({
                       setStatusFeedback(null);
                     }}
                     className={`w-full text-left p-4 transition-colors cursor-pointer ${
-                      item.id === selected?.id ? 'bg-blue-50' : 'hover:bg-slate-50'
+                      item.id === selected?.id
+                        ? "bg-blue-50"
+                        : "hover:bg-slate-50"
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
@@ -346,11 +360,11 @@ export function SpsView({
                     </p>
                     <div className="flex items-center justify-between gap-2 mt-1 text-sm text-slate-600">
                       <span>
-                        {item.jenisPetugas === 'KJSB'
-                          ? 'Petugas KJSB'
-                          : item.jenisPetugas === 'ASN'
-                          ? 'Petugas Ukur BPN'
-                          : 'Petugas belum dipilih'}
+                        {item.jenisPetugas === "KJSB"
+                          ? "Petugas KJSB"
+                          : item.jenisPetugas === "ASN"
+                            ? "Petugas Ukur BPN"
+                            : "Petugas belum dipilih"}
                       </span>
                       {nearDeadline && (
                         <span className="font-semibold text-amber-800">
@@ -385,15 +399,15 @@ export function SpsView({
                     {selected.namaPemohon}
                   </h3>
                   <p className="text-sm text-slate-600 mt-0.5">
-                    Petugas:{' '}
+                    Petugas:{" "}
                     <strong className="text-slate-900">
-                      {selected.jenisPetugas === 'KJSB'
-                        ? 'Petugas KJSB'
-                        : selected.jenisPetugas === 'ASN'
-                        ? 'Petugas Ukur BPN'
-                        : '-'}
-                    </strong>{' '}
-                    · Jadwal Ukur:{' '}
+                      {selected.jenisPetugas === "KJSB"
+                        ? "Petugas KJSB"
+                        : selected.jenisPetugas === "ASN"
+                          ? "Petugas Ukur BPN"
+                          : "-"}
+                    </strong>{" "}
+                    · Jadwal Ukur:{" "}
                     <span className="font-mono tabular-nums">
                       {formatDateTimeId(selected.jadwal ?? undefined)} WIB
                     </span>
@@ -435,15 +449,17 @@ export function SpsView({
               )}
 
               {/* KJSB: Tidak Terbitkan SPS */}
-              {selected.status === 'JADWAL_DIPILIH' &&
-                selected.jenisPetugas === 'KJSB' && (
+              {selected.status === "JADWAL_DIPILIH" &&
+                selected.jenisPetugas === "KJSB" && (
                   <div className="space-y-4">
                     <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-sm text-blue-950 space-y-1">
                       <p className="font-bold">
-                        Proses <TermTooltip term="KJSB" /> — Tagihan BPN Tidak Diterbitkan
+                        Proses <TermTooltip term="KJSB" /> — Tagihan BPN Tidak
+                        Diterbitkan
                       </p>
                       <p className="text-sm text-blue-900">
-                        Pembayaran biaya pengukuran mengikuti proses KJSB. Klik tombol di bawah jika sudah beres agar bisa ditugaskan.
+                        Pembayaran biaya pengukuran mengikuti proses KJSB. Klik
+                        tombol di bawah jika sudah beres agar bisa ditugaskan.
                       </p>
                     </div>
                     <div>
@@ -471,7 +487,7 @@ export function SpsView({
                       >
                         <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                         <span>
-                          {submitting ? 'Memproses...' : 'Catat pembayaran'}
+                          {submitting ? "Memproses..." : "Catat pembayaran"}
                         </span>
                       </button>
                     </div>
@@ -479,9 +495,12 @@ export function SpsView({
                 )}
 
               {/* ASN pada JADWAL_DIPILIH: Terbitkan SPS */}
-              {selected.status === 'JADWAL_DIPILIH' &&
-                selected.jenisPetugas !== 'KJSB' && (
-                  <form onSubmit={handleTerbitkanSpsSubmit} className="space-y-4">
+              {selected.status === "JADWAL_DIPILIH" &&
+                selected.jenisPetugas !== "KJSB" && (
+                  <form
+                    onSubmit={handleTerbitkanSpsSubmit}
+                    className="space-y-4"
+                  >
                     <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                       <div>
                         <p className="text-slate-600">
@@ -490,15 +509,17 @@ export function SpsView({
                         <p className="font-mono font-bold text-slate-900 mt-0.5 tabular-nums">
                           {previewSpsDates
                             ? `${formatDateTimeId(previewSpsDates.tanggalPemberitahuan)} WIB`
-                            : '-'}
+                            : "-"}
                         </p>
                       </div>
                       <div>
-                        <p className="text-slate-600">Batas Akhir Pembayaran (H-1)</p>
+                        <p className="text-slate-600">
+                          Batas Akhir Pembayaran (H-1)
+                        </p>
                         <p className="font-mono font-bold text-amber-800 mt-0.5 tabular-nums">
                           {previewSpsDates
                             ? `${formatDateTimeId(previewSpsDates.tenggatBayar)} WIB`
-                            : '-'}
+                            : "-"}
                         </p>
                       </div>
                     </div>
@@ -509,7 +530,7 @@ export function SpsView({
                           htmlFor="sps-nomor"
                           className="block text-sm font-medium text-slate-800 mb-1.5"
                         >
-                          Nomor Tagihan (<TermTooltip term="SPS" />){' '}
+                          Nomor Tagihan (<TermTooltip term="SPS" />){" "}
                           <span className="text-red-600">*</span>
                         </label>
                         <input
@@ -528,7 +549,7 @@ export function SpsView({
                           htmlFor="sps-nominal"
                           className="block text-sm font-medium text-slate-800 mb-1.5"
                         >
-                          Nominal Biaya (<TermTooltip term="PNBP" />, Rp){' '}
+                          Nominal Biaya (<TermTooltip term="PNBP" />, Rp){" "}
                           <span className="text-red-600">*</span>
                         </label>
                         <input
@@ -538,16 +559,17 @@ export function SpsView({
                           required
                           value={nominalStr}
                           onChange={(e) =>
-                            setNominalStr(e.target.value.replace(/\D/g, ''))
+                            setNominalStr(e.target.value.replace(/\D/g, ""))
                           }
                           placeholder="850000"
                           className="w-full px-3 py-2.5 min-h-[44px] text-sm font-mono tabular-nums border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                         />
-                        {Number.isFinite(parsedNominal) && parsedNominal > 0 && (
-                          <p className="text-sm font-mono font-semibold text-blue-800 mt-1 tabular-nums">
-                            {formatRupiah(parsedNominal)}
-                          </p>
-                        )}
+                        {Number.isFinite(parsedNominal) &&
+                          parsedNominal > 0 && (
+                            <p className="text-sm font-mono font-semibold text-blue-800 mt-1 tabular-nums">
+                              {formatRupiah(parsedNominal)}
+                            </p>
+                          )}
                       </div>
                     </div>
 
@@ -577,8 +599,8 @@ export function SpsView({
                         <Receipt className="w-4 h-4" aria-hidden="true" />
                         <span>
                           {submitting
-                            ? 'Menerbitkan Tagihan...'
-                            : 'Terbitkan tagihan'}
+                            ? "Menerbitkan Tagihan..."
+                            : "Terbitkan tagihan"}
                         </span>
                       </button>
                     </div>
@@ -586,8 +608,8 @@ export function SpsView({
                 )}
 
               {/* MENUNGGU_BAYAR / SPS_TERBIT: Notifikasi WA/Email + Input Bayar */}
-              {(selected.status === 'SPS_TERBIT' ||
-                selected.status === 'MENUNGGU_BAYAR') &&
+              {(selected.status === "SPS_TERBIT" ||
+                selected.status === "MENUNGGU_BAYAR") &&
                 selected.sps && (
                   <div className="space-y-6">
                     {isHampirLewatTenggat(selected) && (
@@ -600,7 +622,9 @@ export function SpsView({
                           aria-hidden="true"
                         />
                         <span>
-                          Perhatian: Batas pembayaran H-1 semakin dekat. Segera kirimkan pengingat ke pemohon agar berkas tidak dibatalkan otomatis.
+                          Perhatian: Batas pembayaran H-1 semakin dekat. Segera
+                          kirimkan pengingat ke pemohon agar berkas tidak
+                          dibatalkan otomatis.
                         </span>
                       </div>
                     )}
@@ -700,8 +724,7 @@ export function SpsView({
 
                         <div>
                           <span className="block text-sm font-medium text-slate-800 mb-1.5">
-                            Bukti Bayar{' '}
-                            <span className="text-red-600">*</span>
+                            Bukti Bayar <span className="text-red-600">*</span>
                           </span>
                           <div className="flex items-center gap-3">
                             <label
@@ -711,8 +734,8 @@ export function SpsView({
                               <Upload className="w-4 h-4" aria-hidden="true" />
                               <span>
                                 {buktiBayar
-                                  ? 'Ganti Bukti Bayar'
-                                  : 'Unggah Bukti Bayar'}
+                                  ? "Ganti Bukti Bayar"
+                                  : "Unggah Bukti Bayar"}
                               </span>
                             </label>
                             <input
@@ -754,9 +777,12 @@ export function SpsView({
                           disabled={submitting}
                           className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] bg-blue-800 hover:bg-blue-900 disabled:opacity-60 text-white text-sm font-semibold rounded-lg cursor-pointer"
                         >
-                          <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                          <CheckCircle2
+                            className="w-4 h-4"
+                            aria-hidden="true"
+                          />
                           <span>
-                            {submitting ? 'Menyimpan...' : 'Catat pembayaran'}
+                            {submitting ? "Menyimpan..." : "Catat pembayaran"}
                           </span>
                         </button>
                       </div>
@@ -764,19 +790,19 @@ export function SpsView({
                   </div>
                 )}
 
-              {(selected.status === 'LUNAS' || selected.status === 'BATAL') && (
+              {(selected.status === "LUNAS" || selected.status === "BATAL") && (
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 space-y-1">
                   <p className="font-semibold text-slate-900">
                     Status Berkas: {getStatusDisplay(selected.status).label}
                   </p>
                   {selected.sps && (
                     <p className="text-sm font-mono tabular-nums">
-                      Tagihan {selected.sps.nomorSps} ·{' '}
+                      Tagihan {selected.sps.nomorSps} ·{" "}
                       {formatRupiah(selected.sps.nominal)}
-                      {selected.sps.ntpn ? ` · NTPN ${selected.sps.ntpn}` : ''}
+                      {selected.sps.ntpn ? ` · NTPN ${selected.sps.ntpn}` : ""}
                       {selected.sps.buktiBayar
                         ? ` · Bukti: ${selected.sps.buktiBayar.namaFile}`
-                        : ''}
+                        : ""}
                     </p>
                   )}
                 </div>
