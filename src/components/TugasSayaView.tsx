@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   ArrowRight,
   Bell,
@@ -7,32 +7,33 @@ import {
   FilePlus2,
   AlertTriangle,
   Smartphone,
-} from 'lucide-react';
-import type { DeviceNotifEffectiveState } from '../domain/deviceNotif';
-import { computeKasiDashboardStats, getJakartaDateStr } from '../domain/kasi';
+} from "lucide-react";
+import type { DeviceNotifEffectiveState } from "../domain/deviceNotif";
+import { computeKasiDashboardStats, getJakartaDateStr } from "../domain/kasi";
 import {
   getDetailPrimaryAction,
   getStepperState,
   getTugasSayaForRole,
-} from '../domain/statusDisplay';
+} from "../domain/statusDisplay";
 import type {
   MasterDataStore,
   NotifikasiViewItem,
   Permohonan,
   PublicUser,
-} from '../domain/types';
-import { maskNik } from '../domain/workflow';
+} from "../domain/types";
+import { maskNik } from "../domain/workflow";
 import type {
   SimpanPersiapanInput,
   SubmitBeritaAcaraInput,
   SubmitPengolahanAsnInput,
   SubmitPengolahanKjsbInput,
-} from '../services/dataService';
-import { formatDateTimeId } from '../utils/formatters';
-import { StatusBadge } from './StatusBadge';
-import { TermTooltip } from './TermTooltip';
-import { ModulKjsbView } from './lapangan/ModulKjsbView';
-import { ModulPetugasUkurView } from './lapangan/ModulPetugasUkurView';
+} from "../services/dataService";
+import { formatDateTimeId } from "../utils/formatters";
+import { StatusBadge } from "./StatusBadge";
+import { BerkasRow } from "./BerkasRow";
+import { TermTooltip } from "./TermTooltip";
+import { ModulKjsbView } from "./lapangan/ModulKjsbView";
+import { ModulPetugasUkurView } from "./lapangan/ModulPetugasUkurView";
 
 interface TugasSayaViewProps {
   user: PublicUser;
@@ -52,57 +53,57 @@ interface TugasSayaViewProps {
   onNavigate: (path: string) => void;
   onSimpanPersiapan: (
     permohonanId: string,
-    input: SimpanPersiapanInput
+    input: SimpanPersiapanInput,
   ) => Promise<Permohonan>;
   onSubmitBeritaAcara: (
     permohonanId: string,
-    input: SubmitBeritaAcaraInput
+    input: SubmitBeritaAcaraInput,
   ) => Promise<Permohonan>;
   onSubmitPengolahanAsn: (
     permohonanId: string,
-    input: SubmitPengolahanAsnInput
+    input: SubmitPengolahanAsnInput,
   ) => Promise<Permohonan>;
   onSubmitPengolahanKjsb: (
     permohonanId: string,
-    input: SubmitPengolahanKjsbInput
+    input: SubmitPengolahanKjsbInput,
   ) => Promise<Permohonan>;
 }
 
 function getNextStepHint(item: Permohonan): string {
   switch (item.status) {
-    case 'BERKAS_DITERIMA':
-      return 'Periksa 8 syarat kelengkapan berkas fisik pemohon.';
-    case 'TIDAK_LENGKAP':
-      return 'Berkas dikembalikan. Cek ulang jika pemohon sudah melengkapi.';
-    case 'LENGKAP':
-      return 'Pilih tanggal hari kerja dan petugas ukur yang tersedia.';
-    case 'JADWAL_DIPILIH':
-      return item.jenisPetugas === 'KJSB'
-        ? 'Catat penyelesaian proses untuk mitra KJSB.'
-        : 'Terbitkan tagihan biaya ukur dan kirim ke pemohon.';
-    case 'SPS_TERBIT':
-    case 'MENUNGGU_BAYAR':
-      return 'Konfirmasi pembayaran jika pemohon sudah menyetor.';
-    case 'LUNAS':
-      return 'Pilih petugas ukur yang tersedia dan terbitkan surat tugas.';
-    case 'SURAT_TUGAS_TERBIT':
-    case 'PENGUKURAN_BERHASIL':
-      return 'Lengkapi berita acara lapangan dan data hasil pengukuran.';
-    case 'PENGOLAHAN_DATA':
+    case "BERKAS_DITERIMA":
+      return "Periksa 8 syarat kelengkapan berkas fisik pemohon.";
+    case "TIDAK_LENGKAP":
+      return "Berkas dikembalikan. Cek ulang jika pemohon sudah melengkapi.";
+    case "LENGKAP":
+      return "Pilih tanggal hari kerja dan petugas ukur yang tersedia.";
+    case "JADWAL_DIPILIH":
+      return item.jenisPetugas === "KJSB"
+        ? "Catat penyelesaian proses untuk mitra KJSB."
+        : "Terbitkan tagihan biaya ukur dan kirim ke pemohon.";
+    case "SPS_TERBIT":
+    case "MENUNGGU_BAYAR":
+      return "Konfirmasi pembayaran jika pemohon sudah menyetor.";
+    case "LUNAS":
+      return "Pilih petugas ukur yang tersedia dan terbitkan surat tugas.";
+    case "SURAT_TUGAS_TERBIT":
+    case "PENGUKURAN_BERHASIL":
+      return "Lengkapi berita acara lapangan dan data hasil pengukuran.";
+    case "PENGOLAHAN_DATA":
       return item.perluPerbaikanPemetaan
-        ? 'Perbaiki gambar ukur sesuai catatan pemeriksaan Kasi.'
-        : 'Periksa gambar ukur agar tidak tumpang tindih dengan bidang lain.';
-    case 'VERIFIKASI_LOLOS':
-      return 'Unggah peta bidang tanah dan serahkan hasilnya ke pemohon.';
-    case 'BERKAS_DITUTUP':
-      return 'Serahkan berita acara penutupan berkas ke pemohon.';
-    case 'PENGUKURAN_GAGAL':
-    case 'VERIFIKASI_GAGAL':
-      return 'Tunjuk ulang petugas atau tutup berkas dengan berita acara.';
-    case 'KUTIPAN_PBT_DISERAHKAN':
-      return 'Layanan selesai dan hasil sudah diterima pemohon.';
-    case 'BATAL':
-      return 'Permohonan dibatalkan.';
+        ? "Perbaiki gambar ukur sesuai catatan pemeriksaan Kasi."
+        : "Periksa gambar ukur agar tidak tumpang tindih dengan bidang lain.";
+    case "VERIFIKASI_LOLOS":
+      return "Unggah peta bidang tanah dan serahkan hasilnya ke pemohon.";
+    case "BERKAS_DITUTUP":
+      return "Serahkan berita acara penutupan berkas ke pemohon.";
+    case "PENGUKURAN_GAGAL":
+    case "VERIFIKASI_GAGAL":
+      return "Tunjuk ulang petugas atau tutup berkas dengan berita acara.";
+    case "KUTIPAN_PBT_DISERAHKAN":
+      return "Layanan selesai dan hasil sudah diterima pemohon.";
+    case "BATAL":
+      return "Permohonan dibatalkan.";
   }
 }
 
@@ -113,7 +114,7 @@ export function TugasSayaView({
   initialSelectedId,
   autoBatalBanner,
   notifikasiItems = [],
-  deviceNotifState = 'nonaktif',
+  deviceNotifState = "nonaktif",
   deviceNotifFeedback,
   onEnableDeviceNotif,
   onTestDeviceNotif,
@@ -127,20 +128,20 @@ export function TugasSayaView({
   onSubmitPengolahanAsn,
   onSubmitPengolahanKjsb,
 }: TugasSayaViewProps) {
-  const [selectedQueueId, setSelectedQueueId] = useState<string>('SEMUA');
+  const [selectedQueueId, setSelectedQueueId] = useState<string>("SEMUA");
   const summary = getTugasSayaForRole(permohonanList, user);
   const todayStr = getJakartaDateStr();
   const kasiWarnings =
-    user.role === 'KASI'
+    user.role === "KASI"
       ? computeKasiDashboardStats(permohonanList, todayStr).berkasTerlambat
       : [];
 
-  const isFieldRole = user.role === 'PETUGAS_UKUR' || user.role === 'KJSB';
+  const isFieldRole = user.role === "PETUGAS_UKUR" || user.role === "KJSB";
   const unreadNotifs = notifikasiItems.filter((n) => !n.dibaca);
   const activeQueue =
-    selectedQueueId === 'SEMUA'
+    selectedQueueId === "SEMUA"
       ? null
-      : summary.cards.find((c) => c.id === selectedQueueId) ?? null;
+      : (summary.cards.find((c) => c.id === selectedQueueId) ?? null);
   const displayedItems = activeQueue
     ? activeQueue.items
     : summary.actionableItems;
@@ -148,23 +149,24 @@ export function TugasSayaView({
   return (
     <div className="space-y-6">
       {/* Header Tugas Saya */}
-<section className="px-1">
+      <section className="px-1">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
               Tugas saya
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
-              Halo, <span className="font-semibold text-slate-900">{user.nama}</span>.{' '}
+              Halo,{" "}
+              <span className="font-semibold text-slate-900">{user.nama}</span>.{" "}
               Berikut berkas yang perlu ditindaklanjuti hari ini.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            {(user.role === 'LOKET' || user.role === 'ADMIN') && (
+            {(user.role === "LOKET" || user.role === "ADMIN") && (
               <button
                 type="button"
-                onClick={() => onNavigate('/loket/permohonan-baru')}
+                onClick={() => onNavigate("/loket/permohonan-baru")}
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] text-sm font-semibold text-white bg-blue-800 hover:bg-blue-900 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
               >
                 <FilePlus2 className="w-4 h-4" aria-hidden="true" />
@@ -173,7 +175,7 @@ export function TugasSayaView({
             )}
             <button
               type="button"
-              onClick={() => onNavigate('/permohonan')}
+              onClick={() => onNavigate("/permohonan")}
               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>Semua berkas</span>
@@ -181,7 +183,6 @@ export function TugasSayaView({
             </button>
           </div>
         </div>
-
       </section>
 
       {autoBatalBanner && (
@@ -209,7 +210,7 @@ export function TugasSayaView({
       )}
 
       {/* Aktivasi Notifikasi ke HP untuk Petugas Lapangan */}
-      {isFieldRole && onEnableDeviceNotif && deviceNotifState !== 'aktif' && (
+      {isFieldRole && onEnableDeviceNotif && deviceNotifState !== "aktif" && (
         <section
           aria-label="Aktifkan notifikasi ke HP"
           className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5"
@@ -226,13 +227,13 @@ export function TugasSayaView({
                 Aktifkan notifikasi langsung ke HP Anda
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                {deviceNotifState === 'diblokir'
-                  ? 'Izin notifikasi sedang diblokir browser. Buka ikon gembok di bilah alamat situs lalu ubah Notifikasi ke Izinkan.'
-                  : deviceNotifState === 'ios-install-required'
-                  ? 'Di iPhone/iPad: tekan Bagikan lalu Tambahkan ke Layar Utama, kemudian buka dari ikon tersebut untuk mengaktifkan notif HP.'
-                  : deviceNotifState === 'unsupported'
-                  ? 'Browser perangkat ini belum mendukung notifikasi sistem.'
-                  : 'Supaya berkas tugas ukur baru dan permintaan perbaikan gambar langsung berbunyi di HP saat Anda di lapangan.'}
+                {deviceNotifState === "diblokir"
+                  ? "Izin notifikasi sedang diblokir browser. Buka ikon gembok di bilah alamat situs lalu ubah Notifikasi ke Izinkan."
+                  : deviceNotifState === "ios-install-required"
+                    ? "Di iPhone/iPad: tekan Bagikan lalu Tambahkan ke Layar Utama, kemudian buka dari ikon tersebut untuk mengaktifkan notif HP."
+                    : deviceNotifState === "unsupported"
+                      ? "Browser perangkat ini belum mendukung notifikasi sistem."
+                      : "Supaya berkas tugas ukur baru dan permintaan perbaikan gambar langsung berbunyi di HP saat Anda di lapangan."}
               </p>
               {deviceNotifFeedback && (
                 <p
@@ -245,7 +246,7 @@ export function TugasSayaView({
             </div>
           </div>
 
-          {deviceNotifState === 'nonaktif' && (
+          {deviceNotifState === "nonaktif" && (
             <button
               type="button"
               onClick={onEnableDeviceNotif}
@@ -266,12 +267,15 @@ export function TugasSayaView({
         >
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex items-center gap-2 text-blue-950 font-bold text-sm sm:text-base">
-              <Bell className="w-4 h-4 text-blue-800 shrink-0" aria-hidden="true" />
+              <Bell
+                className="w-4 h-4 text-blue-800 shrink-0"
+                aria-hidden="true"
+              />
               <span>
                 {unreadNotifs.length} pemberitahuan berkas tugas untuk Anda
               </span>
             </div>
-            {deviceNotifState === 'aktif' && (
+            {deviceNotifState === "aktif" && (
               <div className="flex items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800">
                   <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
@@ -331,26 +335,38 @@ export function TugasSayaView({
       )}
 
       {/* Strip Ringkasan Tugas Terpadu (Ringkas, Sejajar & Mudah Dipindai) */}
-<section aria-label="Ringkasan tugas saya" className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-{summary.cards.map((card) => (
-<button key={card.id} type="button" onClick={() => onNavigate(card.targetPath)}
-className="text-left p-4 bg-white border border-slate-200 rounded-xl hover:border-blue-400 transition-colors cursor-pointer">
-<span className={`block text-2xl font-bold tabular-nums ${card.count > 0 ? 'text-blue-700' : 'text-slate-400'}`}>
-{card.count}
-</span>
-<span className="block text-sm text-slate-600 leading-snug mt-1">{card.title}</span>
-</button>
-))}
-</section>
+      <section
+        aria-label="Ringkasan tugas saya"
+        className="grid grid-cols-2 lg:grid-cols-5 gap-3"
+      >
+        {summary.cards.map((card) => (
+          <button
+            key={card.id}
+            type="button"
+            onClick={() => onNavigate(card.targetPath)}
+            className="text-left p-4 bg-white border border-slate-200 rounded-xl hover:border-blue-400 transition-colors cursor-pointer"
+          >
+            <span
+              className={`block text-2xl font-bold tabular-nums ${card.count > 0 ? "text-blue-700" : "text-slate-400"}`}
+            >
+              {card.count}
+            </span>
+            <span className="block text-sm text-slate-600 leading-snug mt-1">
+              {card.title}
+            </span>
+          </button>
+        ))}
+      </section>
 
       {/* Peringatan Keterlambatan Kasi jika ada */}
-      {user.role === 'KASI' && kasiWarnings.length > 0 && (
+      {user.role === "KASI" && kasiWarnings.length > 0 && (
         <section className="bg-red-50 border border-red-200 rounded-xl p-5 space-y-3">
           <div className="flex items-center gap-2 text-red-900 font-bold text-base">
             <AlertTriangle className="w-5 h-5 shrink-0" aria-hidden="true" />
             <span>
-              {kasiWarnings.length} berkas melewati batas waktu{' '}
-              <TermTooltip term="Berita acara" /> / <TermTooltip term="Verifikasi" />
+              {kasiWarnings.length} berkas melewati batas waktu{" "}
+              <TermTooltip term="Berita acara" /> /{" "}
+              <TermTooltip term="Verifikasi" />
             </span>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -369,7 +385,7 @@ className="text-left p-4 bg-white border border-slate-200 rounded-xl hover:borde
       )}
 
       {/* Petugas Ukur & KJSB: Workspace Mobile-First Langsung */}
-      {user.role === 'PETUGAS_UKUR' && (
+      {user.role === "PETUGAS_UKUR" && (
         <ModulPetugasUkurView
           currentUser={user}
           permohonanList={permohonanList}
@@ -382,7 +398,7 @@ className="text-left p-4 bg-white border border-slate-200 rounded-xl hover:borde
         />
       )}
 
-      {user.role === 'KJSB' && (
+      {user.role === "KJSB" && (
         <ModulKjsbView
           currentUser={user}
           permohonanList={permohonanList}
@@ -393,9 +409,9 @@ className="text-left p-4 bg-white border border-slate-200 rounded-xl hover:borde
       )}
 
       {/* Daftar Berkas Butuh Tindakan (Loket, Kasi, Admin) */}
-      {(user.role === 'LOKET' ||
-        user.role === 'KASI' ||
-        user.role === 'ADMIN') && (
+      {(user.role === "LOKET" ||
+        user.role === "KASI" ||
+        user.role === "ADMIN") && (
         <section className="bg-white border border-slate-200/90 shadow-xs rounded-xl overflow-hidden">
           <div className="px-5 sm:px-6 py-4 border-b border-slate-200 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -408,7 +424,6 @@ className="text-left p-4 bg-white border border-slate-200 rounded-xl hover:borde
                 {displayedItems.length} berkas
               </span>
             </div>
-
           </div>
 
           {displayedItems.length === 0 ? (
@@ -421,69 +436,24 @@ className="text-left p-4 bg-white border border-slate-200 rounded-xl hover:borde
                 Belum ada tugas. Semua sudah beres.
               </p>
               <p className="text-sm text-slate-600">
-                Anda tetap dapat melihat riwayat lengkap seluruh permohonan di menu Semua berkas.
+                Anda tetap dapat melihat riwayat lengkap seluruh permohonan di
+                menu Semua berkas.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-slate-200">
+            <div className="divide-y divide-slate-100">
               {displayedItems.map((item) => {
-                const actionPlan = getDetailPrimaryAction(item, user);
-                const { steps } = getStepperState(item);
-                const activeStep =
-                  steps.find((s) => s.state === 'current') ??
-                  steps[steps.length - 1];
+                const aksi = getDetailPrimaryAction(item, user).primaryAction;
                 return (
-                  <div
+                  <BerkasRow
                     key={item.id}
-                    className="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 hover:bg-slate-50/80 transition-colors"
-                  >
-                    <div className="min-w-0 space-y-1.5">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <button
-                          type="button"
-                          onClick={() => onOpenPermohonan(item.id)}
-                          className="font-mono text-sm font-bold text-blue-800 hover:underline cursor-pointer tabular-nums"
-                        >
-                          {item.nomor}
-                        </button>
-                        <StatusBadge status={item.status} />
-                        <span className="text-sm text-slate-600 whitespace-nowrap">
-                          Tahap {activeStep.number}/7 · {activeStep.label}
-                        </span>
-                      </div>
-                      <p className="text-base font-semibold text-slate-900">
-                        {item.namaPemohon}{' '}
-                      </p>
-                      <p className="text-sm text-slate-600">
-                        {item.alamatLokasi}
-                        {item.jadwal ? ` · Jadwal: ${formatDateTimeId(item.jadwal)} WIB` : ''}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                      {actionPlan.primaryAction ? (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onNavigate(actionPlan.primaryAction!.targetPath)
-                          }
-                          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-semibold text-white bg-blue-800 hover:bg-blue-900 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
-                        >
-                          <span>{actionPlan.primaryAction.label}</span>
-                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => onOpenPermohonan(item.id)}
-                          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-semibold text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
-                        >
-                          <span>Lihat berkas</span>
-                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                        </button>
-                      )}
-                    </div>
-                  </div>
+                    item={item}
+                    onOpen={() => onOpenPermohonan(item.id)}
+                    actionLabel={aksi?.label}
+                    onAction={
+                      aksi ? () => onNavigate(aksi.targetPath) : undefined
+                    }
+                  />
                 );
               })}
             </div>

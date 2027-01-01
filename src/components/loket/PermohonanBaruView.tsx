@@ -1,4 +1,4 @@
-import { useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useMemo, useState, type ChangeEvent, type FormEvent } from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -6,23 +6,23 @@ import {
   MapPin,
   Trash2,
   Upload,
-} from 'lucide-react';
+} from "lucide-react";
 import {
   generateNomorPermohonan,
   isValidNik16,
   parseKoordinatInput,
-} from '../../domain/loket';
+} from "../../domain/loket";
 import type {
   JenisDokumen,
   LampiranBerkas,
   Permohonan,
-} from '../../domain/types';
-import { formatKoordinat } from '../../domain/workflow';
-import type { CreatePermohonanInput } from '../../services/dataService';
-import { StatusBadge } from '../StatusBadge';
-import { TermTooltip } from '../TermTooltip';
-import { OsmBidangMapPicker } from '../maps/OsmBidangMapPicker';
-import { formatKoordinatInputValue } from '../maps/leafletHelpers';
+} from "../../domain/types";
+import { formatKoordinat } from "../../domain/workflow";
+import type { CreatePermohonanInput } from "../../services/dataService";
+import { StatusBadge } from "../StatusBadge";
+import { TermTooltip } from "../TermTooltip";
+import { OsmBidangMapPicker } from "../maps/OsmBidangMapPicker";
+import { formatKoordinatInputValue } from "../maps/leafletHelpers";
 
 interface PermohonanBaruViewProps {
   existingPermohonan: Permohonan[];
@@ -32,7 +32,7 @@ interface PermohonanBaruViewProps {
 }
 
 interface DokumenSlotConfig {
-  jenis: Exclude<JenisDokumen, 'buktiBayarPnbp'>;
+  jenis: Exclude<JenisDokumen, "buktiBayarPnbp">;
   label: string;
   helper: string;
   multiple?: boolean;
@@ -40,35 +40,36 @@ interface DokumenSlotConfig {
 
 const REQUIRED_DOKUMEN_SLOTS: readonly DokumenSlotConfig[] = [
   {
-    jenis: 'suratPermohonan',
-    label: 'Surat Permohonan Pengukuran',
-    helper: 'Scan formulir permohonan yang telah diisi lengkap dan ditandatangani pemohon.',
+    jenis: "suratPermohonan",
+    label: "Surat Permohonan Pengukuran",
+    helper:
+      "Scan formulir permohonan yang telah diisi lengkap dan ditandatangani pemohon.",
   },
   {
-    jenis: 'ktp',
-    label: 'Scan KTP Pemohon',
-    helper: 'Fotokopi/scan KTP elektronik yang masih berlaku.',
+    jenis: "ktp",
+    label: "Scan KTP Pemohon",
+    helper: "Fotokopi/scan KTP elektronik yang masih berlaku.",
   },
   {
-    jenis: 'cuplikanLokasi',
-    label: 'Cuplikan Lokasi Bidang',
-    helper: 'Tangkapan layar peta/share location bidang tanah yang dimohon.',
+    jenis: "cuplikanLokasi",
+    label: "Cuplikan Lokasi Bidang",
+    helper: "Tangkapan layar peta/share location bidang tanah yang dimohon.",
   },
   {
-    jenis: 'fotoBatasPermanen',
-    label: 'Foto Batas / Patok Permanen',
-    helper: 'Dapat mengunggah lebih dari 1 foto sesuai jumlah titik batas.',
+    jenis: "fotoBatasPermanen",
+    label: "Foto Batas / Patok Permanen",
+    helper: "Dapat mengunggah lebih dari 1 foto sesuai jumlah titik batas.",
     multiple: true,
   },
   {
-    jenis: 'suratPernyataanTandaBatas',
-    label: 'Surat Pernyataan Pemasangan Tanda Batas',
-    helper: 'Memuat persetujuan pemilik tanah yang berbatasan.',
+    jenis: "suratPernyataanTandaBatas",
+    label: "Surat Pernyataan Pemasangan Tanda Batas",
+    helper: "Memuat persetujuan pemilik tanah yang berbatasan.",
   },
   {
-    jenis: 'suratPernyataanPenutupanBerkas',
-    label: 'Surat Pernyataan Penutupan Berkas & Pengembalian Biaya',
-    helper: 'Lengkap, bertanggal, bertanda tangan, dan bermaterai.',
+    jenis: "suratPernyataanPenutupanBerkas",
+    label: "Surat Pernyataan Penutupan Berkas & Pengembalian Biaya",
+    helper: "Lengkap, bertanggal, bertanda tangan, dan bermaterai.",
   },
 ];
 
@@ -86,38 +87,39 @@ export function PermohonanBaruView({
 }: PermohonanBaruViewProps) {
   const previewNomor = useMemo(
     () => generateNomorPermohonan(existingPermohonan),
-    [existingPermohonan]
+    [existingPermohonan],
   );
 
-  const [namaPemohon, setNamaPemohon] = useState('');
-  const [nik, setNik] = useState('');
-  const [kontakWa, setKontakWa] = useState('');
-  const [kontakEmail, setKontakEmail] = useState('');
-  const [alamatPemohon, setAlamatPemohon] = useState('');
-  const [alamatLokasi, setAlamatLokasi] = useState('');
-  const [koordinatInput, setKoordinatInput] = useState('');
+  const [namaPemohon, setNamaPemohon] = useState("");
+  const [step, setStep] = useState(1);
+  const [nik, setNik] = useState("");
+  const [kontakWa, setKontakWa] = useState("");
+  const [kontakEmail, setKontakEmail] = useState("");
+  const [alamatPemohon, setAlamatPemohon] = useState("");
+  const [alamatLokasi, setAlamatLokasi] = useState("");
+  const [koordinatInput, setKoordinatInput] = useState("");
 
   const [dokumenByJenis, setDokumenByJenis] = useState<
-    Partial<Record<Exclude<JenisDokumen, 'buktiBayarPnbp'>, LampiranBerkas[]>>
+    Partial<Record<Exclude<JenisDokumen, "buktiBayarPnbp">, LampiranBerkas[]>>
   >({});
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [createdPermohonan, setCreatedPermohonan] = useState<Permohonan | null>(
-    null
+    null,
   );
 
   const parsedKoordinat = useMemo(
     () => parseKoordinatInput(koordinatInput),
-    [koordinatInput]
+    [koordinatInput],
   );
 
   const nikValid = isValidNik16(nik);
 
   function handleFileSelect(
-    jenis: Exclude<JenisDokumen, 'buktiBayarPnbp'>,
+    jenis: Exclude<JenisDokumen, "buktiBayarPnbp">,
     multiple: boolean | undefined,
-    e: ChangeEvent<HTMLInputElement>
+    e: ChangeEvent<HTMLInputElement>,
   ) {
     const files = e.target.files;
     if (!files || files.length === 0) return;
@@ -127,7 +129,7 @@ export function PermohonanBaruView({
       jenis,
       namaFile: file.name,
       ukuranByte: file.size,
-      tipeMime: file.type || 'application/octet-stream',
+      tipeMime: file.type || "application/octet-stream",
       uploadedAt: now,
     }));
 
@@ -135,12 +137,12 @@ export function PermohonanBaruView({
       ...prev,
       [jenis]: multiple ? [...(prev[jenis] ?? []), ...mapped] : mapped,
     }));
-    e.target.value = '';
+    e.target.value = "";
   }
 
   function handleRemoveFile(
-    jenis: Exclude<JenisDokumen, 'buktiBayarPnbp'>,
-    fileId: string
+    jenis: Exclude<JenisDokumen, "buktiBayarPnbp">,
+    fileId: string,
   ) {
     setDokumenByJenis((prev) => ({
       ...prev,
@@ -149,13 +151,14 @@ export function PermohonanBaruView({
   }
 
   function handleResetForm() {
-    setNamaPemohon('');
-    setNik('');
-    setKontakWa('');
-    setKontakEmail('');
-    setAlamatPemohon('');
-    setAlamatLokasi('');
-    setKoordinatInput('');
+    setStep(1);
+    setNamaPemohon("");
+    setNik("");
+    setKontakWa("");
+    setKontakEmail("");
+    setAlamatPemohon("");
+    setAlamatLokasi("");
+    setKoordinatInput("");
     setDokumenByJenis({});
     setErrorMessage(null);
     setCreatedPermohonan(null);
@@ -166,46 +169,46 @@ export function PermohonanBaruView({
     setErrorMessage(null);
 
     if (!namaPemohon.trim()) {
-      setErrorMessage('Nama lengkap pemohon wajib diisi.');
+      setErrorMessage("Nama lengkap pemohon wajib diisi.");
       return;
     }
     if (!nikValid) {
-      setErrorMessage('NIK wajib terdiri dari tepat 16 digit angka.');
+      setErrorMessage("NIK wajib terdiri dari tepat 16 digit angka.");
       return;
     }
     if (!kontakWa.trim() || !kontakEmail.trim()) {
-      setErrorMessage('Nomor WhatsApp dan alamat email pemohon wajib diisi.');
+      setErrorMessage("Nomor WhatsApp dan alamat email pemohon wajib diisi.");
       return;
     }
     if (!alamatPemohon.trim()) {
-      setErrorMessage('Alamat domisili pemohon wajib diisi.');
+      setErrorMessage("Alamat domisili pemohon wajib diisi.");
       return;
     }
     if (!alamatLokasi.trim()) {
-      setErrorMessage('Alamat lokasi bidang tanah wajib diisi.');
+      setErrorMessage("Alamat lokasi bidang tanah wajib diisi.");
       return;
     }
     if (!parsedKoordinat) {
       setErrorMessage(
-        'Koordinat atau link share location Google Maps tidak valid. Contoh: -6.890241, 107.596812 atau URL Google Maps yang memuat koordinat.'
+        "Koordinat atau link share location Google Maps tidak valid. Contoh: -6.890241, 107.596812 atau URL Google Maps yang memuat koordinat.",
       );
       return;
     }
 
     const missingSlots = REQUIRED_DOKUMEN_SLOTS.filter(
-      (slot) => (dokumenByJenis[slot.jenis] ?? []).length === 0
+      (slot) => (dokumenByJenis[slot.jenis] ?? []).length === 0,
     );
     if (missingSlots.length > 0) {
       setErrorMessage(
         `Unggah seluruh 6 berkas persyaratan terlebih dahulu. Belum diunggah: ${missingSlots
           .map((s) => s.label)
-          .join(', ')}.`
+          .join(", ")}.`,
       );
       return;
     }
 
     const allDokumen: LampiranBerkas[] = REQUIRED_DOKUMEN_SLOTS.flatMap(
-      (slot) => dokumenByJenis[slot.jenis] ?? []
+      (slot) => dokumenByJenis[slot.jenis] ?? [],
     );
 
     setSubmitting(true);
@@ -224,9 +227,7 @@ export function PermohonanBaruView({
       setCreatedPermohonan(created);
     } catch (err) {
       setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : 'Gagal menyimpan permohonan baru.'
+        err instanceof Error ? err.message : "Gagal menyimpan permohonan baru.",
       );
     } finally {
       setSubmitting(false);
@@ -238,11 +239,10 @@ export function PermohonanBaruView({
       {/* Header & Preview Nomor Otomatis */}
       <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">
-            Permohonan Baru
-          </h2>
+          <h2 className="text-xl font-bold text-slate-900">Permohonan Baru</h2>
           <p className="text-sm text-slate-700 mt-1">
-            Input berkas fisik yang diserahkan pemohon di loket. Nomor berkas dibuat otomatis dengan status awal berkas masuk.
+            Input berkas fisik yang diserahkan pemohon di loket. Nomor berkas
+            dibuat otomatis dengan status awal berkas masuk.
           </p>
         </div>
         <div className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 shrink-0 space-y-1.5">
@@ -269,14 +269,14 @@ export function PermohonanBaruView({
                 Berkas Berhasil Diterima
               </h3>
               <p className="text-sm text-blue-900">
-                Berkas atas nama{' '}
+                Berkas atas nama{" "}
                 <span className="font-semibold">
                   {createdPermohonan.namaPemohon}
-                </span>{' '}
-                telah terdaftar dengan nomor{' '}
+                </span>{" "}
+                telah terdaftar dengan nomor{" "}
                 <span className="font-mono font-bold">
                   {createdPermohonan.nomor}
-                </span>{' '}
+                </span>{" "}
                 (status: Berkas masuk).
               </p>
             </div>
@@ -308,7 +308,33 @@ export function PermohonanBaruView({
       )}
 
       {!createdPermohonan && (
-        <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+        <form
+          onSubmit={handleSubmit}
+          className="wizard space-y-6"
+          data-step={step}
+          noValidate
+        >
+          <div className="grid grid-cols-3 gap-2">
+            {["Data pemohon", "Lokasi bidang", "Unggah berkas"].map(
+              (label, i) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => setStep(i + 1)}
+                  className="text-left cursor-pointer"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full ${step > i ? "bg-blue-600" : "bg-slate-200"}`}
+                  />
+                  <span
+                    className={`block mt-2 text-sm ${step === i + 1 ? "font-bold text-blue-800" : "text-slate-500"}`}
+                  >
+                    {i + 1}. {label}
+                  </span>
+                </button>
+              ),
+            )}
+          </div>
           {errorMessage && (
             <div
               role="alert"
@@ -366,21 +392,21 @@ export function PermohonanBaruView({
                   maxLength={16}
                   required
                   value={nik}
-                  onChange={(e) => setNik(e.target.value.replace(/\D/g, ''))}
+                  onChange={(e) => setNik(e.target.value.replace(/\D/g, ""))}
                   placeholder="3273011505800001"
                   className="w-full px-3 py-2.5 min-h-[44px] text-sm font-mono tabular-nums border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                 />
                 <p
                   className={`text-sm mt-1 font-mono tabular-nums ${
                     nik.length === 0
-                      ? 'text-slate-600'
+                      ? "text-slate-600"
                       : nikValid
-                      ? 'text-emerald-700'
-                      : 'text-amber-700'
+                        ? "text-emerald-700"
+                        : "text-amber-700"
                   }`}
                 >
-                  {nik.length}/16 digit{' '}
-                  {nikValid ? '— Format NIK valid' : '— Harus 16 digit angka'}
+                  {nik.length}/16 digit{" "}
+                  {nikValid ? "— Format NIK valid" : "— Harus 16 digit angka"}
                 </p>
               </div>
 
@@ -425,7 +451,8 @@ export function PermohonanBaruView({
                   htmlFor="pemohon-alamat"
                   className="block text-sm font-medium text-slate-800 mb-1.5"
                 >
-                  Alamat Domisili Pemohon <span className="text-red-600">*</span>
+                  Alamat Domisili Pemohon{" "}
+                  <span className="text-red-600">*</span>
                 </label>
                 <textarea
                   id="pemohon-alamat"
@@ -447,7 +474,8 @@ export function PermohonanBaruView({
                 2. Lokasi Bidang Tanah
               </h3>
               <p className="text-sm text-slate-600 mt-0.5">
-                Masukkan alamat bidang dan koordinat langsung atau tautan share location Google Maps.
+                Masukkan alamat bidang dan koordinat langsung atau tautan share
+                location Google Maps.
               </p>
             </div>
 
@@ -457,7 +485,8 @@ export function PermohonanBaruView({
                   htmlFor="bidang-alamat"
                   className="block text-sm font-medium text-slate-800 mb-1.5"
                 >
-                  Alamat Lokasi Bidang Tanah <span className="text-red-600">*</span>
+                  Alamat Lokasi Bidang Tanah{" "}
+                  <span className="text-red-600">*</span>
                 </label>
                 <textarea
                   id="bidang-alamat"
@@ -475,7 +504,7 @@ export function PermohonanBaruView({
                   htmlFor="bidang-koordinat"
                   className="block text-sm font-medium text-slate-800 mb-1.5"
                 >
-                  Koordinat atau Link Share Location{' '}
+                  Koordinat atau Link Share Location{" "}
                   <span className="text-red-600">*</span>
                 </label>
                 <input
@@ -491,20 +520,22 @@ export function PermohonanBaruView({
                   <div className="mt-2 flex items-center gap-2 text-sm">
                     <MapPin
                       className={`w-4 h-4 shrink-0 ${
-                        parsedKoordinat ? 'text-emerald-700' : 'text-amber-700'
+                        parsedKoordinat ? "text-emerald-700" : "text-amber-700"
                       }`}
                       aria-hidden="true"
                     />
                     {parsedKoordinat ? (
                       <span className="text-emerald-800 font-medium">
-                        Koordinat terdeteksi:{' '}
+                        Koordinat terdeteksi:{" "}
                         <span className="font-mono tabular-nums">
                           {formatKoordinat(parsedKoordinat.koordinat)}
                         </span>
                       </span>
                     ) : (
                       <span className="text-amber-800">
-                        Format belum dikenali. Gunakan format &ldquo;lat, lng&rdquo; atau tautan Google Maps yang menyertakan angka koordinat.
+                        Format belum dikenali. Gunakan format &ldquo;lat,
+                        lng&rdquo; atau tautan Google Maps yang menyertakan
+                        angka koordinat.
                       </span>
                     )}
                   </div>
@@ -529,7 +560,9 @@ export function PermohonanBaruView({
                 3. Unggah Scan Berkas Persyaratan
               </h3>
               <p className="text-sm text-slate-600 mt-0.5">
-                Seluruh 6 dokumen wajib dilampirkan, termasuk pernyataan tidak menuntut pengembalian biaya (<TermTooltip term="PNBP" />).
+                Seluruh 6 dokumen wajib dilampirkan, termasuk pernyataan tidak
+                menuntut pengembalian biaya (<TermTooltip term="PNBP" />
+                ).
               </p>
             </div>
 
@@ -556,7 +589,9 @@ export function PermohonanBaruView({
                           </span>
                         )}
                       </div>
-                      <p className="text-sm text-slate-600 mt-1">{slot.helper}</p>
+                      <p className="text-sm text-slate-600 mt-1">
+                        {slot.helper}
+                      </p>
                     </div>
 
                     {files.length > 0 && (
@@ -576,7 +611,9 @@ export function PermohonanBaruView({
                             </div>
                             <button
                               type="button"
-                              onClick={() => handleRemoveFile(slot.jenis, file.id)}
+                              onClick={() =>
+                                handleRemoveFile(slot.jenis, file.id)
+                              }
                               aria-label={`Hapus ${file.namaFile}`}
                               className="p-1.5 text-slate-500 hover:text-red-700 rounded cursor-pointer"
                             >
@@ -596,9 +633,9 @@ export function PermohonanBaruView({
                         <span>
                           {files.length > 0
                             ? slot.multiple
-                              ? 'Tambah Foto Patok'
-                              : 'Ganti Berkas'
-                            : 'Pilih File Scan'}
+                              ? "Tambah Foto Patok"
+                              : "Ganti Berkas"
+                            : "Pilih File Scan"}
                         </span>
                       </label>
                       <input
@@ -618,26 +655,34 @@ export function PermohonanBaruView({
             </div>
           </section>
 
-          <div className="flex flex-wrap items-center justify-end gap-3">
+          <div className="flex items-center justify-between gap-3">
             <button
               type="button"
-              onClick={handleResetForm}
-              className="px-4 py-2.5 min-h-[44px] bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-medium rounded-lg transition-colors cursor-pointer"
+              onClick={step === 1 ? handleResetForm : () => setStep(step - 1)}
+              className="px-5 min-h-[46px] bg-white border border-slate-200 text-slate-700 text-sm font-semibold rounded-lg cursor-pointer"
             >
-              Reset Formulir
+              {step === 1 ? "Reset" : "Kembali"}
             </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] bg-blue-800 hover:bg-blue-900 disabled:opacity-60 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
-            >
-              <FilePlus2 className="w-4 h-4" aria-hidden="true" />
-              <span>
-                {submitting
-                  ? 'Menyimpan Berkas...'
-                  : 'Simpan & Terima Berkas'}
-              </span>
-            </button>
+            {step < 3 ? (
+              <button
+                key="lanjut"
+                type="button"
+                onClick={() => setStep(step + 1)}
+                className="px-7 min-h-[46px] bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold rounded-lg cursor-pointer"
+              >
+                Lanjut
+              </button>
+            ) : (
+              <button
+                key="simpan"
+                type="submit"
+                disabled={submitting}
+                className="inline-flex items-center gap-2 px-6 min-h-[46px] bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white text-sm font-semibold rounded-lg cursor-pointer"
+              >
+                <FilePlus2 className="w-4 h-4" aria-hidden="true" />
+                {submitting ? "Menyimpan..." : "Simpan & terima berkas"}
+              </button>
+            )}
           </div>
         </form>
       )}

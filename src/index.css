@@ -332,3 +332,126 @@
   border: 0;
   padding: 0 0 0 0.5rem;
 }
+
+/* ===== Dashboard (loket dan peran lain) ===== */
+@media screen {
+  /* header */
+  .app > div > header {
+    background: #fff;
+    border-bottom: 1px solid #d0d5de;
+    box-shadow: 0 4px 16px rgb(7 38 35 / 0.08);
+  }
+  /* kartu, tombol, isian, tabel */
+  .app main .bg-white.border.rounded-xl {
+    border-color: rgb(7 38 35 / 0.07);
+    border-radius: 1.25rem;
+    box-shadow: 0 8px 24px rgb(7 38 35 / 0.05);
+  }
+  .app main button.rounded-lg,
+  .app main a.rounded-lg {
+    border-radius: 999px;
+  }
+  .app main input:not([type="checkbox"]):not([type="radio"]),
+  .app main select,
+  .app main textarea {
+    border-radius: 0.75rem;
+  }
+  .app main thead th {
+    background: transparent;
+    color: #667085;
+    font-size: 0.75rem;
+  }
+  .app main h2 {
+    letter-spacing: -0.02em;
+  }
+
+  /* kartu angka Tugas saya */
+  .app section[aria-label="Ringkasan tugas saya"] button {
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    transition:
+      transform 0.15s,
+      box-shadow 0.15s;
+  }
+  .app section[aria-label="Ringkasan tugas saya"] button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgb(7 38 35 / 0.1);
+  }
+  .app section[aria-label="Ringkasan tugas saya"] button:has(.text-blue-700) {
+    background: linear-gradient(140deg, #17796d, #072623);
+    border-color: transparent;
+  }
+  .app
+    section[aria-label="Ringkasan tugas saya"]
+    button:has(.text-blue-700)
+    span {
+    color: #fff;
+  }
+}
+
+/* ===== Kartu & form modern ===== */
+@media screen {
+  .app main .bg-white.border.rounded-xl {
+    border-color: transparent;
+    border-radius: 1.5rem;
+    box-shadow:
+      0 1px 2px rgb(7 38 35 / 0.06),
+      0 12px 32px rgb(7 38 35 / 0.07);
+  }
+  .app .wizard > section {
+    padding: 2rem;
+  }
+  .app .wizard[data-step="1"] > section:not(:nth-of-type(1)),
+  .app .wizard[data-step="2"] > section:not(:nth-of-type(2)),
+  .app .wizard[data-step="3"] > section:not(:nth-of-type(3)) {
+    display: none;
+  }
+  .app
+    .wizard
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .app .wizard textarea {
+    min-height: 3rem;
+    background: #f8f9fb;
+  }
+  .app .wizard input:focus,
+  .app .wizard textarea:focus {
+    background: #fff;
+  }
+}
+
+/* ===== Teks lebih ringkas ===== */
+@media screen {
+  /* sembunyikan teks penjelas di bawah judul */
+  .app main section > div > h2 + p:not(:has(.font-mono)),
+  .app main section.px-1 h2 + p,
+  .app .wizard h3 + p,
+  .app .wizard .grid > div > div:first-child > p,
+  .app .wizard #pemohon-nik + p.text-slate-600 {
+    display: none;
+  }
+
+  /* judul bagian */
+  .app .wizard > section > div:first-child {
+    border: 0;
+    padding-bottom: 0;
+  }
+  .app .wizard h3 {
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+  }
+  .app .wizard label {
+    font-weight: 500;
+  }
+
+  /* kartu unggah */
+  .app .wizard .grid > div.rounded-xl {
+    background: #fff;
+    border: 1.5px dashed #d0d5de;
+    border-radius: 1rem;
+  }
+  .app .wizard .grid > div.rounded-xl:has(li) {
+    border-style: solid;
+    border-color: #249787;
+    background: #eefaf7;
+  }
+}

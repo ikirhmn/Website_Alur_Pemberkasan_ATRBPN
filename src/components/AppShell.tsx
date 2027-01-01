@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from "react";
 import {
   Activity,
   Award,
@@ -22,18 +22,18 @@ import {
   UserCheck,
   Users,
   X,
-} from 'lucide-react';
-import type { DeviceNotifEffectiveState } from '../domain/deviceNotif';
-import { ROLE_PLAIN_LABELS } from '../domain/statusDisplay';
-import type { NotifikasiViewItem, PublicUser } from '../domain/types';
+} from "lucide-react";
+import type { DeviceNotifEffectiveState } from "../domain/deviceNotif";
+import { ROLE_PLAIN_LABELS } from "../domain/statusDisplay";
+import type { NotifikasiViewItem, PublicUser } from "../domain/types";
 import {
   getMenuForRole,
   type AppRouteKey,
   type NavItemConfig,
-} from '../routing/routes';
-import { AtrBpnLogo } from './AtrBpnLogo';
-import { NotifikasiBell } from './NotifikasiBell';
-import { OfflineIndicator } from './PWAInstallButton';
+} from "../routing/routes";
+import { AtrBpnLogo } from "./AtrBpnLogo";
+import { NotifikasiBell } from "./NotifikasiBell";
+import { OfflineIndicator } from "./PWAInstallButton";
 
 interface AppShellProps {
   user: PublicUser;
@@ -55,44 +55,44 @@ interface AppShellProps {
 }
 
 function getNavIcon(key: AppRouteKey) {
-  const cls = 'w-4 h-4 shrink-0';
+  const cls = "w-4 h-4 shrink-0";
   switch (key) {
-    case 'tugas-saya':
-    case 'beranda':
+    case "tugas-saya":
+    case "beranda":
       return <CheckSquare className={cls} aria-hidden="true" />;
-    case 'permohonan':
+    case "permohonan":
       return <FileText className={cls} aria-hidden="true" />;
-    case 'lacak-permohonan':
+    case "lacak-permohonan":
       return <Activity className={cls} aria-hidden="true" />;
-    case 'loket-dashboard':
+    case "loket-dashboard":
       return <Inbox className={cls} aria-hidden="true" />;
-    case 'loket-permohonan-baru':
+    case "loket-permohonan-baru":
       return <FilePlus2 className={cls} aria-hidden="true" />;
-    case 'loket-validasi':
+    case "loket-validasi":
       return <ClipboardCheck className={cls} aria-hidden="true" />;
-    case 'loket-penjadwalan':
+    case "loket-penjadwalan":
       return <CalendarClock className={cls} aria-hidden="true" />;
-    case 'loket-sps':
+    case "loket-sps":
       return <Receipt className={cls} aria-hidden="true" />;
-    case 'kasi-dashboard':
+    case "kasi-dashboard":
       return <BarChart3 className={cls} aria-hidden="true" />;
-    case 'kasi-penugasan':
+    case "kasi-penugasan":
       return <UserCheck className={cls} aria-hidden="true" />;
-    case 'kasi-jadwal':
+    case "kasi-jadwal":
       return <CalendarDays className={cls} aria-hidden="true" />;
-    case 'kasi-penutupan':
+    case "kasi-penutupan":
       return <FileX2 className={cls} aria-hidden="true" />;
-    case 'kasi-scoring':
+    case "kasi-scoring":
       return <Award className={cls} aria-hidden="true" />;
-    case 'kasi-laporan':
+    case "kasi-laporan":
       return <FileBarChart2 className={cls} aria-hidden="true" />;
-    case 'penyerahan-pbt':
+    case "penyerahan-pbt":
       return <FileCheck2 className={cls} aria-hidden="true" />;
-    case 'verifikasi':
+    case "verifikasi":
       return <ClipboardCheck className={cls} aria-hidden="true" />;
-    case 'admin-pengguna':
+    case "admin-pengguna":
       return <Users className={cls} aria-hidden="true" />;
-    case 'log-aktivitas':
+    case "log-aktivitas":
       return <History className={cls} aria-hidden="true" />;
     default:
       return <FileText className={cls} aria-hidden="true" />;
@@ -126,17 +126,17 @@ export function AppShell({
   }
 
   const initials = user.nama
-    .split(' ')
+    .split(" ")
     .filter(Boolean)
     .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? '')
-    .join('');
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
 
-  const todayFormatted = new Intl.DateTimeFormat('id-ID', {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
+  const todayFormatted = new Intl.DateTimeFormat("id-ID", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
   }).format(new Date());
 
   const sidebarContent = (
@@ -148,9 +148,7 @@ export function AppShell({
             <p className="text-sm font-bold tracking-tight text-white truncate">
               Pengukuran BPN
             </p>
-            <p className="text-sm text-slate-300 truncate">
-              Kantor Pertanahan
-            </p>
+            <p className="text-sm text-slate-300 truncate">Kantor Pertanahan</p>
           </div>
         </div>
         <button
@@ -170,18 +168,18 @@ export function AppShell({
         {menuItems.map((item) => {
           const isActive =
             activeRouteKey === item.key ||
-            (activeRouteKey === 'permohonan-detail' &&
-              item.key === 'permohonan');
+            (activeRouteKey === "permohonan-detail" &&
+              item.key === "permohonan");
           return (
             <button
               key={item.key}
               type="button"
               onClick={() => handleSelectNav(item)}
-              aria-current={isActive ? 'page' : undefined}
+              aria-current={isActive ? "page" : undefined}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold text-left transition-colors cursor-pointer ${
                 isActive
-                  ? 'bg-blue-700 text-white shadow-sm'
-                  : 'text-slate-300 hover:bg-slate-900 hover:text-white'
+                  ? "bg-blue-700 text-white shadow-sm"
+                  : "text-slate-300 hover:bg-slate-900 hover:text-white"
               }`}
             >
               {getNavIcon(item.key)}
@@ -197,7 +195,7 @@ export function AppShell({
             aria-hidden="true"
             className="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 text-blue-200 text-sm font-bold flex items-center justify-center shrink-0"
           >
-            {initials || 'BP'}
+            {initials || "BP"}
           </div>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-white truncate">
@@ -221,7 +219,7 @@ export function AppShell({
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 latar text-slate-900 flex">
+    <div className="app min-h-screen bg-slate-50 latar text-slate-900 flex">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-blue-800 focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
@@ -268,7 +266,7 @@ export function AppShell({
           <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
             <button
               type="button"
-              onClick={() => onNavigate('/tv-live')}
+              onClick={() => onNavigate("/tv-live")}
               className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] text-sm font-semibold text-slate-800 hover:text-blue-900 bg-slate-100 hover:bg-blue-50 border border-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Monitor className="w-4 h-4 text-blue-800" aria-hidden="true" />
