@@ -432,7 +432,8 @@ export function LacakPublikView({
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-4 px-4 sm:px-6 text-center text-xs sm:text-sm text-slate-600">
-        Layanan Informasi Publik · Pengukuran Terjadwal Kantor Pertanahan (BPN)
+        Layanan Informasi Publik · Pengukuran Terjadwal Kantor Pertanahan
+        Kabupaten Lombok Timur (BPN)
       </footer>
     </div>
   );
