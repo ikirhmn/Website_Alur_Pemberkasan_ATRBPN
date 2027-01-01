@@ -11,6 +11,7 @@ import {
   Search,
 } from "lucide-react";
 import { AtrBpnLogo } from "./AtrBpnLogo";
+import { AlurInteraktif, CekBerkas } from "./LandingWidgets";
 
 interface LandingViewProps {
   onLogin: () => void;
@@ -56,7 +57,7 @@ function gulir(id: string) {
 
 export function LandingView({ onLogin, onCekStatus }: LandingViewProps) {
   return (
-    <div className="min-h-screen bg-[#f3f7f1] text-blue-950 overflow-x-hidden">
+    <div className="min-h-screen bg-[#f4f7fb] text-blue-950 overflow-x-hidden">
       <style>{`@keyframes jalan { to { transform: translateX(-50%); } }
         @media (prefers-reduced-motion: no-preference) { .jalan { animation: jalan 25s linear infinite; } }`}</style>
 
@@ -110,23 +111,7 @@ export function LandingView({ onLogin, onCekStatus }: LandingViewProps) {
             Pantau berkasmu dari loket sampai hasil diterima. Jelas tahapnya,
             jelas posisinya.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3 font-bold text-sm">
-            <button
-              type="button"
-              onClick={onCekStatus}
-              className="inline-flex items-center gap-2 px-7 min-h-[52px] rounded-full bg-blue-700 text-white shadow-xl shadow-blue-700/30 hover:-translate-y-0.5 transition-transform cursor-pointer"
-            >
-              <Search className="w-4 h-4" aria-hidden="true" />
-              Cek status berkas
-            </button>
-            <button
-              type="button"
-              onClick={() => gulir("alur")}
-              className="px-7 min-h-[52px] rounded-full bg-white border border-slate-200 cursor-pointer"
-            >
-              Lihat alurnya
-            </button>
-          </div>
+          <CekBerkas />
         </div>
 
         <div className="relative">
@@ -220,24 +205,7 @@ export function LandingView({ onLogin, onCekStatus }: LandingViewProps) {
           </div>
         </section>
 
-        <section id="alur" className="scroll-mt-28">
-          <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tighter">
-            7 langkah, beres.
-          </h2>
-          <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {ALUR.map((tahap, i) => (
-              <li
-                key={tahap}
-                className={`rounded-[2rem] p-6 min-h-40 flex flex-col justify-between ${i === ALUR.length - 1 ? "lg:col-span-2 bg-lime-300" : "bg-white"}`}
-              >
-                <span className="text-5xl font-extrabold tracking-tighter text-blue-600/40">
-                  0{i + 1}
-                </span>
-                <p className="text-lg font-bold">{tahap}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <AlurInteraktif />
       </main>
 
       <footer

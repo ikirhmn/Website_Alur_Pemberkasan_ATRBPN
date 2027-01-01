@@ -1,16 +1,17 @@
-import { useMemo, useState } from 'react';
-import { Download, FileSpreadsheet } from 'lucide-react';
+import { useMemo, useState } from "react";
+import { Download, FileSpreadsheet } from "lucide-react";
 import {
   computeLaporanBulanan,
   generateLaporanCsv,
   getJakartaDateStr,
   getJakartaMonthStr,
-} from '../../domain/kasi';
-import { PLAIN_STATUS_GROUPS } from '../../domain/statusDisplay';
-import type { Permohonan, PublicUser, StatusLog } from '../../domain/types';
-import { formatDateTimeId } from '../../utils/formatters';
-import { StatusBadge } from '../StatusBadge';
-import { PeringatanBadgeList } from './PeringatanBadgeList';
+} from "../../domain/kasi";
+import { PLAIN_STATUS_GROUPS } from "../../domain/statusDisplay";
+import type { Permohonan, PublicUser, StatusLog } from "../../domain/types";
+import { formatDateTimeId } from "../../utils/formatters";
+import { StatusBadge } from "../StatusBadge";
+import { PeringatanBadgeList } from "./PeringatanBadgeList";
+import { LaporanGrafik } from "./LaporanGrafik";
 
 interface LaporanKasiViewProps {
   permohonanList: Permohonan[];
@@ -20,14 +21,14 @@ interface LaporanKasiViewProps {
 }
 
 function formatMonthLabelId(ym: string): string {
-  if (ym === 'SEMUA') return 'Semua Periode';
-  const [y, m] = ym.split('-').map((n) => Number.parseInt(n, 10));
+  if (ym === "SEMUA") return "Semua Periode";
+  const [y, m] = ym.split("-").map((n) => Number.parseInt(n, 10));
   if (!y || !m) return ym;
   const dt = new Date(Date.UTC(y, m - 1, 15));
-  return new Intl.DateTimeFormat('id-ID', {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'Asia/Jakarta',
+  return new Intl.DateTimeFormat("id-ID", {
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Jakarta",
   }).format(dt);
 }
 
@@ -61,21 +62,21 @@ export function LaporanKasiView({
         petugasOptions,
         logs,
         selectedMonth,
-        todayStr
+        todayStr,
       ),
-    [permohonanList, petugasOptions, logs, selectedMonth, todayStr]
+    [permohonanList, petugasOptions, logs, selectedMonth, todayStr],
   );
 
   const groupedStatusRows = useMemo(() => {
     const countMap = new Map(
-      laporan.rekapPerStatus.map((r) => [r.status, r.jumlah])
+      laporan.rekapPerStatus.map((r) => [r.status, r.jumlah]),
     );
     return PLAIN_STATUS_GROUPS.map((group) => ({
       key: group.key,
       representativeStatus: group.statuses[0],
       jumlah: group.statuses.reduce(
         (sum, st) => sum + (countMap.get(st) ?? 0),
-        0
+        0,
       ),
     }));
   }, [laporan.rekapPerStatus]);
@@ -85,14 +86,14 @@ export function LaporanKasiView({
   function handleExportCsv() {
     const csvContent = generateLaporanCsv(laporan, periodeLabel);
     const blob = new Blob([csvContent], {
-      type: 'text/csv;charset=utf-8;',
+      type: "text/csv;charset=utf-8;",
     });
     const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    const slug = selectedMonth === 'SEMUA' ? 'semua-periode' : selectedMonth;
+    const link = document.createElement("a");
+    const slug = selectedMonth === "SEMUA" ? "semua-periode" : selectedMonth;
     const filename = `laporan-pengukuran-kasi-${slug}.csv`;
     link.href = url;
-    link.setAttribute('download', filename);
+    link.setAttribute("download", filename);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -110,7 +111,8 @@ export function LaporanKasiView({
               Laporan bulanan Seksi Survei &amp; Pemetaan
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              Rekapitulasi berkas per status, capaian per petugas ukur, serta daftar keterlambatan beserta unduhan Excel/CSV.
+              Rekapitulasi berkas per status, capaian per petugas ukur, serta
+              daftar keterlambatan beserta unduhan Excel/CSV.
             </p>
           </div>
 
@@ -165,12 +167,19 @@ export function LaporanKasiView({
             role="status"
             className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-sm font-medium text-emerald-900 flex items-center gap-2"
           >
-            <FileSpreadsheet className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
+            <FileSpreadsheet
+              className="w-4 h-4 text-emerald-700 shrink-0"
+              aria-hidden="true"
+            />
             <span>{exportNotice}</span>
           </div>
         )}
       </section>
-
+      <LaporanGrafik
+        laporan={laporan}
+        permohonanList={permohonanList}
+        onOpenDetail={onOpenDetail}
+      />
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Rekap per Status */}
         <section className="lg:col-span-5 bg-white border border-slate-200 rounded-xl overflow-hidden">
@@ -230,9 +239,11 @@ export function LaporanKasiView({
                   {laporan.rekapPerPetugas.map((row) => (
                     <tr key={row.petugasId} className="hover:bg-slate-50/60">
                       <td className="py-3 px-4">
-                        <p className="font-semibold text-slate-900">{row.nama}</p>
+                        <p className="font-semibold text-slate-900">
+                          {row.nama}
+                        </p>
                         <p className="text-sm text-slate-600">
-                          {row.role === 'KJSB' ? 'KJSB' : 'ASN'}
+                          {row.role === "KJSB" ? "KJSB" : "ASN"}
                         </p>
                       </td>
                       <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-800">
@@ -248,15 +259,17 @@ export function LaporanKasiView({
                         <span
                           className={
                             row.verifikasiGagal > 0
-                              ? 'font-bold text-red-700'
-                              : 'text-slate-700'
+                              ? "font-bold text-red-700"
+                              : "text-slate-700"
                           }
                         >
                           {row.verifikasiGagal}
                         </span>
                       </td>
                       <td className="py-3 px-4 text-right font-mono tabular-nums font-semibold text-slate-900">
-                        {row.rataRataSkor !== null ? `${row.rataRataSkor}/5` : '-'}
+                        {row.rataRataSkor !== null
+                          ? `${row.rataRataSkor}/5`
+                          : "-"}
                       </td>
                     </tr>
                   ))}
@@ -298,8 +311,8 @@ export function LaporanKasiView({
                           {permohonan.namaPemohon}
                         </p>
                         <p className="text-sm text-slate-600">
-                          Jadwal: {formatDateTimeId(permohonan.jadwal)} · Petugas:{' '}
-                          {petugasNama}
+                          Jadwal: {formatDateTimeId(permohonan.jadwal)} ·
+                          Petugas: {petugasNama}
                         </p>
                         <PeringatanBadgeList peringatan={peringatan} />
                       </div>
@@ -311,7 +324,7 @@ export function LaporanKasiView({
                         Lihat berkas
                       </button>
                     </div>
-                  )
+                  ),
                 )}
               </div>
             )}

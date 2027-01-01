@@ -7,17 +7,19 @@
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
   --radius-2xl: 1rem;
-  --color-blue-50: #eefaf7;
-  --color-blue-100: #d5f2ea;
-  --color-blue-200: #ade4d6;
-  --color-blue-300: #79cfbd;
-  --color-blue-400: #45b3a0;
-  --color-blue-500: #249787;
-  --color-blue-600: #17796d;
-  --color-blue-700: #156158;
-  --color-blue-800: #144e48;
-  --color-blue-900: #0f3d39;
-  --color-blue-950: #072623;
+  --color-blue-50: #eef5fc;
+  --color-blue-100: #d9e8f7;
+  --color-blue-200: #b6d3ef;
+  --color-blue-300: #86b6e4;
+  --color-blue-400: #4c90d0;
+  --color-blue-500: #2470b5;
+  --color-blue-600: #175a97;
+  --color-blue-700: #11497f;
+  --color-blue-800: #0c3c6c;
+  --color-blue-900: #0a3058;
+  --color-blue-950: #061d38;
+  --color-lime-200: #fddc6b;
+  --color-lime-300: #fccc24;
   --color-slate-50: #f8f9fb;
   --color-slate-100: #f1f3f6;
   --color-slate-200: #e5e8ee;
@@ -26,9 +28,9 @@
   --color-slate-500: #667085;
   --color-slate-600: #475467;
   --color-slate-700: #344054;
-  --color-slate-800: #24332d;
-  --color-slate-900: #14231e;
-  --color-slate-950: #0a1613;
+  --color-slate-800: #1f2937;
+  --color-slate-900: #111827;
+  --color-slate-950: #0c1220;
 }
 
 @layer base {
@@ -50,7 +52,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #17796d;
+    outline: 2px solid #175a97;
     outline-offset: 2px;
   }
 }
@@ -124,7 +126,7 @@
   background-color: #f8f9fb;
 }
 .petak {
-  background-color: #072623;
+  background-color: #061d38;
 }
 
 @keyframes muncul {
@@ -148,13 +150,13 @@
   input:not([type="checkbox"]):not([type="radio"]):focus,
   select:focus,
   textarea:focus {
-    border-color: #17796d;
-    box-shadow: 0 0 0 3px rgb(23 121 109 / 0.15);
+    border-color: #175a97;
+    box-shadow: 0 0 0 3px rgb(23 90 151 / 0.15);
     outline: none;
   }
   input[type="checkbox"],
   input[type="radio"] {
-    accent-color: #17796d;
+    accent-color: #175a97;
   }
 
   .bg-white.border:is(.rounded-xl, .rounded-2xl) {
@@ -170,8 +172,8 @@
 /* ===== TV Live ===== */
 .tv-live {
   background-image:
-    radial-gradient(at 10% 0%, rgb(36 151 135 / 0.35), transparent 45%),
-    radial-gradient(at 95% 100%, rgb(121 207 189 / 0.18), transparent 45%);
+    radial-gradient(at 10% 0%, rgb(12 156 204 / 0.35), transparent 45%),
+    radial-gradient(at 95% 100%, rgb(132 204 60 / 0.18), transparent 45%);
 }
 .tv-live header {
   background: transparent;
@@ -239,7 +241,7 @@
 .lacak {
   background-image: radial-gradient(
     at 50% 0%,
-    rgb(36 151 135 / 0.12),
+    rgb(12 156 204 / 0.12),
     transparent 55%
   );
 }
@@ -256,17 +258,17 @@
   border: 0;
 }
 .lacak main section {
-  border-color: rgb(7 38 35 / 0.06);
+  border-color: rgb(6 29 56 / 0.06);
   border-radius: 1.5rem;
-  box-shadow: 0 12px 32px rgb(7 38 35 / 0.06);
+  box-shadow: 0 12px 32px rgb(6 29 56 / 0.06);
 }
 
 /* kartu pencarian */
 .lacak main > section:first-child {
   background:
-    radial-gradient(at 15% 0%, rgb(36 151 135 / 0.6), transparent 55%),
-    radial-gradient(at 90% 100%, rgb(121 207 189 / 0.3), transparent 50%),
-    #072623;
+    radial-gradient(at 15% 0%, rgb(12 156 204 / 0.6), transparent 55%),
+    radial-gradient(at 90% 100%, rgb(132 204 60 / 0.3), transparent 50%),
+    #061d38;
   border-radius: 2rem;
   padding: 3rem 1.5rem;
   text-align: center;
@@ -339,13 +341,13 @@
   .app > div > header {
     background: #fff;
     border-bottom: 1px solid #d0d5de;
-    box-shadow: 0 4px 16px rgb(7 38 35 / 0.08);
+    box-shadow: 0 4px 16px rgb(6 29 56 / 0.08);
   }
   /* kartu, tombol, isian, tabel */
   .app main .bg-white.border.rounded-xl {
-    border-color: rgb(7 38 35 / 0.07);
+    border-color: rgb(6 29 56 / 0.07);
     border-radius: 1.25rem;
-    box-shadow: 0 8px 24px rgb(7 38 35 / 0.05);
+    box-shadow: 0 8px 24px rgb(6 29 56 / 0.05);
   }
   .app main button.rounded-lg,
   .app main a.rounded-lg {
@@ -375,10 +377,10 @@
   }
   .app section[aria-label="Ringkasan tugas saya"] button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgb(7 38 35 / 0.1);
+    box-shadow: 0 10px 24px rgb(6 29 56 / 0.1);
   }
   .app section[aria-label="Ringkasan tugas saya"] button:has(.text-blue-700) {
-    background: linear-gradient(140deg, #17796d, #072623);
+    background: linear-gradient(140deg, #175a97, #061d38);
     border-color: transparent;
   }
   .app
@@ -395,8 +397,8 @@
     border-color: transparent;
     border-radius: 1.5rem;
     box-shadow:
-      0 1px 2px rgb(7 38 35 / 0.06),
-      0 12px 32px rgb(7 38 35 / 0.07);
+      0 1px 2px rgb(6 29 56 / 0.06),
+      0 12px 32px rgb(6 29 56 / 0.07);
   }
   .app .wizard > section {
     padding: 2rem;
@@ -451,7 +453,216 @@
   }
   .app .wizard .grid > div.rounded-xl:has(li) {
     border-style: solid;
-    border-color: #249787;
-    background: #eefaf7;
+    border-color: #2470b5;
+    background: #eef5fc;
+  }
+}
+
+/* ===== Loket: senada landing page ===== */
+@media screen {
+  .app {
+    background: #f4f7fb;
+  }
+  .app > div > header {
+    margin: 0.75rem 1rem 0;
+    top: 0.75rem;
+    border: 1px solid #fff;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(6 29 56 / 0.1);
+  }
+  .app aside nav button {
+    border-radius: 999px;
+  }
+  .app aside nav button[aria-current="page"] {
+    background: #fccc24;
+    color: #061d38;
+  }
+
+  /* sapaan */
+  .app main section.px-1 {
+    background:
+      radial-gradient(at 0% 0%, rgb(12 156 204 / 0.55), transparent 55%),
+      radial-gradient(at 100% 100%, rgb(252 204 36 / 0.25), transparent 45%),
+      #061d38;
+    border-radius: 2rem;
+    padding: 2.25rem;
+  }
+  .app main section.px-1 :is(h2, p, p span) {
+    color: #fff;
+  }
+
+  /* judul, kartu, tombol, isian */
+  .app main h2 {
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+  .app main .bg-white.border.rounded-xl {
+    border-radius: 2rem;
+  }
+  .app main button:is(.bg-blue-700, .bg-blue-800) {
+    border-radius: 999px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgb(12 60 108 / 0.25);
+  }
+  .app main input:not([type="checkbox"]):not([type="radio"]),
+  .app main select {
+    border-radius: 999px;
+  }
+  .app main textarea {
+    border-radius: 1.25rem;
+  }
+
+  /* aksen emas */
+  .app section[aria-label="Ringkasan tugas saya"] button {
+    border-radius: 2rem;
+  }
+  .app section[aria-label="Ringkasan tugas saya"] button:has(.text-blue-700) {
+    background: linear-gradient(140deg, #11497f, #061d38);
+  }
+  .app
+    section[aria-label="Ringkasan tugas saya"]
+    button:has(.text-blue-700)
+    span.text-blue-700 {
+    color: #fccc24;
+  }
+  .app main article span.rounded-full.bg-blue-100 {
+    background: #fccc24;
+    color: #061d38;
+  }
+  .app .wizard button > span.bg-blue-600 {
+    background: #fccc24;
+  }
+}
+
+/* ===== Kasi ===== */
+@media screen {
+  /* kartu judul jadi panel navy (kecuali yang berisi isian atau tabel) */
+  .app
+    main
+    section:first-child:has(h2.sm\:text-xl):not(:has(input, select, table)) {
+    background:
+      radial-gradient(at 0% 0%, rgb(12 156 204 / 0.55), transparent 55%),
+      radial-gradient(at 100% 100%, rgb(252 204 36 / 0.25), transparent 45%),
+      #061d38;
+    color: #fff;
+    padding: 2.25rem;
+  }
+  .app
+    main
+    section:first-child:has(h2.sm\:text-xl):not(:has(input, select, table))
+    :is(div > h2, h2 + p, h2 + p span) {
+    color: #fff;
+  }
+
+  /* tombol dan tautan di panel Dashboard Kasi */
+  .app main section:first-child:has(h2.sm\:text-xl) .border-t {
+    border-color: rgb(255 255 255 / 0.15);
+  }
+  .app
+    main
+    section:first-child:has(h2.sm\:text-xl)
+    .border-t
+    :is(span, button, svg) {
+    color: #d9e8f7;
+  }
+  .app main section:first-child:has(h2.sm\:text-xl) button.bg-blue-800 {
+    background: #fccc24;
+    color: #061d38;
+  }
+
+  /* deretan angka jadi kartu terpisah */
+  .app main section.bg-white.border.rounded-xl.grid.divide-y {
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    gap: 0.75rem;
+  }
+  .app main section.grid.divide-y > div {
+    background: #fff;
+    border: 0;
+    border-radius: 2rem;
+    padding: 1.5rem;
+    box-shadow: 0 10px 28px rgb(6 29 56 / 0.07);
+  }
+  .app main section.grid.divide-y > div:first-child {
+    background: linear-gradient(140deg, #11497f, #061d38);
+  }
+  .app main section.grid.divide-y > div:first-child p {
+    color: #fff;
+  }
+  .app main section.grid.divide-y > div:first-child p.text-3xl {
+    color: #fccc24;
+  }
+
+  /* tabel */
+  .app main tbody tr:hover {
+    background: #eef5fc;
+  }
+}
+
+/* judul di panel navy */
+@media screen {
+  .app
+    main
+    section:first-child:has(h2.sm\:text-xl):not(:has(input, select, table))
+    :is(h2, h2 *, h2 + p, h2 + p *) {
+    color: #fff;
+  }
+}
+/* ===== Petugas Ukur & KJSB ===== */
+@media screen {
+  /* tab berbentuk pil, yang aktif navy */
+  .app main section[aria-label^="Daftar Tugas"] .bg-slate-100,
+  .app main [role="tablist"],
+  .app main div[aria-label="Tahapan pekerjaan lapangan"] {
+    border-radius: 999px;
+  }
+  .app main section[aria-label^="Daftar Tugas"] .bg-slate-100 > button,
+  .app main div[aria-label="Tahapan pekerjaan lapangan"] > button {
+    border-radius: 999px;
+  }
+  .app main section[aria-label^="Daftar Tugas"] .bg-slate-100 > button.bg-white,
+  .app
+    main
+    div[aria-label="Tahapan pekerjaan lapangan"]
+    > button[aria-selected="true"] {
+    background: #061d38;
+    color: #fff;
+  }
+
+  /* kartu tugas */
+  .app main section[aria-label^="Daftar Tugas"] button.w-full.border {
+    border-color: transparent;
+    border-radius: 1.5rem;
+    padding: 1.25rem;
+    box-shadow: 0 8px 22px rgb(6 29 56 / 0.08);
+    transition:
+      transform 0.15s,
+      box-shadow 0.15s;
+  }
+  .app main section[aria-label^="Daftar Tugas"] button.w-full.border:hover {
+    transform: translateY(-2px);
+  }
+  .app main section[aria-label^="Daftar Tugas"] button.w-full.border-blue-800 {
+    border-color: #fccc24;
+    border-width: 2px;
+    box-shadow: 0 10px 28px rgb(252 204 36 / 0.3);
+    background: #fff;
+  }
+
+  /* kotak lokasi & kontak */
+  .app main section[aria-label^="Detail dan"] .grid.bg-slate-50 {
+    background: #eef5fc;
+    border: 0;
+    border-radius: 1.5rem;
+    padding: 1.25rem;
+  }
+  .app main section[aria-label^="Detail dan"] h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
   }
 }

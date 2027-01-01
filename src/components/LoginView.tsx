@@ -40,61 +40,60 @@ export function LoginView({
   }
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2 bg-white text-slate-900">
-      <aside
-        className="petak hidden lg:flex flex-col justify-between m-4 p-12 rounded-[2rem] text-white"
-        style={{
-          backgroundImage:
-            "radial-gradient(at 15% 10%, rgb(36 151 135 / 0.55), transparent 55%), radial-gradient(at 90% 90%, rgb(121 207 189 / 0.3), transparent 50%)",
-        }}
-      >
-        <div className="flex items-center gap-3">
-          <AtrBpnLogo className="w-11 h-11" onDark />
-          <p className="text-sm font-semibold leading-snug">
-            Kementerian ATR/BPN
-            <br />
-            <span className="font-normal text-blue-200">
-              Kantor Pertanahan Kabupaten Lombok Timur
-            </span>
-          </p>
+    <div
+      className="petak min-h-screen text-white flex flex-col"
+      style={{
+        backgroundImage:
+          "radial-gradient(at 0% 0%, rgb(12 156 204 / 0.5), transparent 50%), radial-gradient(at 100% 100%, rgb(252 204 36 / 0.14), transparent 45%)",
+      }}
+    >
+      <header className="mt-4 mx-4 sm:mx-auto sm:w-full sm:max-w-5xl flex items-center justify-between rounded-full bg-white/5 backdrop-blur-xl border border-white/10 py-2 pl-3 pr-2">
+        <div className="flex items-center gap-2.5">
+          <AtrBpnLogo className="w-9 h-9" onDark />
+          <span className="text-sm font-extrabold tracking-tight">
+            Kantah Lotim
+          </span>
         </div>
-        <div className="max-w-md">
-          <h1 className="text-5xl font-bold tracking-tight leading-[1.1]">
-            Layanan Pengukuran <span className="text-blue-300">Terjadwal</span>
+        <button
+          type="button"
+          onClick={() => {
+            window.location.hash = "/";
+          }}
+          className="px-5 min-h-[42px] rounded-full bg-lime-300 text-blue-950 text-sm font-bold cursor-pointer"
+        >
+          Beranda
+        </button>
+      </header>
+
+      <main className="muncul flex-1 w-full max-w-5xl mx-auto px-5 py-10 grid lg:grid-cols-2 gap-12 items-center">
+        <div className="hidden lg:block">
+          <p className="inline-block rounded-full bg-lime-300 text-blue-950 px-4 py-1.5 text-xs font-bold">
+            Khusus petugas & mitra KJSB
+          </p>
+          <h1 className="mt-6 text-6xl font-extrabold tracking-tighter leading-[0.98]">
+            Kerja rapi,
+            <br />
+            <span className="bg-gradient-to-r from-lime-300 to-blue-300 bg-clip-text text-transparent">
+              berkas jalan.
+            </span>
           </h1>
-          <p className="mt-5 text-blue-100/80 leading-relaxed">
+          <p className="mt-6 max-w-sm text-lg text-blue-100/75">
             Pantau posisi berkas, petugas, dan jadwal dalam satu tempat.
           </p>
         </div>
-        <ol className="grid grid-cols-3 gap-3">
-          {["Berkas masuk", "Pengukuran", "Hasil diserahkan"].map(
-            (tahap, i) => (
-              <li
-                key={tahap}
-                className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-4"
-              >
-                <span className="text-xs text-blue-300 tabular-nums">
-                  0{i + 1}
-                </span>
-                <p className="mt-2 text-sm font-medium leading-snug">{tahap}</p>
-              </li>
-            ),
-          )}
-        </ol>
-      </aside>
 
-      <main className="flex items-center justify-center px-6 py-10">
-        <div className="muncul w-full max-w-sm">
-          <AtrBpnLogo className="w-12 h-12 mb-6 lg:hidden" />
-          <h2 className="text-3xl font-bold tracking-tight">Selamat datang</h2>
-          <p className="text-sm text-slate-500 mt-1 mb-8">
+        <div className="w-full max-w-md mx-auto rounded-[2.5rem] bg-white/[0.06] border border-white/10 backdrop-blur-xl p-8 sm:p-10 shadow-2xl">
+          <h2 className="text-3xl font-extrabold tracking-tight">
+            Halo, selamat datang 👋
+          </h2>
+          <p className="mt-2 mb-7 text-sm text-blue-100/70">
             Masuk dengan akun dinas Anda.
           </p>
 
           {error && (
             <div
               role="alert"
-              className="mb-5 p-3.5 rounded-xl bg-red-50 text-sm text-red-800 flex gap-2.5"
+              className="mb-5 p-3.5 rounded-2xl bg-red-500/15 text-sm text-red-200 flex gap-2.5"
             >
               <ShieldAlert className="w-5 h-5 shrink-0" aria-hidden="true" />
               <span>{error}</span>
@@ -103,12 +102,12 @@ export function LoginView({
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <label className="block">
-              <span className="block text-sm font-medium text-slate-700 mb-1.5">
+              <span className="block text-sm font-bold mb-1.5 text-blue-100">
                 Email
               </span>
               <span className="relative block">
                 <Mail
-                  className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                  className="w-4 h-4 text-blue-200/70 absolute left-5 top-1/2 -translate-y-1/2"
                   aria-hidden="true"
                 />
                 <input
@@ -120,18 +119,18 @@ export function LoginView({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="nama@bpn.go.id"
-                  className="w-full pl-11 pr-4 min-h-[48px] text-sm border border-slate-200 bg-slate-50 focus:bg-white"
-                  style={{ borderRadius: 12 }}
+                  className="w-full pl-12 pr-5 min-h-[52px] text-sm border border-white/10 bg-white/10 text-white placeholder:text-blue-100/40 [color-scheme:dark]"
+                  style={{ borderRadius: 999 }}
                 />
               </span>
             </label>
             <label className="block">
-              <span className="block text-sm font-medium text-slate-700 mb-1.5">
+              <span className="block text-sm font-bold mb-1.5 text-blue-100">
                 Kata sandi
               </span>
               <span className="relative block">
                 <Lock
-                  className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                  className="w-4 h-4 text-blue-200/70 absolute left-5 top-1/2 -translate-y-1/2"
                   aria-hidden="true"
                 />
                 <input
@@ -143,45 +142,33 @@ export function LoginView({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Masukkan kata sandi"
-                  className="w-full pl-11 pr-4 min-h-[48px] text-sm border border-slate-200 bg-slate-50 focus:bg-white"
-                  style={{ borderRadius: 12 }}
+                  className="w-full pl-12 pr-5 min-h-[52px] text-sm border border-white/10 bg-white/10 text-white placeholder:text-blue-100/40 [color-scheme:dark]"
+                  style={{ borderRadius: 999 }}
                 />
               </span>
             </label>
             <button
               type="submit"
               disabled={submitting}
-              className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] mt-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-xl shadow-lg shadow-blue-700/20 transition-all active:scale-[0.98] cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 min-h-[52px] rounded-full bg-lime-300 hover:bg-lime-200 disabled:opacity-60 text-blue-950 text-sm font-bold shadow-xl shadow-lime-300/20 cursor-pointer"
             >
               {submitting ? "Memproses..." : "Masuk"}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </form>
 
-          <div className="mt-8 pt-6 border-t border-slate-200 flex justify-center gap-6 text-sm font-medium text-slate-600">
-            {onOpenLacakPublik && (
-              <button
-                type="button"
-                onClick={onOpenLacakPublik}
-                className="inline-flex items-center gap-2 min-h-[44px] hover:text-blue-700 cursor-pointer"
-              >
-                <Search className="w-4 h-4" aria-hidden="true" />
-                Cek status berkas
-              </button>
-            )}
-            {onOpenTvLive && (
-              <button
-                type="button"
-                onClick={onOpenTvLive}
-                className="inline-flex items-center gap-2 min-h-[44px] hover:text-blue-700 cursor-pointer"
-              >
-                <Monitor className="w-4 h-4" aria-hidden="true" />
-                TV Live
-              </button>
-            )}
-          </div>
-          <p className="mt-4 text-center text-xs text-slate-500">
-            Lupa kata sandi atau butuh akun? Hubungi Admin Kantor Pertanahan.
+          {onOpenTvLive && (
+            <button
+              type="button"
+              onClick={onOpenTvLive}
+              className="mt-5 w-full inline-flex items-center justify-center gap-2 min-h-[44px] text-sm font-bold text-lime-300 cursor-pointer"
+            >
+              <Monitor className="w-4 h-4" aria-hidden="true" />
+              Buka TV Live
+            </button>
+          )}
+          <p className="mt-2 text-center text-xs text-blue-100/50">
+            Lupa kata sandi? Hubungi Admin Kantor Pertanahan.
           </p>
         </div>
       </main>
