@@ -115,6 +115,27 @@ export function PermohonanBaruView({
   );
 
   const nikValid = isValidNik16(nik);
+  function pindah(target: number) {
+    const wajib: [number, boolean, string][] = [
+      [1, !namaPemohon.trim(), "Nama lengkap pemohon"],
+      [1, !nikValid, "NIK (16 digit)"],
+      [1, !kontakWa.trim(), "Nomor WhatsApp"],
+      [1, !kontakEmail.trim(), "Alamat email"],
+      [1, !alamatPemohon.trim(), "Alamat domisili"],
+      [2, !alamatLokasi.trim(), "Alamat lokasi bidang"],
+      [2, !parsedKoordinat, "Koordinat atau link lokasi yang valid"],
+    ];
+    for (let n = 1; n < target; n++) {
+      const kurang = wajib.filter(([s, kosong]) => s === n && kosong);
+      if (kurang.length > 0) {
+        setStep(n);
+        setErrorMessage(kurang.map(([, , label]) => label).join("\n"));
+        return;
+      }
+    }
+    setErrorMessage(null);
+    setStep(target);
+  }
 
   function handleFileSelect(
     jenis: Exclude<JenisDokumen, "buktiBayarPnbp">,
@@ -320,7 +341,7 @@ export function PermohonanBaruView({
                 <button
                   key={label}
                   type="button"
-                  onClick={() => setStep(i + 1)}
+                  onClick={() => pindah(i + 1)}
                   className="text-left cursor-pointer"
                 >
                   <span
@@ -337,14 +358,43 @@ export function PermohonanBaruView({
           </div>
           {errorMessage && (
             <div
-              role="alert"
-              className="p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-900 flex items-start gap-2.5"
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm"
+              onClick={() => setErrorMessage(null)}
+              onKeyDown={(e) => e.key === "Escape" && setErrorMessage(null)}
             >
-              <AlertCircle
-                className="w-5 h-5 shrink-0 mt-0.5 text-red-700"
-                aria-hidden="true"
-              />
-              <span>{errorMessage}</span>
+              <div
+                role="alertdialog"
+                aria-modal="true"
+                aria-label="Periksa lagi isian"
+                className="muncul w-full max-w-sm bg-white p-7 text-center shadow-2xl"
+                style={{ borderRadius: 28 }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <span className="mx-auto w-14 h-14 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center">
+                  <AlertCircle className="w-7 h-7" aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg font-bold text-slate-900">
+                  Periksa lagi isian
+                </h3>
+                <ul className="mt-4 space-y-2 text-left">
+                  {errorMessage.split("\n").map((teks) => (
+                    <li
+                      key={teks}
+                      className="rounded-xl bg-slate-50 px-4 py-2.5 text-sm text-slate-700"
+                    >
+                      {teks}
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  autoFocus
+                  onClick={() => setErrorMessage(null)}
+                  className="mt-6 w-full min-h-[46px] bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold rounded-lg cursor-pointer"
+                >
+                  Oke, saya lengkapi
+                </button>
+              </div>
             </div>
           )}
 
@@ -667,7 +717,7 @@ export function PermohonanBaruView({
               <button
                 key="lanjut"
                 type="button"
-                onClick={() => setStep(step + 1)}
+                onClick={() => pindah(step + 1)}
                 className="px-7 min-h-[46px] bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold rounded-lg cursor-pointer"
               >
                 Lanjut
