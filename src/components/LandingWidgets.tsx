@@ -25,7 +25,7 @@ export function CekBerkas() {
         onChange={(e) => setNomor(e.target.value)}
         required
         aria-label="Nomor berkas"
-        placeholder="Ketik nomor berkasmu"
+        placeholder="Contoh: 2026/BPN-5203/001"
         className="flex-1 min-w-0 min-h-[44px] bg-transparent text-sm border-0"
         style={{ borderRadius: 999 }}
       />

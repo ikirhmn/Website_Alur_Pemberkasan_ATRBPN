@@ -1,22 +1,22 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState } from "react";
 import {
   AlertTriangle,
   CalendarDays,
   ChevronLeft,
   ChevronRight,
-} from 'lucide-react';
+} from "lucide-react";
 import {
   addDaysToYmd,
   findScheduleConflicts,
   getJakartaDateStr,
   getPeringatanOtomatis,
   getWeekBounds,
-} from '../../domain/kasi';
-import { extractDatePart } from '../../domain/loket';
-import type { Permohonan, PublicUser } from '../../domain/types';
-import { StatusBadge } from '../StatusBadge';
-import { TermTooltip } from '../TermTooltip';
-import { PeringatanBadgeList } from './PeringatanBadgeList';
+} from "../../domain/kasi";
+import { extractDatePart } from "../../domain/loket";
+import type { Permohonan, PublicUser } from "../../domain/types";
+import { StatusBadge } from "../StatusBadge";
+import { TermTooltip } from "../TermTooltip";
+import { PeringatanBadgeList } from "./PeringatanBadgeList";
 
 interface JadwalPengukuranViewProps {
   permohonanList: Permohonan[];
@@ -26,31 +26,31 @@ interface JadwalPengukuranViewProps {
 }
 
 function formatDayHeading(ymd: string): { weekday: string; dateLabel: string } {
-  const dt = new Date(`${ymd}T09:00:00+07:00`);
-  const weekday = new Intl.DateTimeFormat('id-ID', {
-    weekday: 'long',
-    timeZone: 'Asia/Jakarta',
+  const dt = new Date(`${ymd}T09:00:00+08:00`);
+  const weekday = new Intl.DateTimeFormat("id-ID", {
+    weekday: "long",
+    timeZone: "Asia/Makassar",
   }).format(dt);
-  const dateLabel = new Intl.DateTimeFormat('id-ID', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'Asia/Jakarta',
+  const dateLabel = new Intl.DateTimeFormat("id-ID", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Makassar",
   }).format(dt);
   return { weekday, dateLabel };
 }
 
 function formatTimeWib(iso: string | null): string {
-  if (!iso) return '-';
+  if (!iso) return "-";
   const dt = new Date(iso);
-  if (Number.isNaN(dt.getTime())) return '-';
-  const hm = new Intl.DateTimeFormat('id-ID', {
-    hour: '2-digit',
-    minute: '2-digit',
+  if (Number.isNaN(dt.getTime())) return "-";
+  const hm = new Intl.DateTimeFormat("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
     hour12: false,
-    timeZone: 'Asia/Jakarta',
+    timeZone: "Asia/Makassar",
   }).format(dt);
-  return `${hm} WIB`;
+  return `${hm} WITA`;
 }
 
 export function JadwalPengukuranView({
@@ -61,18 +61,18 @@ export function JadwalPengukuranView({
 }: JadwalPengukuranViewProps) {
   const todayStr = getJakartaDateStr();
   const [anchorDate, setAnchorDate] = useState<string>(todayStr);
-  const [selectedPetugasId, setSelectedPetugasId] = useState<string>('SEMUA');
+  const [selectedPetugasId, setSelectedPetugasId] = useState<string>("SEMUA");
 
   const week = useMemo(() => getWeekBounds(anchorDate), [anchorDate]);
 
   const petugasMap = useMemo(
     () => new Map(petugasOptions.map((u) => [u.id, u])),
-    [petugasOptions]
+    [petugasOptions],
   );
 
   const conflicts = useMemo(
     () => findScheduleConflicts(permohonanList),
-    [permohonanList]
+    [permohonanList],
   );
 
   const scheduledInWeek = useMemo(() => {
@@ -82,9 +82,9 @@ export function JadwalPengukuranView({
     }
 
     for (const item of permohonanList) {
-      if (item.status === 'BATAL' || !item.jadwal) continue;
+      if (item.status === "BATAL" || !item.jadwal) continue;
       if (
-        selectedPetugasId !== 'SEMUA' &&
+        selectedPetugasId !== "SEMUA" &&
         item.petugasId !== selectedPetugasId
       ) {
         continue;
@@ -95,7 +95,7 @@ export function JadwalPengukuranView({
     }
 
     for (const [day, list] of byDay.entries()) {
-      list.sort((a, b) => (a.jadwal ?? '').localeCompare(b.jadwal ?? ''));
+      list.sort((a, b) => (a.jadwal ?? "").localeCompare(b.jadwal ?? ""));
       byDay.set(day, list);
     }
 
@@ -129,9 +129,10 @@ export function JadwalPengukuranView({
               Jadwal pengukuran mingguan
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              Pantau jadwal harian petugas ukur kantor maupun mitra{' '}
-              <TermTooltip term="KJSB" />, penanda jadwal bentrok, serta keterlambatan{' '}
-              <TermTooltip term="Berita acara" /> dan <TermTooltip term="Verifikasi" />.
+              Pantau jadwal harian petugas ukur kantor maupun mitra{" "}
+              <TermTooltip term="KJSB" />, penanda jadwal bentrok, serta
+              keterlambatan <TermTooltip term="Berita acara" /> dan{" "}
+              <TermTooltip term="Verifikasi" />.
             </p>
           </div>
 
@@ -173,7 +174,10 @@ export function JadwalPengukuranView({
             </span>
             {totalWeekConflicts > 0 && (
               <span className="inline-flex items-center gap-1.5 rounded-lg border border-red-300 bg-red-50 px-2.5 py-1 font-semibold text-red-800">
-                <AlertTriangle className="w-4 h-4 text-red-700" aria-hidden="true" />
+                <AlertTriangle
+                  className="w-4 h-4 text-red-700"
+                  aria-hidden="true"
+                />
                 <span>{totalWeekConflicts} berkas bentrok jadwal</span>
               </span>
             )}
@@ -195,7 +199,7 @@ export function JadwalPengukuranView({
               <option value="SEMUA">Semua petugas</option>
               {petugasOptions.map((u) => (
                 <option key={u.id} value={u.id}>
-                  {u.nama} ({u.role === 'KJSB' ? 'KJSB' : 'ASN'})
+                  {u.nama} ({u.role === "KJSB" ? "KJSB" : "ASN"})
                 </option>
               ))}
             </select>
@@ -217,14 +221,16 @@ export function JadwalPengukuranView({
             <div
               key={day}
               className={`bg-white border rounded-xl overflow-hidden min-w-0 ${
-                isToday ? 'border-blue-800 ring-1 ring-blue-800' : 'border-slate-200'
+                isToday
+                  ? "border-blue-800 ring-1 ring-blue-800"
+                  : "border-slate-200"
               }`}
             >
               <div
                 className={`px-3 py-3 border-b ${
                   isToday
-                    ? 'bg-blue-50 border-blue-200'
-                    : 'bg-slate-50 border-slate-200'
+                    ? "bg-blue-50 border-blue-200"
+                    : "bg-slate-50 border-slate-200"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -260,8 +266,8 @@ export function JadwalPengukuranView({
                         key={item.id}
                         className={`rounded-lg border p-3 space-y-2 min-w-0 ${
                           conflictingNomors
-                            ? 'border-red-300 bg-red-50/40'
-                            : 'border-slate-200 bg-slate-50/50'
+                            ? "border-red-300 bg-red-50/40"
+                            : "border-slate-200 bg-slate-50/50"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-1">
@@ -269,7 +275,7 @@ export function JadwalPengukuranView({
                             {formatTimeWib(item.jadwal)}
                           </span>
                           <span className="text-sm font-semibold text-slate-600">
-                            {item.jenisPetugas ?? 'ASN'}
+                            {item.jenisPetugas ?? "ASN"}
                           </span>
                         </div>
 
@@ -282,9 +288,9 @@ export function JadwalPengukuranView({
                         </p>
 
                         <p className="text-sm text-slate-700 break-words">
-                          Petugas:{' '}
+                          Petugas:{" "}
                           <span className="font-semibold">
-                            {officer ? officer.nama : 'Belum ditunjuk'}
+                            {officer ? officer.nama : "Belum ditunjuk"}
                           </span>
                         </p>
 
@@ -302,7 +308,7 @@ export function JadwalPengukuranView({
                               aria-hidden="true"
                             />
                             <span className="break-words">
-                              Bentrok jadwal ({conflictingNomors.join(', ')})
+                              Bentrok jadwal ({conflictingNomors.join(", ")})
                             </span>
                           </div>
                         )}
@@ -317,7 +323,7 @@ export function JadwalPengukuranView({
                           >
                             Detail
                           </button>
-                          {item.status === 'LUNAS' && (
+                          {item.status === "LUNAS" && (
                             <button
                               type="button"
                               onClick={() => onOpenPenugasan(item.id)}

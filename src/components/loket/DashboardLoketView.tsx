@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo } from "react";
 import {
   AlertTriangle,
   ArrowRight,
@@ -8,13 +8,13 @@ import {
   FileCheck2,
   FilePlus2,
   Receipt,
-} from 'lucide-react';
-import { computeLoketDashboardStats, formatRupiah } from '../../domain/loket';
-import { PLAIN_STATUS_GROUPS } from '../../domain/statusDisplay';
-import type { Permohonan } from '../../domain/types';
-import { maskNik } from '../../domain/workflow';
-import { StatusBadge } from '../StatusBadge';
-import { TermTooltip } from '../TermTooltip';
+} from "lucide-react";
+import { computeLoketDashboardStats, formatRupiah } from "../../domain/loket";
+import { PLAIN_STATUS_GROUPS } from "../../domain/statusDisplay";
+import type { Permohonan } from "../../domain/types";
+import { maskNik } from "../../domain/workflow";
+import { StatusBadge } from "../StatusBadge";
+import { TermTooltip } from "../TermTooltip";
 
 interface DashboardLoketViewProps {
   permohonanList: Permohonan[];
@@ -25,15 +25,15 @@ interface DashboardLoketViewProps {
 }
 
 function formatShortDateTime(iso: string | undefined | null): string {
-  if (!iso) return '-';
-  return new Intl.DateTimeFormat('id-ID', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
+  if (!iso) return "-";
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
     hour12: false,
-    timeZone: 'Asia/Jakarta',
+    timeZone: "Asia/Makassar",
   }).format(new Date(iso));
 }
 
@@ -46,7 +46,7 @@ export function DashboardLoketView({
 }: DashboardLoketViewProps) {
   const stats = useMemo(
     () => computeLoketDashboardStats(permohonanList),
-    [permohonanList]
+    [permohonanList],
   );
 
   return (
@@ -55,7 +55,9 @@ export function DashboardLoketView({
       <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">Ringkasan Loket</h2>
+            <h2 className="text-xl font-bold text-slate-900">
+              Ringkasan Loket
+            </h2>
             <p className="text-sm text-slate-700 mt-1">
               Pantau jumlah berkas dan tindak lanjuti antrean loket hari ini.
             </p>
@@ -70,7 +72,7 @@ export function DashboardLoketView({
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('/loket/permohonan-baru')}
+              onClick={() => onNavigate("/loket/permohonan-baru")}
               className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] bg-blue-800 hover:bg-blue-900 text-white text-sm font-semibold rounded-lg cursor-pointer whitespace-nowrap"
             >
               <FilePlus2 className="w-4 h-4" aria-hidden="true" />
@@ -82,11 +84,14 @@ export function DashboardLoketView({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-3 border-t border-slate-200">
           <button
             type="button"
-            onClick={() => onNavigate('/loket/permohonan-baru')}
+            onClick={() => onNavigate("/loket/permohonan-baru")}
             className="flex items-center justify-between gap-3 p-3.5 min-h-[54px] rounded-xl border border-slate-200 hover:bg-slate-50 text-left cursor-pointer"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <FilePlus2 className="w-4 h-4 text-blue-800 shrink-0" aria-hidden="true" />
+              <FilePlus2
+                className="w-4 h-4 text-blue-800 shrink-0"
+                aria-hidden="true"
+              />
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-slate-900 truncate">
                   Permohonan baru
@@ -96,16 +101,22 @@ export function DashboardLoketView({
                 </p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
+            <ArrowRight
+              className="w-4 h-4 text-slate-500 shrink-0"
+              aria-hidden="true"
+            />
           </button>
 
           <button
             type="button"
-            onClick={() => onNavigate('/loket/validasi')}
+            onClick={() => onNavigate("/loket/validasi")}
             className="flex items-center justify-between gap-3 p-3.5 min-h-[54px] rounded-xl border border-slate-200 hover:bg-slate-50 text-left cursor-pointer"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <ClipboardCheck className="w-4 h-4 text-blue-800 shrink-0" aria-hidden="true" />
+              <ClipboardCheck
+                className="w-4 h-4 text-blue-800 shrink-0"
+                aria-hidden="true"
+              />
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-slate-900 truncate">
                   Cek kelengkapan
@@ -115,16 +126,22 @@ export function DashboardLoketView({
                 </p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
+            <ArrowRight
+              className="w-4 h-4 text-slate-500 shrink-0"
+              aria-hidden="true"
+            />
           </button>
 
           <button
             type="button"
-            onClick={() => onNavigate('/loket/penjadwalan')}
+            onClick={() => onNavigate("/loket/penjadwalan")}
             className="flex items-center justify-between gap-3 p-3.5 min-h-[54px] rounded-xl border border-slate-200 hover:bg-slate-50 text-left cursor-pointer"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <CalendarClock className="w-4 h-4 text-blue-800 shrink-0" aria-hidden="true" />
+              <CalendarClock
+                className="w-4 h-4 text-blue-800 shrink-0"
+                aria-hidden="true"
+              />
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-slate-900 truncate">
                   Atur jadwal ukur
@@ -134,47 +151,63 @@ export function DashboardLoketView({
                 </p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
+            <ArrowRight
+              className="w-4 h-4 text-slate-500 shrink-0"
+              aria-hidden="true"
+            />
           </button>
 
           <button
             type="button"
-            onClick={() => onNavigate('/loket/sps')}
+            onClick={() => onNavigate("/loket/sps")}
             className="flex items-center justify-between gap-3 p-3.5 min-h-[54px] rounded-xl border border-slate-200 hover:bg-slate-50 text-left cursor-pointer"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <Receipt className="w-4 h-4 text-blue-800 shrink-0" aria-hidden="true" />
+              <Receipt
+                className="w-4 h-4 text-blue-800 shrink-0"
+                aria-hidden="true"
+              />
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-slate-900 truncate">
                   Tagihan &amp; bayar
                 </p>
                 <p className="text-sm text-slate-600 font-mono tabular-nums">
-                  {stats.siapSps.length + stats.menungguBayar.length} antrean tagihan
+                  {stats.siapSps.length + stats.menungguBayar.length} antrean
+                  tagihan
                 </p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
+            <ArrowRight
+              className="w-4 h-4 text-slate-500 shrink-0"
+              aria-hidden="true"
+            />
           </button>
 
           <button
             type="button"
-            onClick={() => onNavigate('/penyerahan-pbt')}
+            onClick={() => onNavigate("/penyerahan-pbt")}
             className="flex items-center justify-between gap-3 p-3.5 min-h-[54px] rounded-xl border border-slate-200 hover:bg-slate-50 text-left cursor-pointer"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <FileCheck2 className="w-4 h-4 text-blue-800 shrink-0" aria-hidden="true" />
+              <FileCheck2
+                className="w-4 h-4 text-blue-800 shrink-0"
+                aria-hidden="true"
+              />
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-slate-900 truncate">
                   Serahkan hasil
                 </p>
                 <p className="text-sm text-slate-600 font-mono tabular-nums">
                   {(stats.countByStatus.VERIFIKASI_LOLOS ?? 0) +
-                    (stats.countByStatus.BERKAS_DITUTUP ?? 0)}{' '}
+                    (stats.countByStatus.BERKAS_DITUTUP ?? 0)}{" "}
                   siap serah
                 </p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
+            <ArrowRight
+              className="w-4 h-4 text-slate-500 shrink-0"
+              aria-hidden="true"
+            />
           </button>
         </div>
       </section>
@@ -217,7 +250,10 @@ export function DashboardLoketView({
           <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
             <div className="px-4 py-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <ClipboardCheck className="w-4 h-4 text-blue-800" aria-hidden="true" />
+                <ClipboardCheck
+                  className="w-4 h-4 text-blue-800"
+                  aria-hidden="true"
+                />
                 <h4 className="text-sm font-bold text-slate-900">
                   Belum dicek
                 </h4>
@@ -254,7 +290,9 @@ export function DashboardLoketView({
                     <div className="pt-1">
                       <button
                         type="button"
-                        onClick={() => onNavigate(`/loket/validasi?id=${item.id}`)}
+                        onClick={() =>
+                          onNavigate(`/loket/validasi?id=${item.id}`)
+                        }
                         className="w-full px-4 py-2 min-h-[42px] bg-blue-800 hover:bg-blue-900 text-white text-sm font-semibold rounded-lg cursor-pointer"
                       >
                         Cek kelengkapan berkas
@@ -281,7 +319,8 @@ export function DashboardLoketView({
             </div>
             {stats.menungguBayar.length === 0 ? (
               <p className="p-5 text-sm text-slate-600">
-                Belum ada tugas. Tidak ada tagihan <TermTooltip term="SPS" /> yang menunggu bayar.
+                Belum ada tugas. Tidak ada tagihan <TermTooltip term="SPS" />{" "}
+                yang menunggu bayar.
               </p>
             ) : (
               <div className="divide-y divide-slate-200">
@@ -302,7 +341,8 @@ export function DashboardLoketView({
                       </p>
                     )}
                     <p className="text-sm text-slate-600 font-mono tabular-nums">
-                      Batas bayar: {formatShortDateTime(item.sps?.tenggatBayar)} WIB
+                      Batas bayar: {formatShortDateTime(item.sps?.tenggatBayar)}{" "}
+                      WITA
                     </p>
                     <div className="pt-1">
                       <button
@@ -355,7 +395,7 @@ export function DashboardLoketView({
                       {item.namaPemohon}
                     </p>
                     <p className="text-sm font-bold text-red-700 font-mono tabular-nums">
-                      Batas: {formatShortDateTime(item.sps?.tenggatBayar)} WIB
+                      Batas: {formatShortDateTime(item.sps?.tenggatBayar)} WITA
                     </p>
                     <div className="pt-1">
                       <button
@@ -394,7 +434,7 @@ export function DashboardLoketView({
           {PLAIN_STATUS_GROUPS.map((group) => {
             const count = group.statuses.reduce(
               (acc, st) => acc + (stats.countByStatus[st] ?? 0),
-              0
+              0,
             );
             return (
               <div
@@ -406,7 +446,7 @@ export function DashboardLoketView({
                 </p>
                 <span
                   className={`font-mono text-lg font-bold tabular-nums shrink-0 ${
-                    count > 0 ? 'text-blue-800' : 'text-slate-600'
+                    count > 0 ? "text-blue-800" : "text-slate-600"
                   }`}
                 >
                   {count}

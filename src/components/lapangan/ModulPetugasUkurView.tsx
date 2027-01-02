@@ -390,7 +390,7 @@ export function ModulPetugasUkurView({
                         {selected.kontakWa}
                       </p>
                       <p className="font-mono text-blue-800 font-semibold">
-                        Jadwal: {formatDateTimeId(selected.jadwal)} WIB
+                        Jadwal: {formatDateTimeId(selected.jadwal)} WITA
                       </p>
                     </div>
 

@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ExternalLink, Printer, X } from 'lucide-react';
-import QRCode from 'qrcode';
-import { buildPublicTrackingUrl } from '../../domain/lacakPublik';
-import { calculateSpsDates, formatRupiah } from '../../domain/loket';
-import type { Permohonan, PublicUser } from '../../domain/types';
-import { formatKoordinat, maskNik } from '../../domain/workflow';
-import { AtrBpnLogo } from '../AtrBpnLogo';
+import { useEffect, useMemo, useState } from "react";
+import { ExternalLink, Printer, X } from "lucide-react";
+import QRCode from "qrcode";
+import { buildPublicTrackingUrl } from "../../domain/lacakPublik";
+import { calculateSpsDates, formatRupiah } from "../../domain/loket";
+import type { Permohonan, PublicUser } from "../../domain/types";
+import { formatKoordinat, maskNik } from "../../domain/workflow";
+import { AtrBpnLogo } from "../AtrBpnLogo";
 
 interface TandaTerimaModalProps {
   permohonan: Permohonan;
@@ -14,16 +14,16 @@ interface TandaTerimaModalProps {
 }
 
 function formatDateTimeId(iso: string | null): string {
-  if (!iso) return 'Belum ditetapkan';
-  return new Intl.DateTimeFormat('id-ID', {
-    weekday: 'long',
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
+  if (!iso) return "Belum ditetapkan";
+  return new Intl.DateTimeFormat("id-ID", {
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
     hour12: false,
-    timeZone: 'Asia/Jakarta',
+    timeZone: "Asia/Makassar",
   }).format(new Date(iso));
 }
 
@@ -34,7 +34,7 @@ export function TandaTerimaModal({
 }: TandaTerimaModalProps) {
   const trackingUrl = useMemo(
     () => buildPublicTrackingUrl(permohonan.nomor),
-    [permohonan.nomor]
+    [permohonan.nomor],
   );
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [qrError, setQrError] = useState(false);
@@ -45,10 +45,10 @@ export function TandaTerimaModal({
     QRCode.toDataURL(trackingUrl, {
       width: 160,
       margin: 1,
-      errorCorrectionLevel: 'M',
+      errorCorrectionLevel: "M",
       color: {
-        dark: '#0f172a',
-        light: '#ffffff',
+        dark: "#0f172a",
+        light: "#ffffff",
       },
     })
       .then((url) => {
@@ -63,7 +63,7 @@ export function TandaTerimaModal({
   }, [trackingUrl]);
 
   const spsDates =
-    permohonan.jadwal && permohonan.jenisPetugas !== 'KJSB'
+    permohonan.jadwal && permohonan.jenisPetugas !== "KJSB"
       ? permohonan.sps
         ? {
             tenggatBayar: permohonan.sps.tenggatBayar,
@@ -73,12 +73,12 @@ export function TandaTerimaModal({
       : null;
 
   function handlePrint() {
-    document.body.classList.add('printing-tanda-terima');
+    document.body.classList.add("printing-tanda-terima");
     const cleanup = () => {
-      document.body.classList.remove('printing-tanda-terima');
-      window.removeEventListener('afterprint', cleanup);
+      document.body.classList.remove("printing-tanda-terima");
+      window.removeEventListener("afterprint", cleanup);
     };
-    window.addEventListener('afterprint', cleanup);
+    window.addEventListener("afterprint", cleanup);
     window.print();
     setTimeout(cleanup, 1000);
   }
@@ -118,7 +118,10 @@ export function TandaTerimaModal({
         </div>
 
         {/* Dokumen Resmi Tercetak */}
-        <div id="tanda-terima-printable" className="p-6 sm:p-8 space-y-6 bg-white">
+        <div
+          id="tanda-terima-printable"
+          className="p-6 sm:p-8 space-y-6 bg-white"
+        >
           <header className="border-b-2 border-slate-900 pb-4 flex items-center gap-4">
             <AtrBpnLogo className="w-14 h-14 sm:w-16 sm:h-16" />
             <div className="flex-1 text-center space-y-1 pr-0 sm:pr-14">
@@ -174,24 +177,29 @@ export function TandaTerimaModal({
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
               <div>
-                <p className="text-sm text-slate-500">Jadwal Pengukuran Lapangan</p>
+                <p className="text-sm text-slate-500">
+                  Jadwal Pengukuran Lapangan
+                </p>
                 <p className="font-semibold text-slate-900">
-                  {formatDateTimeId(permohonan.jadwal)} WIB
+                  {formatDateTimeId(permohonan.jadwal)} WITA
                 </p>
               </div>
               <div>
                 <p className="text-sm text-slate-500">Petugas Pelaksana</p>
                 <p className="font-semibold text-slate-900">
-                  {permohonan.jenisPetugas ?? '-'}
-                  {petugas ? ` — ${petugas.nama}` : ''}
+                  {permohonan.jenisPetugas ?? "-"}
+                  {petugas ? ` — ${petugas.nama}` : ""}
                 </p>
               </div>
 
-              {permohonan.jenisPetugas === 'KJSB' ? (
+              {permohonan.jenisPetugas === "KJSB" ? (
                 <div className="sm:col-span-2">
-                  <p className="text-sm text-slate-500">Ketentuan Pembayaran SPS</p>
+                  <p className="text-sm text-slate-500">
+                    Ketentuan Pembayaran SPS
+                  </p>
                   <p className="text-sm text-slate-800">
-                    Menggunakan petugas KJSB: SPS BPN tidak diterbitkan. Pembayaran biaya pengukuran mengikuti mekanisme KJSB.
+                    Menggunakan petugas KJSB: SPS BPN tidak diterbitkan.
+                    Pembayaran biaya pengukuran mengikuti mekanisme KJSB.
                   </p>
                 </div>
               ) : (
@@ -203,7 +211,7 @@ export function TandaTerimaModal({
                     <p className="font-mono text-sm font-semibold text-slate-900 tabular-nums">
                       {spsDates
                         ? formatDateTimeId(spsDates.tanggalPemberitahuan)
-                        : '-'}
+                        : "-"}
                     </p>
                   </div>
                   <div>
@@ -211,19 +219,20 @@ export function TandaTerimaModal({
                       Batas Akhir Pembayaran SPS (H-1)
                     </p>
                     <p className="font-mono text-sm font-bold text-slate-900 tabular-nums">
-                      {spsDates ? formatDateTimeId(spsDates.tenggatBayar) : '-'} WIB
+                      {spsDates ? formatDateTimeId(spsDates.tenggatBayar) : "-"}{" "}
+                      WITA
                     </p>
                   </div>
                   {permohonan.sps && (
                     <div className="sm:col-span-2 pt-2 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-sm">
                       <span>
-                        Nomor SPS:{' '}
+                        Nomor SPS:{" "}
                         <strong className="font-mono">
                           {permohonan.sps.nomorSps}
                         </strong>
                       </span>
                       <span>
-                        Nominal PNBP:{' '}
+                        Nominal PNBP:{" "}
                         <strong className="font-mono tabular-nums">
                           {formatRupiah(permohonan.sps.nominal)}
                         </strong>
@@ -247,7 +256,7 @@ export function TandaTerimaModal({
                     />
                   ) : (
                     <span className="text-xs text-slate-500 text-center leading-tight">
-                      {qrError ? 'QR gagal dimuat' : 'Memuat QR...'}
+                      {qrError ? "QR gagal dimuat" : "Memuat QR..."}
                     </span>
                   )}
                 </div>
@@ -258,9 +267,9 @@ export function TandaTerimaModal({
 
               <div className="space-y-1.5 min-w-0">
                 <p className="leading-relaxed">
-                  Pindai QR Code di samping atau kunjungi halaman{' '}
-                  <strong className="text-slate-900">Cek Status Berkas</strong>{' '}
-                  dengan nomor{' '}
+                  Pindai QR Code di samping atau kunjungi halaman{" "}
+                  <strong className="text-slate-900">Cek Status Berkas</strong>{" "}
+                  dengan nomor{" "}
                   <span className="font-mono font-semibold text-slate-900">
                     {permohonan.nomor}
                   </span>
@@ -283,18 +292,20 @@ export function TandaTerimaModal({
             </div>
 
             <div className="text-left sm:text-right shrink-0">
-              <p className="font-medium text-slate-700">Dicetak oleh Loket BPN</p>
+              <p className="font-medium text-slate-700">
+                Dicetak oleh Loket BPN
+              </p>
               <p className="font-mono tabular-nums mt-1">
-                {new Intl.DateTimeFormat('id-ID', {
-                  day: '2-digit',
-                  month: 'short',
-                  year: 'numeric',
-                  hour: '2-digit',
-                  minute: '2-digit',
+                {new Intl.DateTimeFormat("id-ID", {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                  hour: "2-digit",
+                  minute: "2-digit",
                   hour12: false,
-                  timeZone: 'Asia/Jakarta',
-                }).format(new Date())}{' '}
-                WIB
+                  timeZone: "Asia/Makassar",
+                }).format(new Date())}{" "}
+                WITA
               </p>
             </div>
           </footer>

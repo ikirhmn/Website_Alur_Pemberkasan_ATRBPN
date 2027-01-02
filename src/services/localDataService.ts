@@ -16,12 +16,12 @@ import type {
   User,
   ValidasiItemKey,
   VerifikasiKartir,
-} from '../domain/types';
-import { isValidBhumiUrl } from '../domain/akhir';
+} from "../domain/types";
+import { isValidBhumiUrl } from "../domain/akhir";
 import {
   allPengolahanChecked,
   isBeritaAcaraTerlambat,
-} from '../domain/lapangan';
+} from "../domain/lapangan";
 import {
   allValidasiChecked,
   calculateSpsDates,
@@ -31,23 +31,23 @@ import {
   getAsnAvailabilityForDate,
   isValidNik16,
   isWeekday,
-} from '../domain/loket';
-import { getJakartaDateStr, isValidSkorPetugas } from '../domain/kasi';
-import { mergeNotificationsForUser } from '../domain/notifikasi';
+} from "../domain/loket";
+import { getJakartaDateStr, isValidSkorPetugas } from "../domain/kasi";
+import { mergeNotificationsForUser } from "../domain/notifikasi";
 import {
   buildUserNameMap,
   sanitizeLogsForTvLive,
   sanitizePermohonanForTvLive,
-} from '../domain/tvLive';
+} from "../domain/tvLive";
 import {
   findPermohonanByNomor,
   sanitizePermohonanForPublicTracking,
   type PublicTrackingResult,
-} from '../domain/lacakPublik';
+} from "../domain/lacakPublik";
 import {
   canUserViewPermohonan,
   ubahStatus as transitionPermohonanStatus,
-} from '../domain/workflow';
+} from "../domain/workflow";
 import type {
   CreateMasterDataInput,
   CreatePermohonanInput,
@@ -71,7 +71,7 @@ import type {
   UpdateMasterDataInput,
   UpdateUserInput,
   VerifikasiKartirInput,
-} from './dataService';
+} from "./dataService";
 import {
   SEED_ALAT_UKUR,
   SEED_METODE_UKUR,
@@ -79,7 +79,7 @@ import {
   SEED_PERMOHONAN,
   SEED_STATUS_LOGS,
   SEED_USERS,
-} from './seedData';
+} from "./seedData";
 
 export interface StorageAdapter {
   getItem(key: string): string | null;
@@ -109,8 +109,8 @@ export interface PersistedDatabase {
   notifikasiReadByUser: Record<string, string[]>;
 }
 
-export const DB_STORAGE_KEY = 'bpn_pengukuran_db_v2';
-const SESSION_STORAGE_KEY = 'bpn_pengukuran_session_v1';
+export const DB_STORAGE_KEY = "bpn_pengukuran_db_v2";
+const SESSION_STORAGE_KEY = "bpn_pengukuran_session_v1";
 
 function toPublicUser(user: User): PublicUser {
   const { password: _password, ...rest } = user;
@@ -177,11 +177,11 @@ export class LocalDataService implements IDataService {
 
   constructor(
     storage?: StorageAdapter,
-    seedFactory: () => PersistedDatabase = cloneSeedDatabase
+    seedFactory: () => PersistedDatabase = cloneSeedDatabase,
   ) {
     if (storage) {
       this.storage = storage;
-    } else if (typeof window !== 'undefined' && window.localStorage) {
+    } else if (typeof window !== "undefined" && window.localStorage) {
       this.storage = window.localStorage;
     } else {
       this.storage = createMemoryStorage();
@@ -206,7 +206,7 @@ export class LocalDataService implements IDataService {
           const hasNotif = Array.isArray(parsed.notifikasi);
           const hasReadMap =
             parsed.notifikasiReadByUser !== null &&
-            typeof parsed.notifikasiReadByUser === 'object';
+            typeof parsed.notifikasiReadByUser === "object";
           const hydrated: PersistedDatabase = {
             users: parsed.users,
             permohonan: parsed.permohonan,
@@ -250,24 +250,26 @@ export class LocalDataService implements IDataService {
 
   private assertActiveActor(aktor: PublicUser): void {
     if (!aktor.aktif) {
-      throw new Error('Akun Anda berstatus nonaktif dan tidak dapat melakukan tindakan.');
+      throw new Error(
+        "Akun Anda berstatus nonaktif dan tidak dapat melakukan tindakan.",
+      );
     }
   }
 
   private assertLoketOrAdmin(aktor: PublicUser): void {
     this.assertActiveActor(aktor);
-    if (aktor.role !== 'LOKET' && aktor.role !== 'ADMIN') {
+    if (aktor.role !== "LOKET" && aktor.role !== "ADMIN") {
       throw new Error(
-        'Hanya peran LOKET atau ADMIN yang berhak mengakses Modul Loket.'
+        "Hanya peran LOKET atau ADMIN yang berhak mengakses Modul Loket.",
       );
     }
   }
 
   private assertKasiOrAdmin(aktor: PublicUser): void {
     this.assertActiveActor(aktor);
-    if (aktor.role !== 'KASI' && aktor.role !== 'ADMIN') {
+    if (aktor.role !== "KASI" && aktor.role !== "ADMIN") {
       throw new Error(
-        'Hanya peran KASI atau ADMIN yang berhak mengakses Modul Kasi.'
+        "Hanya peran KASI atau ADMIN yang berhak mengakses Modul Kasi.",
       );
     }
   }
@@ -275,28 +277,30 @@ export class LocalDataService implements IDataService {
   private assertLoketKasiOrAdmin(aktor: PublicUser): void {
     this.assertActiveActor(aktor);
     if (
-      aktor.role !== 'LOKET' &&
-      aktor.role !== 'KASI' &&
-      aktor.role !== 'ADMIN'
+      aktor.role !== "LOKET" &&
+      aktor.role !== "KASI" &&
+      aktor.role !== "ADMIN"
     ) {
-      throw new Error('Peran Anda tidak berhak mengakses daftar petugas.');
+      throw new Error("Peran Anda tidak berhak mengakses daftar petugas.");
     }
   }
 
   private assertAdmin(aktor: PublicUser): void {
     this.assertActiveActor(aktor);
-    if (aktor.role !== 'ADMIN') {
-      throw new Error('Hanya Administrator yang berhak mengelola data pengguna.');
+    if (aktor.role !== "ADMIN") {
+      throw new Error(
+        "Hanya Administrator yang berhak mengelola data pengguna.",
+      );
     }
   }
 
   getDemoAccounts(): DemoAccountInfo[] {
     const primaryIds = new Set([
-      'usr-loket-1',
-      'usr-kasi-1',
-      'usr-petugas-1',
-      'usr-kjsb-1',
-      'usr-admin-1',
+      "usr-loket-1",
+      "usr-kasi-1",
+      "usr-petugas-1",
+      "usr-kjsb-1",
+      "usr-admin-1",
     ]);
     return SEED_USERS.filter((u) => primaryIds.has(u.id)).map((u) => ({
       role: u.role,
@@ -320,23 +324,23 @@ export class LocalDataService implements IDataService {
 
   async loginWithEmailPassword(
     email: string,
-    password: string
+    password: string,
   ): Promise<PublicUser> {
     const normalizedEmail = email.trim().toLowerCase();
     if (!normalizedEmail || !password) {
-      throw new Error('Email dan kata sandi wajib diisi.');
+      throw new Error("Email dan kata sandi wajib diisi.");
     }
 
     const db = this.readDb();
     const user = db.users.find(
-      (u) => u.email.toLowerCase() === normalizedEmail
+      (u) => u.email.toLowerCase() === normalizedEmail,
     );
     if (!user || user.password !== password) {
-      throw new Error('Email atau kata sandi tidak sesuai.');
+      throw new Error("Email atau kata sandi tidak sesuai.");
     }
     if (!user.aktif) {
       throw new Error(
-        'Akun Anda berstatus nonaktif. Hubungi Administrator untuk mengaktifkan kembali.'
+        "Akun Anda berstatus nonaktif. Hubungi Administrator untuk mengaktifkan kembali.",
       );
     }
 
@@ -357,7 +361,7 @@ export class LocalDataService implements IDataService {
 
   async getPermohonanById(
     id: string,
-    currentUser: PublicUser
+    currentUser: PublicUser,
   ): Promise<Permohonan | null> {
     const db = this.readDb();
     const found = db.permohonan.find((item) => item.id === id);
@@ -370,15 +374,15 @@ export class LocalDataService implements IDataService {
 
   async listStatusLogs(
     permohonanId?: string,
-    aktor?: PublicUser
+    aktor?: PublicUser,
   ): Promise<StatusLog[]> {
     const db = this.readDb();
     let allowedIds: Set<string> | null = null;
-    if (aktor && (aktor.role === 'PETUGAS_UKUR' || aktor.role === 'KJSB')) {
+    if (aktor && (aktor.role === "PETUGAS_UKUR" || aktor.role === "KJSB")) {
       allowedIds = new Set(
         db.permohonan
           .filter((p) => canUserViewPermohonan(p, aktor))
-          .map((p) => p.id)
+          .map((p) => p.id),
       );
     }
 
@@ -394,17 +398,17 @@ export class LocalDataService implements IDataService {
     permohonanId: string,
     statusBaru: StatusPermohonan,
     catatan: string,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<UbahStatusServiceResult> {
     const db = this.readDb();
     const idx = db.permohonan.findIndex((p) => p.id === permohonanId);
     if (idx === -1) {
-      throw new Error('Data permohonan tidak ditemukan.');
+      throw new Error("Data permohonan tidak ditemukan.");
     }
 
     const current = db.permohonan[idx];
     if (!canUserViewPermohonan(current, aktor)) {
-      throw new Error('Anda tidak memiliki akses terhadap permohonan ini.');
+      throw new Error("Anda tidak memiliki akses terhadap permohonan ini.");
     }
 
     const { permohonanBaru, statusLog } = transitionPermohonanStatus(
@@ -415,7 +419,7 @@ export class LocalDataService implements IDataService {
         id: aktor.id,
         nama: aktor.nama,
         role: aktor.role,
-      }
+      },
     );
 
     const nextPermohonan = [...db.permohonan];
@@ -435,15 +439,15 @@ export class LocalDataService implements IDataService {
     const db = this.readDb();
     return db.users
       .filter(
-        (u) => u.aktif && (u.role === 'PETUGAS_UKUR' || u.role === 'KJSB')
+        (u) => u.aktif && (u.role === "PETUGAS_UKUR" || u.role === "KJSB"),
       )
       .map(toPublicUser)
-      .sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+      .sort((a, b) => a.nama.localeCompare(b.nama, "id"));
   }
 
   async createPermohonan(
     input: CreatePermohonanInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<Permohonan> {
     this.assertLoketOrAdmin(aktor);
 
@@ -454,24 +458,24 @@ export class LocalDataService implements IDataService {
     const alamatPemohon = input.alamatPemohon.trim();
     const alamatLokasi = input.alamatLokasi.trim();
 
-    if (!namaPemohon) throw new Error('Nama pemohon wajib diisi.');
-    if (!isValidNik16(nik)) throw new Error('NIK harus tepat 16 digit angka.');
-    if (!kontakWa || kontakWa.replace(/\D/g, '').length < 9) {
-      throw new Error('Nomor WhatsApp pemohon tidak valid.');
+    if (!namaPemohon) throw new Error("Nama pemohon wajib diisi.");
+    if (!isValidNik16(nik)) throw new Error("NIK harus tepat 16 digit angka.");
+    if (!kontakWa || kontakWa.replace(/\D/g, "").length < 9) {
+      throw new Error("Nomor WhatsApp pemohon tidak valid.");
     }
     if (!kontakEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(kontakEmail)) {
-      throw new Error('Format email pemohon tidak valid.');
+      throw new Error("Format email pemohon tidak valid.");
     }
-    if (!alamatPemohon) throw new Error('Alamat pemohon wajib diisi.');
-    if (!alamatLokasi) throw new Error('Alamat lokasi bidang wajib diisi.');
+    if (!alamatPemohon) throw new Error("Alamat pemohon wajib diisi.");
+    if (!alamatLokasi) throw new Error("Alamat lokasi bidang wajib diisi.");
 
     const requiredDocs = [
-      'suratPermohonan',
-      'ktp',
-      'cuplikanLokasi',
-      'fotoBatasPermanen',
-      'suratPernyataanTandaBatas',
-      'suratPernyataanPenutupanBerkas',
+      "suratPermohonan",
+      "ktp",
+      "cuplikanLokasi",
+      "fotoBatasPermanen",
+      "suratPernyataanTandaBatas",
+      "suratPernyataanPenutupanBerkas",
     ] as const;
 
     for (const jenis of requiredDocs) {
@@ -482,7 +486,10 @@ export class LocalDataService implements IDataService {
 
     const db = this.readDb();
     const now = new Date().toISOString();
-    const nomor = generateNomorPermohonan(db.permohonan, new Date().getFullYear());
+    const nomor = generateNomorPermohonan(
+      db.permohonan,
+      new Date().getFullYear(),
+    );
     const id = `prm-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
     const newPermohonan: Permohonan = {
@@ -496,7 +503,7 @@ export class LocalDataService implements IDataService {
       alamatLokasi,
       koordinat: { ...input.koordinat },
       shareLocationUrl: input.shareLocationUrl,
-      status: 'BERKAS_DITERIMA',
+      status: "BERKAS_DITERIMA",
       jenisPetugas: null,
       jadwal: null,
       petugasId: null,
@@ -511,7 +518,7 @@ export class LocalDataService implements IDataService {
       permohonanId: id,
       nomorPermohonan: nomor,
       dariStatus: null,
-      keStatus: 'BERKAS_DITERIMA',
+      keStatus: "BERKAS_DITERIMA",
       olehUserId: aktor.id,
       olehNama: aktor.nama,
       olehRole: aktor.role,
@@ -521,10 +528,10 @@ export class LocalDataService implements IDataService {
 
     const newNotif: AppNotifikasi = {
       id: `ntf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      targetRoles: ['LOKET'],
-      kategori: 'TUGAS_BARU',
-      prioritas: 'sedang',
-      judul: 'Berkas permohonan baru masuk',
+      targetRoles: ["LOKET"],
+      kategori: "TUGAS_BARU",
+      prioritas: "sedang",
+      judul: "Berkas permohonan baru masuk",
       pesan: `${nomor} (${namaPemohon}) diterima di loket dan menunggu cek kelengkapan.`,
       permohonanId: id,
       nomorPermohonan: nomor,
@@ -546,13 +553,13 @@ export class LocalDataService implements IDataService {
     permohonanId: string,
     items: Record<ValidasiItemKey, boolean>,
     catatan: string,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<Permohonan> {
     this.assertLoketOrAdmin(aktor);
     const db = this.readDb();
     const idx = db.permohonan.findIndex((p) => p.id === permohonanId);
     if (idx === -1) {
-      throw new Error('Permohonan tidak ditemukan.');
+      throw new Error("Permohonan tidak ditemukan.");
     }
 
     const current = db.permohonan[idx];
@@ -561,7 +568,7 @@ export class LocalDataService implements IDataService {
 
     if (!allOk && trimmedNote.length < 3) {
       throw new Error(
-        'Catatan kekurangan berkas wajib diisi (minimal 3 karakter) apabila ada item checklist yang tidak terpenuhi.'
+        "Catatan kekurangan berkas wajib diisi (minimal 3 karakter) apabila ada item checklist yang tidak terpenuhi.",
       );
     }
 
@@ -575,7 +582,7 @@ export class LocalDataService implements IDataService {
       checkedByNama: aktor.nama,
     };
 
-    const targetStatus: StatusPermohonan = allOk ? 'LENGKAP' : 'TIDAK_LENGKAP';
+    const targetStatus: StatusPermohonan = allOk ? "LENGKAP" : "TIDAK_LENGKAP";
     let updatedPermohonan: Permohonan = {
       ...current,
       validasiChecklist: checklistState,
@@ -590,10 +597,10 @@ export class LocalDataService implements IDataService {
         updatedPermohonan,
         targetStatus,
         allOk
-          ? trimmedNote || 'Seluruh 8 item checklist validasi berkas terpenuhi.'
+          ? trimmedNote || "Seluruh 8 item checklist validasi berkas terpenuhi."
           : `${trimmedNote} (Status berkas: dikembalikan ke pemohon)`,
         { id: aktor.id, nama: aktor.nama, role: aktor.role },
-        { now }
+        { now },
       );
       updatedPermohonan = {
         ...permohonanBaru,
@@ -631,52 +638,54 @@ export class LocalDataService implements IDataService {
   async simpanPenjadwalan(
     permohonanId: string,
     input: PenjadwalanInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<UbahStatusServiceResult> {
     this.assertLoketOrAdmin(aktor);
 
     if (!isWeekday(input.tanggal)) {
       throw new Error(
-        'Tanggal pengukuran hanya diperbolehkan pada hari kerja Senin–Jumat (akhir pekan ditolak).'
+        "Tanggal pengukuran hanya diperbolehkan pada hari kerja Senin–Jumat (akhir pekan ditolak).",
       );
     }
 
     const db = this.readDb();
     const idx = db.permohonan.findIndex((p) => p.id === permohonanId);
     if (idx === -1) {
-      throw new Error('Permohonan tidak ditemukan.');
+      throw new Error("Permohonan tidak ditemukan.");
     }
 
     const current = db.permohonan[idx];
     const selectedPetugas = db.users.find(
-      (u) => u.id === input.petugasId && u.aktif
+      (u) => u.id === input.petugasId && u.aktif,
     );
     if (!selectedPetugas) {
-      throw new Error('Petugas ukur yang dipilih tidak ditemukan atau nonaktif.');
+      throw new Error(
+        "Petugas ukur yang dipilih tidak ditemukan atau nonaktif.",
+      );
     }
 
-    if (input.jenisPetugas === 'ASN') {
-      if (selectedPetugas.role !== 'PETUGAS_UKUR') {
-        throw new Error('Petugas yang dipilih bukan Petugas Ukur ASN.');
+    if (input.jenisPetugas === "ASN") {
+      if (selectedPetugas.role !== "PETUGAS_UKUR") {
+        throw new Error("Petugas yang dipilih bukan Petugas Ukur ASN.");
       }
       const availability = getAsnAvailabilityForDate(
         db.users.map(toPublicUser),
         db.permohonan,
         input.tanggal,
-        permohonanId
+        permohonanId,
       );
       const match = availability.find((a) => a.user.id === selectedPetugas.id);
       if (!match || !match.available) {
         throw new Error(
-          `Petugas ASN ${selectedPetugas.nama} sudah memiliki jadwal di tanggal ${input.tanggal} (${match?.conflictingNomor ?? 'bentrok'}). Pilih petugas lain atau gunakan KJSB.`
+          `Petugas ASN ${selectedPetugas.nama} sudah memiliki jadwal di tanggal ${input.tanggal} (${match?.conflictingNomor ?? "bentrok"}). Pilih petugas lain atau gunakan KJSB.`,
         );
       }
-    } else if (selectedPetugas.role !== 'KJSB') {
-      throw new Error('Petugas yang dipilih bukan mitra KJSB.');
+    } else if (selectedPetugas.role !== "KJSB") {
+      throw new Error("Petugas yang dipilih bukan mitra KJSB.");
     }
 
-    const jamStr = input.jam || '09:00';
-    const jadwalIso = `${input.tanggal}T${jamStr}:00+07:00`;
+    const jamStr = input.jam || "09:00";
+    const jadwalIso = `${input.tanggal}T${jamStr}:00+08:00`;
 
     const prepared: Permohonan = {
       ...current,
@@ -687,13 +696,13 @@ export class LocalDataService implements IDataService {
 
     const note =
       input.catatan?.trim() ||
-      `Jadwal pengukuran ditetapkan pada ${input.tanggal} pukul ${jamStr} WIB (${input.jenisPetugas}: ${selectedPetugas.nama}).`;
+      `Jadwal pengukuran ditetapkan pada ${input.tanggal} pukul ${jamStr} WITA (${input.jenisPetugas}: ${selectedPetugas.nama}).`;
 
     const { permohonanBaru, statusLog } = transitionPermohonanStatus(
       prepared,
-      'JADWAL_DIPILIH',
+      "JADWAL_DIPILIH",
       note,
-      { id: aktor.id, nama: aktor.nama, role: aktor.role }
+      { id: aktor.id, nama: aktor.nama, role: aktor.role },
     );
 
     const nextList = [...db.permohonan];
@@ -711,36 +720,38 @@ export class LocalDataService implements IDataService {
   async terbitkanSps(
     permohonanId: string,
     input: TerbitkanSpsInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<UbahStatusServiceResult> {
     this.assertLoketOrAdmin(aktor);
 
     const nomorSps = input.nomorSps.trim();
     if (!nomorSps) {
-      throw new Error('Nomor SPS wajib diisi.');
+      throw new Error("Nomor SPS wajib diisi.");
     }
     if (!Number.isFinite(input.nominal) || input.nominal <= 0) {
-      throw new Error('Nominal SPS harus lebih besar dari Rp 0.');
+      throw new Error("Nominal SPS harus lebih besar dari Rp 0.");
     }
 
     const db = this.readDb();
     const idx = db.permohonan.findIndex((p) => p.id === permohonanId);
     if (idx === -1) {
-      throw new Error('Permohonan tidak ditemukan.');
+      throw new Error("Permohonan tidak ditemukan.");
     }
 
     const current = db.permohonan[idx];
-    if (current.jenisPetugas === 'KJSB') {
+    if (current.jenisPetugas === "KJSB") {
       throw new Error(
-        'Permohonan dengan petugas KJSB tidak menerbitkan SPS (pembayaran mengikuti proses KJSB).'
+        "Permohonan dengan petugas KJSB tidak menerbitkan SPS (pembayaran mengikuti proses KJSB).",
       );
     }
     if (!current.jadwal) {
-      throw new Error('Jadwal pengukuran belum ditetapkan sebelum menerbitkan SPS.');
+      throw new Error(
+        "Jadwal pengukuran belum ditetapkan sebelum menerbitkan SPS.",
+      );
     }
 
     const { tenggatBayar, tanggalPemberitahuan } = calculateSpsDates(
-      current.jadwal
+      current.jadwal,
     );
     const now = new Date().toISOString();
     const now1 = now;
@@ -760,20 +771,20 @@ export class LocalDataService implements IDataService {
     // Langkah 1: JADWAL_DIPILIH -> SPS_TERBIT via ubahStatus
     const step1 = transitionPermohonanStatus(
       withSps,
-      'SPS_TERBIT',
+      "SPS_TERBIT",
       input.catatan?.trim() ||
-        `SPS ${nomorSps} diterbitkan sebesar Rp ${input.nominal.toLocaleString('id-ID')}.`,
+        `SPS ${nomorSps} diterbitkan sebesar Rp ${input.nominal.toLocaleString("id-ID")}.`,
       { id: aktor.id, nama: aktor.nama, role: aktor.role },
-      { now: now1, logId: `log-${Date.now()}-sps1` }
+      { now: now1, logId: `log-${Date.now()}-sps1` },
     );
 
     // Langkah 2: SPS_TERBIT -> MENUNGGU_BAYAR via ubahStatus
     const step2 = transitionPermohonanStatus(
       step1.permohonanBaru,
-      'MENUNGGU_BAYAR',
+      "MENUNGGU_BAYAR",
       `Menunggu pembayaran PNBP sebelum tenggat H-1 (${tenggatBayar.slice(0, 10)}).`,
       { id: aktor.id, nama: aktor.nama, role: aktor.role },
-      { now: now2, logId: `log-${Date.now()}-sps2` }
+      { now: now2, logId: `log-${Date.now()}-sps2` },
     );
 
     const nextList = [...db.permohonan];
@@ -791,38 +802,41 @@ export class LocalDataService implements IDataService {
   async konfirmasiBayarSps(
     permohonanId: string,
     input: KonfirmasiBayarInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<UbahStatusServiceResult> {
     this.assertLoketOrAdmin(aktor);
 
     const db = this.readDb();
     const idx = db.permohonan.findIndex((p) => p.id === permohonanId);
     if (idx === -1) {
-      throw new Error('Permohonan tidak ditemukan.');
+      throw new Error("Permohonan tidak ditemukan.");
     }
 
     const current = db.permohonan[idx];
     const now = new Date().toISOString();
 
-    if (current.jenisPetugas === 'KJSB' && current.status === 'JADWAL_DIPILIH') {
+    if (
+      current.jenisPetugas === "KJSB" &&
+      current.status === "JADWAL_DIPILIH"
+    ) {
       const note =
         input.catatan?.trim() ||
-        'Proses pembayaran mengikuti mekanisme KJSB; status dilanjut menjadi LUNAS.';
+        "Proses pembayaran mengikuti mekanisme KJSB; status dilanjut menjadi LUNAS.";
       const { permohonanBaru, statusLog } = transitionPermohonanStatus(
         current,
-        'LUNAS',
+        "LUNAS",
         note,
         { id: aktor.id, nama: aktor.nama, role: aktor.role },
-        { now }
+        { now },
       );
       const nextList = [...db.permohonan];
       nextList[idx] = permohonanBaru;
       const lunasNotif: AppNotifikasi = {
         id: `ntf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        targetRoles: ['KASI'],
-        kategori: 'PEMBAYARAN',
-        prioritas: 'sedang',
-        judul: 'Berkas lunas siap ditunjuk petugas',
+        targetRoles: ["KASI"],
+        kategori: "PEMBAYARAN",
+        prioritas: "sedang",
+        judul: "Berkas lunas siap ditunjuk petugas",
         pesan: `${permohonanBaru.nomor} (${permohonanBaru.namaPemohon}) sudah selesai administrasi pembayaran dan menunggu penunjukan petugas ukur.`,
         permohonanId: permohonanBaru.id,
         nomorPermohonan: permohonanBaru.nomor,
@@ -839,7 +853,7 @@ export class LocalDataService implements IDataService {
     }
 
     if (!input.buktiBayar) {
-      throw new Error('Bukti pembayaran PNBP wajib diunggah.');
+      throw new Error("Bukti pembayaran PNBP wajib diunggah.");
     }
 
     const prepared: Permohonan = {
@@ -857,15 +871,15 @@ export class LocalDataService implements IDataService {
     const note =
       input.catatan?.trim() ||
       `Pembayaran PNBP lunas (${input.buktiBayar.namaFile}${
-        input.ntpn?.trim() ? `, NTPN: ${input.ntpn.trim()}` : ''
+        input.ntpn?.trim() ? `, NTPN: ${input.ntpn.trim()}` : ""
       }).`;
 
     const { permohonanBaru, statusLog } = transitionPermohonanStatus(
       prepared,
-      'LUNAS',
+      "LUNAS",
       note,
       { id: aktor.id, nama: aktor.nama, role: aktor.role },
-      { now }
+      { now },
     );
 
     const nextList = [...db.permohonan];
@@ -873,10 +887,10 @@ export class LocalDataService implements IDataService {
 
     const lunasNotif: AppNotifikasi = {
       id: `ntf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      targetRoles: ['KASI'],
-      kategori: 'PEMBAYARAN',
-      prioritas: 'sedang',
-      judul: 'Pembayaran lunas, siap tunjuk petugas ukur',
+      targetRoles: ["KASI"],
+      kategori: "PEMBAYARAN",
+      prioritas: "sedang",
+      judul: "Pembayaran lunas, siap tunjuk petugas ukur",
       pesan: `${permohonanBaru.nomor} (${permohonanBaru.namaPemohon}) telah melunasi biaya ukur dan siap diterbitkan surat tugas.`,
       permohonanId: permohonanBaru.id,
       nomorPermohonan: permohonanBaru.nomor,
@@ -895,7 +909,7 @@ export class LocalDataService implements IDataService {
   }
 
   async runAutoBatal(
-    nowIso: string = new Date().toISOString()
+    nowIso: string = new Date().toISOString(),
   ): Promise<Permohonan[]> {
     const db = this.readDb();
     const overdue = findOverdueMenungguBayar(db.permohonan, nowIso);
@@ -911,18 +925,18 @@ export class LocalDataService implements IDataService {
 
       const { permohonanBaru, statusLog } = transitionPermohonanStatus(
         nextPermohonan[idx],
-        'BATAL',
-        `Otomatis dibatalkan (auto-batal) karena melewati tenggat pembayaran SPS (${item.sps?.tenggatBayar ?? '-'}).`,
+        "BATAL",
+        `Otomatis dibatalkan (auto-batal) karena melewati tenggat pembayaran SPS (${item.sps?.tenggatBayar ?? "-"}).`,
         {
-          id: 'system-autobatal',
-          nama: 'Sistem Auto-Batal',
-          role: 'LOKET',
+          id: "system-autobatal",
+          nama: "Sistem Auto-Batal",
+          role: "LOKET",
         },
         {
           enforceRole: false,
           now: nowIso,
           logId: `log-autobatal-${item.id}-${Date.now()}`,
-        }
+        },
       );
 
       nextPermohonan[idx] = permohonanBaru;
@@ -932,9 +946,9 @@ export class LocalDataService implements IDataService {
 
     const autoBatalNotifs: AppNotifikasi[] = cancelled.map((item) => ({
       id: `ntf-autobatal-${item.id}-${Date.now()}`,
-      targetRoles: ['LOKET', 'KASI'],
-      kategori: 'PERINGATAN',
-      prioritas: 'tinggi',
+      targetRoles: ["LOKET", "KASI"],
+      kategori: "PERINGATAN",
+      prioritas: "tinggi",
       judul: `Berkas dibatalkan otomatis: ${item.nomor}`,
       pesan: `${item.namaPemohon} melewati batas waktu pembayaran tagihan dan dibatalkan oleh sistem.`,
       permohonanId: item.id,
@@ -956,54 +970,58 @@ export class LocalDataService implements IDataService {
   async terbitkanSuratTugas(
     permohonanId: string,
     input: TerbitkanSuratTugasInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<UbahStatusServiceResult> {
     this.assertKasiOrAdmin(aktor);
 
     const nomorSuratTugas = input.nomorSuratTugas.trim();
     const tanggalSuratTugas = input.tanggalSuratTugas.trim();
     if (!nomorSuratTugas) {
-      throw new Error('Nomor Surat Tugas wajib diisi.');
+      throw new Error("Nomor Surat Tugas wajib diisi.");
     }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggalSuratTugas)) {
-      throw new Error('Tanggal Surat Tugas tidak valid.');
+      throw new Error("Tanggal Surat Tugas tidak valid.");
     }
     if (!input.sudahTte && !input.fileTte) {
       throw new Error(
-        'Unggah dokumen Surat Tugas bertanda tangan (TTE) atau centang konfirmasi Sudah TTE.'
+        "Unggah dokumen Surat Tugas bertanda tangan (TTE) atau centang konfirmasi Sudah TTE.",
       );
     }
 
     const db = this.readDb();
     const idx = db.permohonan.findIndex((p) => p.id === permohonanId);
     if (idx === -1) {
-      throw new Error('Permohonan tidak ditemukan.');
+      throw new Error("Permohonan tidak ditemukan.");
     }
 
     const current = db.permohonan[idx];
     if (
-      current.status !== 'LUNAS' &&
-      current.status !== 'PENGUKURAN_GAGAL' &&
-      current.status !== 'VERIFIKASI_GAGAL'
+      current.status !== "LUNAS" &&
+      current.status !== "PENGUKURAN_GAGAL" &&
+      current.status !== "VERIFIKASI_GAGAL"
     ) {
       throw new Error(
-        'Surat Tugas hanya dapat diterbitkan untuk permohonan berstatus LUNAS atau penugasan ulang.'
+        "Surat Tugas hanya dapat diterbitkan untuk permohonan berstatus LUNAS atau penugasan ulang.",
       );
     }
 
     const selectedPetugas = db.users.find(
-      (u) => u.id === input.petugasId && u.aktif
+      (u) => u.id === input.petugasId && u.aktif,
     );
     if (!selectedPetugas) {
-      throw new Error('Petugas ukur yang dipilih tidak ditemukan atau nonaktif.');
+      throw new Error(
+        "Petugas ukur yang dipilih tidak ditemukan atau nonaktif.",
+      );
     }
 
-    const expectedJenis = current.jenisPetugas ?? 'ASN';
-    if (expectedJenis === 'ASN' && selectedPetugas.role !== 'PETUGAS_UKUR') {
-      throw new Error('Permohonan ASN harus ditugaskan kepada Petugas Ukur ASN.');
+    const expectedJenis = current.jenisPetugas ?? "ASN";
+    if (expectedJenis === "ASN" && selectedPetugas.role !== "PETUGAS_UKUR") {
+      throw new Error(
+        "Permohonan ASN harus ditugaskan kepada Petugas Ukur ASN.",
+      );
     }
-    if (expectedJenis === 'KJSB' && selectedPetugas.role !== 'KJSB') {
-      throw new Error('Permohonan KJSB harus ditugaskan kepada mitra KJSB.');
+    if (expectedJenis === "KJSB" && selectedPetugas.role !== "KJSB") {
+      throw new Error("Permohonan KJSB harus ditugaskan kepada mitra KJSB.");
     }
 
     if (
@@ -1012,22 +1030,22 @@ export class LocalDataService implements IDataService {
       (!input.alasanGantiPetugas || input.alasanGantiPetugas.trim().length < 3)
     ) {
       throw new Error(
-        'Alasan penggantian petugas wajib diisi (minimal 3 karakter) apabila mengganti rekomendasi sistem.'
+        "Alasan penggantian petugas wajib diisi (minimal 3 karakter) apabila mengganti rekomendasi sistem.",
       );
     }
 
     const jadwalDate = extractDatePart(current.jadwal);
-    if (expectedJenis === 'ASN' && jadwalDate) {
+    if (expectedJenis === "ASN" && jadwalDate) {
       const availability = getAsnAvailabilityForDate(
         db.users.map(toPublicUser),
         db.permohonan,
         jadwalDate,
-        current.id
+        current.id,
       );
       const match = availability.find((a) => a.user.id === selectedPetugas.id);
       if (!match || !match.available) {
         throw new Error(
-          `Petugas ${selectedPetugas.nama} memiliki jadwal bentrok di tanggal ${jadwalDate} (${match?.conflictingNomor ?? 'bentrok'}).`
+          `Petugas ${selectedPetugas.nama} memiliki jadwal bentrok di tanggal ${jadwalDate} (${match?.conflictingNomor ?? "bentrok"}).`,
         );
       }
     }
@@ -1056,17 +1074,19 @@ export class LocalDataService implements IDataService {
 
     const noteParts = [
       `Surat Tugas ${nomorSuratTugas} (${tanggalSuratTugas}) diterbitkan untuk ${selectedPetugas.nama}.`,
-      input.fileTte ? `Dokumen TTE: ${input.fileTte.namaFile}.` : 'Status: Sudah TTE.',
-      alasanGanti ? `Alasan ganti petugas: ${alasanGanti}.` : '',
-      input.catatan?.trim() ?? '',
+      input.fileTte
+        ? `Dokumen TTE: ${input.fileTte.namaFile}.`
+        : "Status: Sudah TTE.",
+      alasanGanti ? `Alasan ganti petugas: ${alasanGanti}.` : "",
+      input.catatan?.trim() ?? "",
     ].filter(Boolean);
 
     const { permohonanBaru, statusLog } = transitionPermohonanStatus(
       prepared,
-      'SURAT_TUGAS_TERBIT',
-      noteParts.join(' '),
+      "SURAT_TUGAS_TERBIT",
+      noteParts.join(" "),
       { id: aktor.id, nama: aktor.nama, role: aktor.role },
-      { now }
+      { now },
     );
 
     const nextList = [...db.permohonan];
@@ -1076,11 +1096,11 @@ export class LocalDataService implements IDataService {
       id: `ntf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       targetUserId: selectedPetugas.id,
       targetRoles: [selectedPetugas.role],
-      kategori: 'TUGAS_BARU',
-      prioritas: 'tinggi',
-      judul: 'Anda mendapat berkas tugas ukur baru',
+      kategori: "TUGAS_BARU",
+      prioritas: "tinggi",
+      judul: "Anda mendapat berkas tugas ukur baru",
       pesan: `${permohonanBaru.nomor} (${permohonanBaru.namaPemohon}) · ${permohonanBaru.alamatLokasi}.${
-        jadwalDate ? ` Jadwal: ${jadwalDate}.` : ''
+        jadwalDate ? ` Jadwal: ${jadwalDate}.` : ""
       } Surat Tugas ${nomorSuratTugas}.`,
       permohonanId: permohonanBaru.id,
       nomorPermohonan: permohonanBaru.nomor,
@@ -1101,27 +1121,31 @@ export class LocalDataService implements IDataService {
   async simpanPenilaianPetugas(
     permohonanId: string,
     input: SimpanPenilaianInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<Permohonan> {
     this.assertKasiOrAdmin(aktor);
 
     if (!isValidSkorPetugas(input.skor)) {
-      throw new Error('Skor penilaian harus berupa angka bulat 1 sampai 5.');
+      throw new Error("Skor penilaian harus berupa angka bulat 1 sampai 5.");
     }
     const trimmedNote = input.catatan.trim();
     if (trimmedNote.length < 3) {
-      throw new Error('Catatan penilaian petugas wajib diisi minimal 3 karakter.');
+      throw new Error(
+        "Catatan penilaian petugas wajib diisi minimal 3 karakter.",
+      );
     }
 
     const db = this.readDb();
     const idx = db.permohonan.findIndex((p) => p.id === permohonanId);
     if (idx === -1) {
-      throw new Error('Permohonan tidak ditemukan.');
+      throw new Error("Permohonan tidak ditemukan.");
     }
 
     const current = db.permohonan[idx];
     if (!current.petugasId) {
-      throw new Error('Permohonan belum memiliki petugas ukur yang ditugaskan.');
+      throw new Error(
+        "Permohonan belum memiliki petugas ukur yang ditugaskan.",
+      );
     }
 
     const now = new Date().toISOString();
@@ -1146,34 +1170,34 @@ export class LocalDataService implements IDataService {
   async simpanPersiapanPengukuran(
     permohonanId: string,
     input: SimpanPersiapanInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<Permohonan> {
-    if (aktor.role !== 'PETUGAS_UKUR') {
+    if (aktor.role !== "PETUGAS_UKUR") {
       throw new Error(
-        'Hanya Petugas Ukur (ASN) yang dapat mengisi formulir Persiapan Pengukuran.'
+        "Hanya Petugas Ukur (ASN) yang dapat mengisi formulir Persiapan Pengukuran.",
       );
     }
 
     const db = this.readDb();
     const idx = db.permohonan.findIndex((p) => p.id === permohonanId);
     if (idx === -1) {
-      throw new Error('Permohonan tidak ditemukan.');
+      throw new Error("Permohonan tidak ditemukan.");
     }
 
     const current = db.permohonan[idx];
     if (!canUserViewPermohonan(current, aktor)) {
-      throw new Error('Permohonan ini tidak ditugaskan kepada Anda.');
+      throw new Error("Permohonan ini tidak ditugaskan kepada Anda.");
     }
 
     const alat = db.masterData.alatUkur.find((a) => a.id === input.alatUkurId);
     const metode = db.masterData.metodeUkur.find(
-      (m) => m.id === input.metodeUkurId
+      (m) => m.id === input.metodeUkurId,
     );
     if (!alat || !alat.aktif) {
-      throw new Error('Pilih alat ukur aktif dari master data.');
+      throw new Error("Pilih alat ukur aktif dari master data.");
     }
     if (!metode || !metode.aktif) {
-      throw new Error('Pilih metode ukur aktif dari master data.');
+      throw new Error("Pilih metode ukur aktif dari master data.");
     }
 
     const now = new Date().toISOString();
@@ -1206,44 +1230,44 @@ export class LocalDataService implements IDataService {
   async submitBeritaAcaraLapangan(
     permohonanId: string,
     input: SubmitBeritaAcaraInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<UbahStatusServiceResult> {
-    if (aktor.role !== 'PETUGAS_UKUR') {
+    if (aktor.role !== "PETUGAS_UKUR") {
       throw new Error(
-        'Hanya Petugas Ukur (ASN) yang berhak mengirim Berita Acara Pengukuran Lapangan.'
+        "Hanya Petugas Ukur (ASN) yang berhak mengirim Berita Acara Pengukuran Lapangan.",
       );
     }
 
     if (!/^\d{4}-\d{2}-\d{2}$/.test(input.tanggalPengukuran)) {
-      throw new Error('Tanggal pengukuran tidak valid.');
+      throw new Error("Tanggal pengukuran tidak valid.");
     }
 
     const db = this.readDb();
     const idx = db.permohonan.findIndex((p) => p.id === permohonanId);
     if (idx === -1) {
-      throw new Error('Permohonan tidak ditemukan.');
+      throw new Error("Permohonan tidak ditemukan.");
     }
 
     const current = db.permohonan[idx];
     if (!canUserViewPermohonan(current, aktor)) {
-      throw new Error('Permohonan ini tidak ditugaskan kepada Anda.');
+      throw new Error("Permohonan ini tidak ditugaskan kepada Anda.");
     }
-    if (current.status !== 'SURAT_TUGAS_TERBIT') {
+    if (current.status !== "SURAT_TUGAS_TERBIT") {
       throw new Error(
-        'Berita Acara Pengukuran Lapangan hanya dapat dibuat untuk berkas berstatus SURAT_TUGAS_TERBIT.'
+        "Berita Acara Pengukuran Lapangan hanya dapat dibuat untuk berkas berstatus SURAT_TUGAS_TERBIT.",
       );
     }
 
     const now = new Date().toISOString();
     const terlambat = isBeritaAcaraTerlambat(
       current.jadwal,
-      input.tanggalPengukuran
+      input.tanggalPengukuran,
     );
 
-    if (input.hasil === 'BERHASIL') {
+    if (input.hasil === "BERHASIL") {
       const patokInputs = input.patokList ?? [];
       if (patokInputs.length === 0) {
-        throw new Error('Minimal 1 lampiran patok wajib ditambahkan.');
+        throw new Error("Minimal 1 lampiran patok wajib ditambahkan.");
       }
 
       const resolvedPatok: PatokLampiran[] = [];
@@ -1259,11 +1283,11 @@ export class LocalDataService implements IDataService {
         }
         const alat = db.masterData.alatUkur.find((a) => a.id === p.alatUkurId);
         const metode = db.masterData.metodeUkur.find(
-          (m) => m.id === p.metodeUkurId
+          (m) => m.id === p.metodeUkurId,
         );
         if (!alat || !metode) {
           throw new Error(
-            `Alat ukur dan metode ukur pada patok ${p.idPatok} wajib dipilih.`
+            `Alat ukur dan metode ukur pada patok ${p.idPatok} wajib dipilih.`,
           );
         }
         resolvedPatok.push({
@@ -1279,19 +1303,22 @@ export class LocalDataService implements IDataService {
       }
 
       if (!input.sketsaBidang) {
-        throw new Error('Sketsa bidang wajib diunggah.');
+        throw new Error("Sketsa bidang wajib diunggah.");
       }
       if (!input.sketsaBidangBersebelahan) {
-        throw new Error('Sketsa / foto bidang bersebelahan wajib diunggah.');
+        throw new Error("Sketsa / foto bidang bersebelahan wajib diunggah.");
       }
-      newDocs.push({ ...input.sketsaBidang }, { ...input.sketsaBidangBersebelahan });
+      newDocs.push(
+        { ...input.sketsaBidang },
+        { ...input.sketsaBidangBersebelahan },
+      );
 
       const beritaAcara: BeritaAcaraLapangan = {
         tanggalPengukuran: input.tanggalPengukuran,
         petugasId: aktor.id,
         petugasNama: aktor.nama,
         namaPemohon: current.namaPemohon,
-        hasil: 'BERHASIL',
+        hasil: "BERHASIL",
         patokList: resolvedPatok,
         sketsaBidang: { ...input.sketsaBidang },
         sketsaBidangBersebelahan: { ...input.sketsaBidangBersebelahan },
@@ -1309,27 +1336,29 @@ export class LocalDataService implements IDataService {
 
       const note = [
         `BA Pengukuran Lapangan (${input.tanggalPengukuran}): BERHASIL (${resolvedPatok.length} patok).`,
-        terlambat ? 'Peringatan: BA dibuat melewati hari jadwal pengukuran.' : '',
-        input.catatan?.trim() ?? '',
+        terlambat
+          ? "Peringatan: BA dibuat melewati hari jadwal pengukuran."
+          : "",
+        input.catatan?.trim() ?? "",
       ]
         .filter(Boolean)
-        .join(' ');
+        .join(" ");
 
       const { permohonanBaru, statusLog } = transitionPermohonanStatus(
         prepared,
-        'PENGUKURAN_BERHASIL',
+        "PENGUKURAN_BERHASIL",
         note,
         { id: aktor.id, nama: aktor.nama, role: aktor.role },
-        { now }
+        { now },
       );
 
       const nextList = [...db.permohonan];
       nextList[idx] = permohonanBaru;
       const baOkNotif: AppNotifikasi = {
         id: `ntf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        targetRoles: ['KASI'],
-        kategori: 'JADWAL',
-        prioritas: 'info',
+        targetRoles: ["KASI"],
+        kategori: "JADWAL",
+        prioritas: "info",
         judul: `Pengukuran lapangan selesai: ${permohonanBaru.nomor}`,
         pesan: `${aktor.nama} telah mengirim berita acara lapangan (${resolvedPatok.length} patok) untuk ${permohonanBaru.namaPemohon}.`,
         permohonanId: permohonanBaru.id,
@@ -1347,9 +1376,9 @@ export class LocalDataService implements IDataService {
     }
 
     // Hasil GAGAL
-    const alasan = input.alasanGagal?.trim() ?? '';
+    const alasan = input.alasanGagal?.trim() ?? "";
     if (alasan.length < 3) {
-      throw new Error('Alasan pengukuran gagal wajib dipilih dari daftar.');
+      throw new Error("Alasan pengukuran gagal wajib dipilih dari daftar.");
     }
 
     const beritaAcaraGagal: BeritaAcaraLapangan = {
@@ -1357,7 +1386,7 @@ export class LocalDataService implements IDataService {
       petugasId: aktor.id,
       petugasNama: aktor.nama,
       namaPemohon: current.namaPemohon,
-      hasil: 'GAGAL',
+      hasil: "GAGAL",
       alasanGagal: alasan,
       catatan: input.catatan?.trim() || undefined,
       terlambat,
@@ -1372,27 +1401,27 @@ export class LocalDataService implements IDataService {
 
     const noteGagal = [
       `BA Pengukuran Lapangan (${input.tanggalPengukuran}) GAGAL: ${alasan}.`,
-      input.catatan?.trim() ?? '',
-      terlambat ? '(Dibuat melewati hari pengukuran)' : '',
+      input.catatan?.trim() ?? "",
+      terlambat ? "(Dibuat melewati hari pengukuran)" : "",
     ]
       .filter(Boolean)
-      .join(' ');
+      .join(" ");
 
     const { permohonanBaru, statusLog } = transitionPermohonanStatus(
       preparedGagal,
-      'PENGUKURAN_GAGAL',
+      "PENGUKURAN_GAGAL",
       noteGagal,
       { id: aktor.id, nama: aktor.nama, role: aktor.role },
-      { now }
+      { now },
     );
 
     const nextList = [...db.permohonan];
     nextList[idx] = permohonanBaru;
     const baGagalNotif: AppNotifikasi = {
       id: `ntf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      targetRoles: ['KASI'],
-      kategori: 'PERINGATAN',
-      prioritas: 'tinggi',
+      targetRoles: ["KASI"],
+      kategori: "PERINGATAN",
+      prioritas: "tinggi",
       judul: `Pengukuran gagal di lapangan: ${permohonanBaru.nomor}`,
       pesan: `${aktor.nama} melaporkan kendala (${alasan}). Tentukan penugasan ulang atau penutupan berkas.`,
       permohonanId: permohonanBaru.id,
@@ -1412,53 +1441,53 @@ export class LocalDataService implements IDataService {
   async submitPengolahanDataAsn(
     permohonanId: string,
     input: SubmitPengolahanAsnInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<UbahStatusServiceResult> {
-    if (aktor.role !== 'PETUGAS_UKUR') {
+    if (aktor.role !== "PETUGAS_UKUR") {
       throw new Error(
-        'Hanya Petugas Ukur (ASN) yang dapat mengirim Pengolahan Data jalur ASN.'
+        "Hanya Petugas Ukur (ASN) yang dapat mengirim Pengolahan Data jalur ASN.",
       );
     }
 
     if (!input.gambarKartir) {
-      throw new Error('Gambar Kartir / Gambar Ukur wajib diunggah.');
+      throw new Error("Gambar Kartir / Gambar Ukur wajib diunggah.");
     }
     if (!allPengolahanChecked(input)) {
       throw new Error(
-        'Seluruh checklist pengolahan data (block adjustment, pemetaan spasial NIB, dan bebas overlap kawasan) wajib dicentang.'
+        "Seluruh checklist pengolahan data (block adjustment, pemetaan spasial NIB, dan bebas overlap kawasan) wajib dicentang.",
       );
     }
     if (!input.beritaAcaraKualitasData) {
-      throw new Error('Berita Acara Peningkatan Kualitas Data wajib diunggah.');
+      throw new Error("Berita Acara Peningkatan Kualitas Data wajib diunggah.");
     }
 
     const db = this.readDb();
     const idx = db.permohonan.findIndex((p) => p.id === permohonanId);
     if (idx === -1) {
-      throw new Error('Permohonan tidak ditemukan.');
+      throw new Error("Permohonan tidak ditemukan.");
     }
 
     const current = db.permohonan[idx];
     if (!canUserViewPermohonan(current, aktor)) {
-      throw new Error('Permohonan ini tidak ditugaskan kepada Anda.');
+      throw new Error("Permohonan ini tidak ditugaskan kepada Anda.");
     }
     const isResubmitPerbaikan =
-      current.status === 'PENGOLAHAN_DATA' &&
+      current.status === "PENGOLAHAN_DATA" &&
       current.perluPerbaikanPemetaan === true;
 
     if (
-      current.status !== 'PENGUKURAN_BERHASIL' &&
-      current.status !== 'VERIFIKASI_GAGAL' &&
+      current.status !== "PENGUKURAN_BERHASIL" &&
+      current.status !== "VERIFIKASI_GAGAL" &&
       !isResubmitPerbaikan
     ) {
       throw new Error(
-        'Pengolahan Data hanya tersedia setelah status PENGUKURAN_BERHASIL, perbaikan pemetaan, atau VERIFIKASI_GAGAL.'
+        "Pengolahan Data hanya tersedia setelah status PENGUKURAN_BERHASIL, perbaikan pemetaan, atau VERIFIKASI_GAGAL.",
       );
     }
 
     const now = new Date().toISOString();
     const pengolahan: PengolahanData = {
-      versi: 'ASN',
+      versi: "ASN",
       gambarKartir: { ...input.gambarKartir },
       beritaAcara: { ...input.beritaAcaraKualitasData },
       checkBlockAdjustment: input.checkBlockAdjustment,
@@ -1486,23 +1515,23 @@ export class LocalDataService implements IDataService {
       isResubmitPerbaikan
         ? `Perbaikan pemetaan ASN selesai diunggah ulang (Kartir: ${input.gambarKartir.namaFile}, BA Kualitas Data: ${input.beritaAcaraKualitasData.namaFile}). Masuk kembali ke antrian verifikasi Kasi.`
         : `Pengolahan data ASN selesai (Kartir: ${input.gambarKartir.namaFile}, BA Kualitas Data: ${input.beritaAcaraKualitasData.namaFile}). Masuk antrian verifikasi Kasi.`,
-      input.catatan?.trim() ?? '',
+      input.catatan?.trim() ?? "",
     ]
       .filter(Boolean)
-      .join(' ');
+      .join(" ");
 
     if (isResubmitPerbaikan) {
       const updatedPermohonan: Permohonan = {
         ...prepared,
-        status: 'PENGOLAHAN_DATA',
+        status: "PENGOLAHAN_DATA",
         updatedAt: now,
       };
       const statusLog: StatusLog = {
         id: `log-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         permohonanId: current.id,
         nomorPermohonan: current.nomor,
-        dariStatus: 'PENGOLAHAN_DATA',
-        keStatus: 'PENGOLAHAN_DATA',
+        dariStatus: "PENGOLAHAN_DATA",
+        keStatus: "PENGOLAHAN_DATA",
         olehUserId: aktor.id,
         olehNama: aktor.nama,
         olehRole: aktor.role,
@@ -1521,20 +1550,20 @@ export class LocalDataService implements IDataService {
 
     const { permohonanBaru, statusLog } = transitionPermohonanStatus(
       prepared,
-      'PENGOLAHAN_DATA',
+      "PENGOLAHAN_DATA",
       note,
       { id: aktor.id, nama: aktor.nama, role: aktor.role },
-      { now }
+      { now },
     );
 
     const nextList = [...db.permohonan];
     nextList[idx] = permohonanBaru;
     const olahNotif: AppNotifikasi = {
       id: `ntf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      targetRoles: ['KASI'],
-      kategori: 'VERIFIKASI',
-      prioritas: 'sedang',
-      judul: 'Gambar ukur siap diperiksa',
+      targetRoles: ["KASI"],
+      kategori: "VERIFIKASI",
+      prioritas: "sedang",
+      judul: "Gambar ukur siap diperiksa",
       pesan: `${permohonanBaru.nomor} (${permohonanBaru.namaPemohon}) selesai diolah ${aktor.nama} dan masuk antrean pemeriksaan.`,
       permohonanId: permohonanBaru.id,
       nomorPermohonan: permohonanBaru.nomor,
@@ -1553,45 +1582,45 @@ export class LocalDataService implements IDataService {
   async submitPengolahanDataKjsb(
     permohonanId: string,
     input: SubmitPengolahanKjsbInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<UbahStatusServiceResult> {
-    if (aktor.role !== 'KJSB') {
+    if (aktor.role !== "KJSB") {
       throw new Error(
-        'Hanya mitra KJSB yang dapat mengunggah dokumen jalur KJSB.'
+        "Hanya mitra KJSB yang dapat mengunggah dokumen jalur KJSB.",
       );
     }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(input.tanggalPengukuran)) {
-      throw new Error('Tanggal pengukuran KJSB tidak valid.');
+      throw new Error("Tanggal pengukuran KJSB tidak valid.");
     }
     if (!input.gambarKartir) {
-      throw new Error('Gambar Kartir (versi KJSB) wajib diunggah.');
+      throw new Error("Gambar Kartir (versi KJSB) wajib diunggah.");
     }
     if (!input.beritaAcaraKjsb) {
-      throw new Error('Berita Acara (versi KJSB) wajib diunggah.');
+      throw new Error("Berita Acara (versi KJSB) wajib diunggah.");
     }
 
     const db = this.readDb();
     const idx = db.permohonan.findIndex((p) => p.id === permohonanId);
     if (idx === -1) {
-      throw new Error('Permohonan tidak ditemukan.');
+      throw new Error("Permohonan tidak ditemukan.");
     }
 
     const current = db.permohonan[idx];
     if (!canUserViewPermohonan(current, aktor)) {
-      throw new Error('Permohonan ini tidak ditugaskan kepada KJSB Anda.');
+      throw new Error("Permohonan ini tidak ditugaskan kepada KJSB Anda.");
     }
     const isResubmitPerbaikan =
-      current.status === 'PENGOLAHAN_DATA' &&
+      current.status === "PENGOLAHAN_DATA" &&
       current.perluPerbaikanPemetaan === true;
 
     if (
-      current.status !== 'SURAT_TUGAS_TERBIT' &&
-      current.status !== 'PENGUKURAN_BERHASIL' &&
-      current.status !== 'VERIFIKASI_GAGAL' &&
+      current.status !== "SURAT_TUGAS_TERBIT" &&
+      current.status !== "PENGUKURAN_BERHASIL" &&
+      current.status !== "VERIFIKASI_GAGAL" &&
       !isResubmitPerbaikan
     ) {
       throw new Error(
-        'Berkas KJSB hanya dapat diunggah saat status SURAT_TUGAS_TERBIT, PENGUKURAN_BERHASIL, perbaikan pemetaan, atau VERIFIKASI_GAGAL.'
+        "Berkas KJSB hanya dapat diunggah saat status SURAT_TUGAS_TERBIT, PENGUKURAN_BERHASIL, perbaikan pemetaan, atau VERIFIKASI_GAGAL.",
       );
     }
 
@@ -1600,7 +1629,7 @@ export class LocalDataService implements IDataService {
     const now2 = now;
     const terlambat = isBeritaAcaraTerlambat(
       current.jadwal,
-      input.tanggalPengukuran
+      input.tanggalPengukuran,
     );
 
     const baKjsb: BeritaAcaraLapangan = current.beritaAcaraLapangan ?? {
@@ -1608,14 +1637,14 @@ export class LocalDataService implements IDataService {
       petugasId: aktor.id,
       petugasNama: aktor.nama,
       namaPemohon: current.namaPemohon,
-      hasil: 'BERHASIL',
+      hasil: "BERHASIL",
       catatan: input.catatan?.trim() || undefined,
       terlambat,
       dibuatAt: now1,
     };
 
     const pengolahan: PengolahanData = {
-      versi: 'KJSB',
+      versi: "KJSB",
       gambarKartir: { ...input.gambarKartir },
       beritaAcara: { ...input.beritaAcaraKjsb },
       catatan: input.catatan?.trim() || undefined,
@@ -1640,25 +1669,25 @@ export class LocalDataService implements IDataService {
 
     const actor = { id: aktor.id, nama: aktor.nama, role: aktor.role };
 
-    if (current.status === 'SURAT_TUGAS_TERBIT') {
+    if (current.status === "SURAT_TUGAS_TERBIT") {
       const step1 = transitionPermohonanStatus(
         prepared,
-        'PENGUKURAN_BERHASIL',
+        "PENGUKURAN_BERHASIL",
         `Pengukuran lapangan KJSB selesai pada ${input.tanggalPengukuran} (BA: ${input.beritaAcaraKjsb.namaFile}).`,
         actor,
-        { now: now1, logId: `log-${Date.now()}-kjsb1` }
+        { now: now1, logId: `log-${Date.now()}-kjsb1` },
       );
       const step2 = transitionPermohonanStatus(
         step1.permohonanBaru,
-        'PENGOLAHAN_DATA',
+        "PENGOLAHAN_DATA",
         [
           `Gambar Kartir & Berita Acara versi KJSB diunggah (${input.gambarKartir.namaFile}). Masuk antrian verifikasi Kasi.`,
-          input.catatan?.trim() ?? '',
+          input.catatan?.trim() ?? "",
         ]
           .filter(Boolean)
-          .join(' '),
+          .join(" "),
         actor,
-        { now: now2, logId: `log-${Date.now()}-kjsb2` }
+        { now: now2, logId: `log-${Date.now()}-kjsb2` },
       );
 
       const nextList = [...db.permohonan];
@@ -1674,25 +1703,25 @@ export class LocalDataService implements IDataService {
     if (isResubmitPerbaikan) {
       const updatedPermohonan: Permohonan = {
         ...prepared,
-        status: 'PENGOLAHAN_DATA',
+        status: "PENGOLAHAN_DATA",
         updatedAt: now2,
       };
       const statusLog: StatusLog = {
         id: `log-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         permohonanId: current.id,
         nomorPermohonan: current.nomor,
-        dariStatus: 'PENGOLAHAN_DATA',
-        keStatus: 'PENGOLAHAN_DATA',
+        dariStatus: "PENGOLAHAN_DATA",
+        keStatus: "PENGOLAHAN_DATA",
         olehUserId: aktor.id,
         olehNama: aktor.nama,
         olehRole: aktor.role,
         kapan: now2,
         catatan: [
           `Perbaikan Gambar Kartir & Berita Acara versi KJSB diunggah ulang (${input.gambarKartir.namaFile}). Kembali masuk antrian verifikasi Kasi.`,
-          input.catatan?.trim() ?? '',
+          input.catatan?.trim() ?? "",
         ]
           .filter(Boolean)
-          .join(' '),
+          .join(" "),
       };
       const nextList = [...db.permohonan];
       nextList[idx] = updatedPermohonan;
@@ -1706,25 +1735,25 @@ export class LocalDataService implements IDataService {
 
     const res = transitionPermohonanStatus(
       prepared,
-      'PENGOLAHAN_DATA',
+      "PENGOLAHAN_DATA",
       [
         `Gambar Kartir & Berita Acara versi KJSB diunggah (${input.gambarKartir.namaFile}). Masuk antrian verifikasi Kasi.`,
-        input.catatan?.trim() ?? '',
+        input.catatan?.trim() ?? "",
       ]
         .filter(Boolean)
-        .join(' '),
+        .join(" "),
       actor,
-      { now: now2 }
+      { now: now2 },
     );
 
     const nextList = [...db.permohonan];
     nextList[idx] = res.permohonanBaru;
     const kjsbNotif: AppNotifikasi = {
       id: `ntf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      targetRoles: ['KASI'],
-      kategori: 'VERIFIKASI',
-      prioritas: 'sedang',
-      judul: 'Gambar ukur KJSB siap diperiksa',
+      targetRoles: ["KASI"],
+      kategori: "VERIFIKASI",
+      prioritas: "sedang",
+      judul: "Gambar ukur KJSB siap diperiksa",
       pesan: `${res.permohonanBaru.nomor} (${res.permohonanBaru.namaPemohon}) telah diunggah ${aktor.nama} dan masuk antrean pemeriksaan.`,
       permohonanId: res.permohonanBaru.id,
       nomorPermohonan: res.permohonanBaru.nomor,
@@ -1743,39 +1772,39 @@ export class LocalDataService implements IDataService {
   async verifikasiGambarKartir(
     permohonanId: string,
     input: VerifikasiKartirInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<UbahStatusServiceResult> {
     this.assertKasiOrAdmin(aktor);
 
     const db = this.readDb();
     const idx = db.permohonan.findIndex((p) => p.id === permohonanId);
     if (idx === -1) {
-      throw new Error('Permohonan tidak ditemukan.');
+      throw new Error("Permohonan tidak ditemukan.");
     }
 
     const current = db.permohonan[idx];
-    if (current.status !== 'PENGOLAHAN_DATA') {
+    if (current.status !== "PENGOLAHAN_DATA") {
       throw new Error(
-        'Verifikasi Gambar Kartir hanya tersedia untuk berkas berstatus PENGOLAHAN_DATA.'
+        "Verifikasi Gambar Kartir hanya tersedia untuk berkas berstatus PENGOLAHAN_DATA.",
       );
     }
 
     const now = new Date().toISOString();
     const trimmedNote = input.catatan.trim();
 
-    if (input.keputusan === 'LOLOS') {
+    if (input.keputusan === "LOLOS") {
       if (!input.tidakTumpangTindih) {
         throw new Error(
-          'Centang konfirmasi bahwa bidang tidak tumpang tindih dengan bidang terdaftar sebelum memilih LOLOS.'
+          "Centang konfirmasi bahwa bidang tidak tumpang tindih dengan bidang terdaftar sebelum memilih LOLOS.",
         );
       }
 
       const verifikasi: VerifikasiKartir = {
-        keputusan: 'LOLOS',
+        keputusan: "LOLOS",
         tidakTumpangTindih: true,
         catatan:
           trimmedNote ||
-          'Gambar Kartir lolos verifikasi dan dipastikan tidak tumpang tindih dengan bidang terdaftar.',
+          "Gambar Kartir lolos verifikasi dan dipastikan tidak tumpang tindih dengan bidang terdaftar.",
         diverifikasiOlehUserId: aktor.id,
         diverifikasiOlehNama: aktor.nama,
         diverifikasiAt: now,
@@ -1791,20 +1820,20 @@ export class LocalDataService implements IDataService {
 
       const { permohonanBaru, statusLog } = transitionPermohonanStatus(
         prepared,
-        'VERIFIKASI_LOLOS',
+        "VERIFIKASI_LOLOS",
         verifikasi.catatan,
         { id: aktor.id, nama: aktor.nama, role: aktor.role },
-        { now }
+        { now },
       );
 
       const nextList = [...db.permohonan];
       nextList[idx] = permohonanBaru;
       const lolosNotif: AppNotifikasi = {
         id: `ntf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        targetRoles: ['LOKET'],
-        kategori: 'PENYERAHAN',
-        prioritas: 'tinggi',
-        judul: 'Hasil pengukuran siap diserahkan ke pemohon',
+        targetRoles: ["LOKET"],
+        kategori: "PENYERAHAN",
+        prioritas: "tinggi",
+        judul: "Hasil pengukuran siap diserahkan ke pemohon",
         pesan: `${permohonanBaru.nomor} (${permohonanBaru.namaPemohon}) lolos pemeriksaan Kasi dan siap diserahkan melalui loket.`,
         permohonanId: permohonanBaru.id,
         nomorPermohonan: permohonanBaru.nomor,
@@ -1822,13 +1851,13 @@ export class LocalDataService implements IDataService {
 
     if (trimmedNote.length < 3) {
       throw new Error(
-        'Catatan verifikasi wajib diisi (minimal 3 karakter) untuk Perlu Perbaikan Pemetaan maupun GAGAL.'
+        "Catatan verifikasi wajib diisi (minimal 3 karakter) untuk Perlu Perbaikan Pemetaan maupun GAGAL.",
       );
     }
 
-    if (input.keputusan === 'PERBAIKAN_PEMETAAN') {
+    if (input.keputusan === "PERBAIKAN_PEMETAAN") {
       const verifikasi: VerifikasiKartir = {
-        keputusan: 'PERBAIKAN_PEMETAAN',
+        keputusan: "PERBAIKAN_PEMETAAN",
         tidakTumpangTindih: input.tidakTumpangTindih,
         catatan: trimmedNote,
         diverifikasiOlehUserId: aktor.id,
@@ -1838,7 +1867,7 @@ export class LocalDataService implements IDataService {
 
       const updated: Permohonan = {
         ...current,
-        status: 'PENGOLAHAN_DATA',
+        status: "PENGOLAHAN_DATA",
         verifikasiKartir: verifikasi,
         perluPerbaikanPemetaan: true,
         catatanPerbaikanPemetaan: trimmedNote,
@@ -1849,8 +1878,8 @@ export class LocalDataService implements IDataService {
         id: `log-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         permohonanId: current.id,
         nomorPermohonan: current.nomor,
-        dariStatus: 'PENGOLAHAN_DATA',
-        keStatus: 'PENGOLAHAN_DATA',
+        dariStatus: "PENGOLAHAN_DATA",
+        keStatus: "PENGOLAHAN_DATA",
         olehUserId: aktor.id,
         olehNama: aktor.nama,
         olehRole: aktor.role,
@@ -1861,14 +1890,14 @@ export class LocalDataService implements IDataService {
       const nextList = [...db.permohonan];
       nextList[idx] = updated;
       const targetOfficerRole =
-        current.jenisPetugas === 'KJSB' ? 'KJSB' : 'PETUGAS_UKUR';
+        current.jenisPetugas === "KJSB" ? "KJSB" : "PETUGAS_UKUR";
       const perbaikanNotif: AppNotifikasi = {
         id: `ntf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         targetUserId: current.petugasId ?? undefined,
         targetRoles: [targetOfficerRole],
-        kategori: 'PERBAIKAN',
-        prioritas: 'tinggi',
-        judul: 'Perbaikan gambar ukur diminta Kasi',
+        kategori: "PERBAIKAN",
+        prioritas: "tinggi",
+        judul: "Perbaikan gambar ukur diminta Kasi",
         pesan: `${current.nomor} (${current.namaPemohon}): ${trimmedNote}`,
         permohonanId: current.id,
         nomorPermohonan: current.nomor,
@@ -1886,7 +1915,7 @@ export class LocalDataService implements IDataService {
 
     // GAGAL
     const verifikasiGagal: VerifikasiKartir = {
-      keputusan: 'GAGAL',
+      keputusan: "GAGAL",
       tidakTumpangTindih: input.tidakTumpangTindih,
       catatan: trimmedNote,
       diverifikasiOlehUserId: aktor.id,
@@ -1904,22 +1933,22 @@ export class LocalDataService implements IDataService {
 
     const { permohonanBaru, statusLog } = transitionPermohonanStatus(
       preparedGagal,
-      'VERIFIKASI_GAGAL',
+      "VERIFIKASI_GAGAL",
       trimmedNote,
       { id: aktor.id, nama: aktor.nama, role: aktor.role },
-      { now }
+      { now },
     );
 
     const nextList = [...db.permohonan];
     nextList[idx] = permohonanBaru;
     const targetOfficerRole =
-      current.jenisPetugas === 'KJSB' ? 'KJSB' : 'PETUGAS_UKUR';
+      current.jenisPetugas === "KJSB" ? "KJSB" : "PETUGAS_UKUR";
     const gagalNotif: AppNotifikasi = {
       id: `ntf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       targetUserId: current.petugasId ?? undefined,
-      targetRoles: [targetOfficerRole, 'KASI'],
-      kategori: 'PERINGATAN',
-      prioritas: 'tinggi',
+      targetRoles: [targetOfficerRole, "KASI"],
+      kategori: "PERINGATAN",
+      prioritas: "tinggi",
       judul: `Pemeriksaan gambar gagal: ${permohonanBaru.nomor}`,
       pesan: `${permohonanBaru.namaPemohon}: ${trimmedNote}`,
       permohonanId: permohonanBaru.id,
@@ -1939,38 +1968,38 @@ export class LocalDataService implements IDataService {
   async tutupBerkas(
     permohonanId: string,
     input: PenutupanBerkasInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<UbahStatusServiceResult> {
     this.assertKasiOrAdmin(aktor);
 
     const nomorBeritaAcara = input.nomorBeritaAcara.trim();
     const tanggalPenutupan = input.tanggalPenutupan.trim();
     const alasan = input.alasan.trim();
-    const catatan = input.catatan?.trim() ?? '';
+    const catatan = input.catatan?.trim() ?? "";
 
     if (!nomorBeritaAcara) {
-      throw new Error('Nomor Berita Acara Penutupan Berkas wajib diisi.');
+      throw new Error("Nomor Berita Acara Penutupan Berkas wajib diisi.");
     }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggalPenutupan)) {
-      throw new Error('Tanggal penutupan berkas tidak valid.');
+      throw new Error("Tanggal penutupan berkas tidak valid.");
     }
     if (alasan.length < 3) {
-      throw new Error('Alasan penutupan berkas wajib dipilih.');
+      throw new Error("Alasan penutupan berkas wajib dipilih.");
     }
 
     const db = this.readDb();
     const idx = db.permohonan.findIndex((p) => p.id === permohonanId);
     if (idx === -1) {
-      throw new Error('Permohonan tidak ditemukan.');
+      throw new Error("Permohonan tidak ditemukan.");
     }
 
     const current = db.permohonan[idx];
     if (
-      current.status !== 'PENGUKURAN_GAGAL' &&
-      current.status !== 'VERIFIKASI_GAGAL'
+      current.status !== "PENGUKURAN_GAGAL" &&
+      current.status !== "VERIFIKASI_GAGAL"
     ) {
       throw new Error(
-        'Penutupan berkas hanya dapat dilakukan untuk permohonan berstatus PENGUKURAN_GAGAL atau VERIFIKASI_GAGAL.'
+        "Penutupan berkas hanya dapat dilakukan untuk permohonan berstatus PENGUKURAN_GAGAL atau VERIFIKASI_GAGAL.",
       );
     }
 
@@ -1996,24 +2025,24 @@ export class LocalDataService implements IDataService {
       catatan,
     ]
       .filter(Boolean)
-      .join(' ');
+      .join(" ");
 
     const { permohonanBaru, statusLog } = transitionPermohonanStatus(
       prepared,
-      'BERKAS_DITUTUP',
+      "BERKAS_DITUTUP",
       logNote,
       { id: aktor.id, nama: aktor.nama, role: aktor.role },
-      { now }
+      { now },
     );
 
     const nextList = [...db.permohonan];
     nextList[idx] = permohonanBaru;
     const tutupNotif: AppNotifikasi = {
       id: `ntf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      targetRoles: ['LOKET'],
-      kategori: 'PENYERAHAN',
-      prioritas: 'sedang',
-      judul: 'Berkas ditutup siap diserahkan ke pemohon',
+      targetRoles: ["LOKET"],
+      kategori: "PENYERAHAN",
+      prioritas: "sedang",
+      judul: "Berkas ditutup siap diserahkan ke pemohon",
       pesan: `${permohonanBaru.nomor} (${permohonanBaru.namaPemohon}) telah ditutup oleh Kasi dan siap diambil melalui loket.`,
       permohonanId: permohonanBaru.id,
       nomorPermohonan: permohonanBaru.nomor,
@@ -2032,23 +2061,23 @@ export class LocalDataService implements IDataService {
   async serahkanKutipanPbt(
     permohonanId: string,
     input: SerahkanKutipanPbtInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<UbahStatusServiceResult> {
     this.assertLoketOrAdmin(aktor);
 
     const db = this.readDb();
     const idx = db.permohonan.findIndex((p) => p.id === permohonanId);
     if (idx === -1) {
-      throw new Error('Permohonan tidak ditemukan.');
+      throw new Error("Permohonan tidak ditemukan.");
     }
 
     const current = db.permohonan[idx];
     if (
-      current.status !== 'VERIFIKASI_LOLOS' &&
-      current.status !== 'BERKAS_DITUTUP'
+      current.status !== "VERIFIKASI_LOLOS" &&
+      current.status !== "BERKAS_DITUTUP"
     ) {
       throw new Error(
-        'Penyerahan hanya tersedia untuk berkas berstatus VERIFIKASI_LOLOS (Kutipan PBT) atau BERKAS_DITUTUP.'
+        "Penyerahan hanya tersedia untuk berkas berstatus VERIFIKASI_LOLOS (Kutipan PBT) atau BERKAS_DITUTUP.",
       );
     }
 
@@ -2057,20 +2086,20 @@ export class LocalDataService implements IDataService {
     const catatan = input.catatan?.trim() || undefined;
     const linkBhumi = input.linkBhumiAtrBpn?.trim() || undefined;
 
-    if (current.status === 'VERIFIKASI_LOLOS') {
+    if (current.status === "VERIFIKASI_LOLOS") {
       if (linkBhumi && !isValidBhumiUrl(linkBhumi)) {
         throw new Error(
-          'Tautan Bhumi ATR/BPN harus berupa URL valid (diawali https:// atau http://).'
+          "Tautan Bhumi ATR/BPN harus berupa URL valid (diawali https:// atau http://).",
         );
       }
       if (!input.fileKutipanPbt && !linkBhumi) {
         throw new Error(
-          'Unggah file Kutipan Peta Bidang Tanah (PBT) dan/atau isi tautan Bhumi ATR/BPN terlebih dahulu.'
+          "Unggah file Kutipan Peta Bidang Tanah (PBT) dan/atau isi tautan Bhumi ATR/BPN terlebih dahulu.",
         );
       }
 
       const penyerahan: KutipanPbtPenyerahan = {
-        jenisPenyerahan: 'KUTIPAN_PBT',
+        jenisPenyerahan: "KUTIPAN_PBT",
         fileKutipanPbt: input.fileKutipanPbt
           ? { ...input.fileKutipanPbt }
           : undefined,
@@ -2092,19 +2121,19 @@ export class LocalDataService implements IDataService {
 
       const logNote = [
         `Kutipan PBT diserahkan kepada ${penerimaNama}.`,
-        input.fileKutipanPbt ? `File: ${input.fileKutipanPbt.namaFile}.` : '',
-        linkBhumi ? `Tautan Bhumi: ${linkBhumi}.` : '',
-        catatan ?? '',
+        input.fileKutipanPbt ? `File: ${input.fileKutipanPbt.namaFile}.` : "",
+        linkBhumi ? `Tautan Bhumi: ${linkBhumi}.` : "",
+        catatan ?? "",
       ]
         .filter(Boolean)
-        .join(' ');
+        .join(" ");
 
       const { permohonanBaru, statusLog } = transitionPermohonanStatus(
         prepared,
-        'KUTIPAN_PBT_DISERAHKAN',
+        "KUTIPAN_PBT_DISERAHKAN",
         logNote,
         { id: aktor.id, nama: aktor.nama, role: aktor.role },
-        { now }
+        { now },
       );
 
       const nextList = [...db.permohonan];
@@ -2119,7 +2148,7 @@ export class LocalDataService implements IDataService {
 
     // BERKAS_DITUTUP -> Serahkan ke Pemohon
     const penyerahanTutup: KutipanPbtPenyerahan = {
-      jenisPenyerahan: 'BERKAS_DITUTUP',
+      jenisPenyerahan: "BERKAS_DITUTUP",
       penerimaNama,
       catatan,
       diserahkanOlehUserId: aktor.id,
@@ -2133,18 +2162,18 @@ export class LocalDataService implements IDataService {
     };
 
     const logNoteTutup = [
-      `Berkas ditutup (${current.penutupanBerkas?.nomorBeritaAcara ?? 'BA Penutupan'}) telah diserahkan kepada pemohon (${penerimaNama}).`,
-      catatan ?? '',
+      `Berkas ditutup (${current.penutupanBerkas?.nomorBeritaAcara ?? "BA Penutupan"}) telah diserahkan kepada pemohon (${penerimaNama}).`,
+      catatan ?? "",
     ]
       .filter(Boolean)
-      .join(' ');
+      .join(" ");
 
     const { permohonanBaru, statusLog } = transitionPermohonanStatus(
       preparedTutup,
-      'KUTIPAN_PBT_DISERAHKAN',
+      "KUTIPAN_PBT_DISERAHKAN",
       logNoteTutup,
       { id: aktor.id, nama: aktor.nama, role: aktor.role },
-      { now }
+      { now },
     );
 
     const nextList = [...db.permohonan];
@@ -2161,10 +2190,10 @@ export class LocalDataService implements IDataService {
     const db = this.readDb();
     return {
       alatUkur: [...db.masterData.alatUkur].sort((a, b) =>
-        a.kode.localeCompare(b.kode, 'id')
+        a.kode.localeCompare(b.kode, "id"),
       ),
       metodeUkur: [...db.masterData.metodeUkur].sort((a, b) =>
-        a.kode.localeCompare(b.kode, 'id')
+        a.kode.localeCompare(b.kode, "id"),
       ),
     };
   }
@@ -2172,16 +2201,16 @@ export class LocalDataService implements IDataService {
   async createMasterDataItem(
     kategori: MasterDataKategori,
     input: CreateMasterDataInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<MasterDataItem> {
     this.assertAdmin(aktor);
     const kode = input.kode.trim().toUpperCase();
     const nama = input.nama.trim();
     if (!kode) {
-      throw new Error('Kode master data wajib diisi.');
+      throw new Error("Kode master data wajib diisi.");
     }
     if (!nama) {
-      throw new Error('Nama master data wajib diisi.');
+      throw new Error("Nama master data wajib diisi.");
     }
 
     const db = this.readDb();
@@ -2191,7 +2220,7 @@ export class LocalDataService implements IDataService {
     }
 
     const now = new Date().toISOString();
-    const prefix = kategori === 'alatUkur' ? 'alat' : 'met';
+    const prefix = kategori === "alatUkur" ? "alat" : "met";
     const created: MasterDataItem = {
       id: `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       kode,
@@ -2216,27 +2245,29 @@ export class LocalDataService implements IDataService {
     kategori: MasterDataKategori,
     itemId: string,
     input: UpdateMasterDataInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<MasterDataItem> {
     this.assertAdmin(aktor);
     const db = this.readDb();
     const currentList = db.masterData[kategori];
     const idx = currentList.findIndex((i) => i.id === itemId);
     if (idx === -1) {
-      throw new Error('Item master data tidak ditemukan.');
+      throw new Error("Item master data tidak ditemukan.");
     }
 
     const existing = currentList[idx];
     const nextKode =
-      input.kode !== undefined ? input.kode.trim().toUpperCase() : existing.kode;
+      input.kode !== undefined
+        ? input.kode.trim().toUpperCase()
+        : existing.kode;
     const nextNama =
       input.nama !== undefined ? input.nama.trim() : existing.nama;
-    if (!nextKode) throw new Error('Kode master data tidak boleh kosong.');
-    if (!nextNama) throw new Error('Nama master data tidak boleh kosong.');
+    if (!nextKode) throw new Error("Kode master data tidak boleh kosong.");
+    if (!nextNama) throw new Error("Nama master data tidak boleh kosong.");
 
     if (
       currentList.some(
-        (i) => i.id !== itemId && i.kode.toUpperCase() === nextKode
+        (i) => i.id !== itemId && i.kode.toUpperCase() === nextKode,
       )
     ) {
       throw new Error(`Kode "${nextKode}" sudah digunakan oleh item lain.`);
@@ -2269,13 +2300,13 @@ export class LocalDataService implements IDataService {
   async deleteMasterDataItem(
     kategori: MasterDataKategori,
     itemId: string,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<void> {
     this.assertAdmin(aktor);
     const db = this.readDb();
     const currentList = db.masterData[kategori];
     if (!currentList.some((i) => i.id === itemId)) {
-      throw new Error('Item master data tidak ditemukan.');
+      throw new Error("Item master data tidak ditemukan.");
     }
     this.writeDb({
       ...db,
@@ -2291,12 +2322,12 @@ export class LocalDataService implements IDataService {
     const db = this.readDb();
     return db.users
       .map(toPublicUser)
-      .sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+      .sort((a, b) => a.nama.localeCompare(b.nama, "id"));
   }
 
   async createUser(
     input: CreateUserInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<PublicUser> {
     this.assertAdmin(aktor);
     const nama = input.nama.trim();
@@ -2304,18 +2335,18 @@ export class LocalDataService implements IDataService {
     const password = input.password;
 
     if (!nama) {
-      throw new Error('Nama lengkap wajib diisi.');
+      throw new Error("Nama lengkap wajib diisi.");
     }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      throw new Error('Format email tidak valid.');
+      throw new Error("Format email tidak valid.");
     }
     if (!password || password.length < 6) {
-      throw new Error('Kata sandi minimal 6 karakter.');
+      throw new Error("Kata sandi minimal 6 karakter.");
     }
 
     const db = this.readDb();
     if (db.users.some((u) => u.email.toLowerCase() === email)) {
-      throw new Error('Email sudah terdaftar pada pengguna lain.');
+      throw new Error("Email sudah terdaftar pada pengguna lain.");
     }
 
     const now = new Date().toISOString();
@@ -2341,40 +2372,43 @@ export class LocalDataService implements IDataService {
   async updateUser(
     userId: string,
     input: UpdateUserInput,
-    aktor: PublicUser
+    aktor: PublicUser,
   ): Promise<PublicUser> {
     this.assertAdmin(aktor);
     const db = this.readDb();
     const idx = db.users.findIndex((u) => u.id === userId);
     if (idx === -1) {
-      throw new Error('Pengguna tidak ditemukan.');
+      throw new Error("Pengguna tidak ditemukan.");
     }
 
     const existing = db.users[idx];
-    const nextNama = input.nama !== undefined ? input.nama.trim() : existing.nama;
+    const nextNama =
+      input.nama !== undefined ? input.nama.trim() : existing.nama;
     const nextEmail =
-      input.email !== undefined ? input.email.trim().toLowerCase() : existing.email;
+      input.email !== undefined
+        ? input.email.trim().toLowerCase()
+        : existing.email;
 
     if (!nextNama) {
-      throw new Error('Nama lengkap tidak boleh kosong.');
+      throw new Error("Nama lengkap tidak boleh kosong.");
     }
     if (!nextEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nextEmail)) {
-      throw new Error('Format email tidak valid.');
+      throw new Error("Format email tidak valid.");
     }
     if (
       db.users.some(
-        (u) => u.id !== userId && u.email.toLowerCase() === nextEmail
+        (u) => u.id !== userId && u.email.toLowerCase() === nextEmail,
       )
     ) {
-      throw new Error('Email sudah digunakan oleh pengguna lain.');
+      throw new Error("Email sudah digunakan oleh pengguna lain.");
     }
 
     if (
       userId === aktor.id &&
-      (input.aktif === false || (input.role && input.role !== 'ADMIN'))
+      (input.aktif === false || (input.role && input.role !== "ADMIN"))
     ) {
       throw new Error(
-        'Tidak dapat menonaktifkan atau menurunkan peran akun Administrator yang sedang digunakan.'
+        "Tidak dapat menonaktifkan atau menurunkan peran akun Administrator yang sedang digunakan.",
       );
     }
 
@@ -2383,8 +2417,12 @@ export class LocalDataService implements IDataService {
         ? input.password
         : existing.password;
 
-    if (input.password && input.password.trim().length > 0 && input.password.length < 6) {
-      throw new Error('Kata sandi baru minimal 6 karakter.');
+    if (
+      input.password &&
+      input.password.trim().length > 0 &&
+      input.password.length < 6
+    ) {
+      throw new Error("Kata sandi baru minimal 6 karakter.");
     }
 
     const updated: User = {
@@ -2407,12 +2445,12 @@ export class LocalDataService implements IDataService {
   async deleteUser(userId: string, aktor: PublicUser): Promise<void> {
     this.assertAdmin(aktor);
     if (userId === aktor.id) {
-      throw new Error('Tidak dapat menghapus akun yang sedang aktif login.');
+      throw new Error("Tidak dapat menghapus akun yang sedang aktif login.");
     }
     const db = this.readDb();
     const exists = db.users.some((u) => u.id === userId);
     if (!exists) {
-      throw new Error('Pengguna tidak ditemukan.');
+      throw new Error("Pengguna tidak ditemukan.");
     }
     this.writeDb({
       ...db,
@@ -2422,12 +2460,12 @@ export class LocalDataService implements IDataService {
 
   async listNotifikasi(
     user: PublicUser,
-    todayDateStr: string = getJakartaDateStr()
+    todayDateStr: string = getJakartaDateStr(),
   ): Promise<NotifikasiViewItem[]> {
     this.assertActiveActor(user);
     const db = this.readDb();
     const visiblePermohonan = db.permohonan.filter((item) =>
-      canUserViewPermohonan(item, user)
+      canUserViewPermohonan(item, user),
     );
     const readIds = db.notifikasiReadByUser[user.id] ?? [];
     const { items } = mergeNotificationsForUser(
@@ -2435,15 +2473,12 @@ export class LocalDataService implements IDataService {
       visiblePermohonan,
       readIds,
       user,
-      todayDateStr
+      todayDateStr,
     );
     return items;
   }
 
-  async markNotifikasiDibaca(
-    notifId: string,
-    user: PublicUser
-  ): Promise<void> {
+  async markNotifikasiDibaca(notifId: string, user: PublicUser): Promise<void> {
     this.assertActiveActor(user);
     const db = this.readDb();
     const existing = new Set(db.notifikasiReadByUser[user.id] ?? []);
@@ -2460,7 +2495,7 @@ export class LocalDataService implements IDataService {
 
   async markSemuaNotifikasiDibaca(
     notifIds: string[],
-    user: PublicUser
+    user: PublicUser,
   ): Promise<void> {
     this.assertActiveActor(user);
     const db = this.readDb();
@@ -2488,7 +2523,7 @@ export class LocalDataService implements IDataService {
   }
 
   async getPublicTrackingByNomor(
-    nomor: string
+    nomor: string,
   ): Promise<PublicTrackingResult | null> {
     const db = this.readDb();
     const matched = findPermohonanByNomor(db.permohonan, nomor);

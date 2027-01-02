@@ -169,7 +169,7 @@ export function AuditLogView({
               htmlFor="filter-log-dari"
               className="block text-sm font-medium text-slate-700 mb-1"
             >
-              Dari Tanggal (WIB)
+              Dari Tanggal (WITA)
             </label>
             <input
               id="filter-log-dari"
@@ -185,7 +185,7 @@ export function AuditLogView({
               htmlFor="filter-log-sampai"
               className="block text-sm font-medium text-slate-700 mb-1"
             >
-              Sampai Tanggal (WIB)
+              Sampai Tanggal (WITA)
             </label>
             <input
               id="filter-log-sampai"
@@ -294,7 +294,7 @@ export function AuditLogView({
                   dateTime={entry.kapan}
                   className="font-mono text-sm tabular-nums text-slate-600 shrink-0"
                 >
-                  {formatDateTimeId(entry.kapan)} WIB
+                  {formatDateTimeId(entry.kapan)} WITA
                 </time>
               </div>
             );

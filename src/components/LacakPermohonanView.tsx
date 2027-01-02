@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowDownUp,
   CheckCircle2,
@@ -6,18 +6,18 @@ import {
   ExternalLink,
   MapPin,
   Search,
-} from 'lucide-react';
-import { getLogActionType, getTrackingPhases } from '../domain/akhir';
-import { buildMapUrl } from '../domain/lapangan';
+} from "lucide-react";
+import { getLogActionType, getTrackingPhases } from "../domain/akhir";
+import { buildMapUrl } from "../domain/lapangan";
 import {
   PLAIN_STATUS_GROUPS,
   ROLE_PLAIN_LABELS,
   getStatusDisplay,
-} from '../domain/statusDisplay';
-import type { Permohonan, PublicUser, StatusLog } from '../domain/types';
-import { formatKoordinat, maskNik } from '../domain/workflow';
-import { formatDateTimeId } from '../utils/formatters';
-import { StatusBadge } from './StatusBadge';
+} from "../domain/statusDisplay";
+import type { Permohonan, PublicUser, StatusLog } from "../domain/types";
+import { formatKoordinat, maskNik } from "../domain/workflow";
+import { formatDateTimeId } from "../utils/formatters";
+import { StatusBadge } from "./StatusBadge";
 
 interface LacakPermohonanViewProps {
   permohonanList: Permohonan[];
@@ -36,14 +36,14 @@ export function LacakPermohonanView({
   initialSelectedId,
   onOpenDetail,
 }: LacakPermohonanViewProps) {
-  const [search, setSearch] = useState('');
-  const [statusGroupFilter, setStatusGroupFilter] = useState<string>('SEMUA');
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  const [search, setSearch] = useState("");
+  const [statusGroupFilter, setStatusGroupFilter] = useState<string>("SEMUA");
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
   const filteredList = useMemo(() => {
     const q = search.trim().toLowerCase();
     const activeGroup = PLAIN_STATUS_GROUPS.find(
-      (g) => g.key === statusGroupFilter
+      (g) => g.key === statusGroupFilter,
     );
     return permohonanList.filter((p) => {
       if (activeGroup && !activeGroup.statuses.includes(p.status)) {
@@ -65,7 +65,7 @@ export function LacakPermohonanView({
     ) {
       return initialSelectedId;
     }
-    return permohonanList[0]?.id ?? '';
+    return permohonanList[0]?.id ?? "";
   });
 
   useEffect(() => {
@@ -86,21 +86,19 @@ export function LacakPermohonanView({
 
   const selected = useMemo(
     () =>
-      filteredList.find((p) => p.id === selectedId) ??
-      filteredList[0] ??
-      null,
-    [filteredList, selectedId]
+      filteredList.find((p) => p.id === selectedId) ?? filteredList[0] ?? null,
+    [filteredList, selectedId],
   );
 
   const timelineLogs = useMemo(() => {
     if (!selected) return [];
     const matching = logs.filter((l) => l.permohonanId === selected.id);
-    return sortOrder === 'asc' ? [...matching].reverse() : matching;
+    return sortOrder === "asc" ? [...matching].reverse() : matching;
   }, [logs, selected, sortOrder]);
 
   const phases = useMemo(
     () => (selected ? getTrackingPhases(selected.status) : []),
-    [selected]
+    [selected],
   );
 
   if (loading) {
@@ -116,7 +114,8 @@ export function LacakPermohonanView({
       <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
         <h2 className="text-xl font-bold text-slate-900">Lacak Berkas</h2>
         <p className="text-sm text-slate-700 mt-1">
-          Pantau riwayat perjalanan setiap berkas dari awal diterima hingga selesai sesuai akses{' '}
+          Pantau riwayat perjalanan setiap berkas dari awal diterima hingga
+          selesai sesuai akses{" "}
           <span className="font-semibold text-slate-900">
             {ROLE_PLAIN_LABELS[currentUser.role]}
           </span>
@@ -172,7 +171,9 @@ export function LacakPermohonanView({
                   type="button"
                   onClick={() => setSelectedId(item.id)}
                   className={`w-full text-left p-4 space-y-2 transition-colors cursor-pointer ${
-                    item.id === selected?.id ? 'bg-blue-50' : 'hover:bg-slate-50'
+                    item.id === selected?.id
+                      ? "bg-blue-50"
+                      : "hover:bg-slate-50"
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -214,14 +215,16 @@ export function LacakPermohonanView({
                       {selected.namaPemohon}
                     </h3>
                     <p className="text-sm text-slate-700 mt-0.5 flex flex-wrap items-center gap-2">
-                      <span className="font-mono">NIK: {maskNik(selected.nik)}</span>
+                      <span className="font-mono">
+                        NIK: {maskNik(selected.nik)}
+                      </span>
                       <span>·</span>
                       <span>
-                        {selected.jenisPetugas === 'KJSB'
-                          ? 'Petugas KJSB'
-                          : selected.jenisPetugas === 'ASN'
-                          ? 'Petugas Ukur BPN'
-                          : 'Petugas belum ditentukan'}
+                        {selected.jenisPetugas === "KJSB"
+                          ? "Petugas KJSB"
+                          : selected.jenisPetugas === "ASN"
+                            ? "Petugas Ukur BPN"
+                            : "Petugas belum ditentukan"}
                       </span>
                     </p>
                   </div>
@@ -230,7 +233,7 @@ export function LacakPermohonanView({
                     <a
                       href={buildMapUrl(
                         selected.koordinat,
-                        selected.shareLocationUrl
+                        selected.shareLocationUrl,
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -268,8 +271,8 @@ export function LacakPermohonanView({
                     <p className="text-slate-600">Jadwal Pengukuran</p>
                     <p className="font-mono font-semibold text-slate-900 mt-0.5">
                       {selected.jadwal
-                        ? `${formatDateTimeId(selected.jadwal)} WIB`
-                        : 'Belum dijadwalkan'}
+                        ? `${formatDateTimeId(selected.jadwal)} WITA`
+                        : "Belum dijadwalkan"}
                     </p>
                   </div>
                 </div>
@@ -281,10 +284,10 @@ export function LacakPermohonanView({
                       key={phase.id}
                       className={`p-3 rounded-lg border text-sm ${
                         phase.completed
-                          ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+                          ? "bg-emerald-50 border-emerald-300 text-emerald-950"
                           : phase.current
-                          ? 'bg-blue-800 border-blue-800 text-white'
-                          : 'bg-slate-50 border-slate-200 text-slate-600'
+                            ? "bg-blue-800 border-blue-800 text-white"
+                            : "bg-slate-50 border-slate-200 text-slate-600"
                       }`}
                     >
                       <div className="flex items-center gap-1.5 font-semibold">
@@ -321,15 +324,15 @@ export function LacakPermohonanView({
                   <button
                     type="button"
                     onClick={() =>
-                      setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))
+                      setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"))
                     }
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-sm font-semibold rounded-lg cursor-pointer"
                   >
                     <ArrowDownUp className="w-4 h-4" aria-hidden="true" />
                     <span>
-                      {sortOrder === 'asc'
-                        ? 'Urutan: Terlama → Terbaru'
-                        : 'Urutan: Terbaru → Terlama'}
+                      {sortOrder === "asc"
+                        ? "Urutan: Terlama → Terbaru"
+                        : "Urutan: Terbaru → Terlama"}
                     </span>
                   </button>
                 </div>
@@ -367,16 +370,16 @@ export function LacakPermohonanView({
                                 <span className="font-medium text-slate-600">
                                   {entry.dariStatus
                                     ? getStatusDisplay(entry.dariStatus).label
-                                    : 'Awal'}
-                                  {' →'}
+                                    : "Awal"}
+                                  {" →"}
                                 </span>
                                 <StatusBadge status={entry.keStatus} />
-                                {actionInfo.code === 'PERBAIKAN_PEMETAAN' && (
+                                {actionInfo.code === "PERBAIKAN_PEMETAAN" && (
                                   <span className="px-2.5 py-0.5 text-sm font-semibold rounded-md border border-amber-300 bg-amber-50 text-amber-900">
                                     Perlu perbaikan gambar
                                   </span>
                                 )}
-                                {actionInfo.code === 'AUTO_BATAL' && (
+                                {actionInfo.code === "AUTO_BATAL" && (
                                   <span className="px-2.5 py-0.5 text-sm font-semibold rounded-md border border-red-300 bg-red-50 text-red-900">
                                     Batal otomatis (lewat batas bayar)
                                   </span>
@@ -387,7 +390,7 @@ export function LacakPermohonanView({
                                 dateTime={entry.kapan}
                                 className="font-mono text-sm tabular-nums text-slate-600"
                               >
-                                {formatDateTimeId(entry.kapan)} WIB
+                                {formatDateTimeId(entry.kapan)} WITA
                               </time>
                             </div>
 
@@ -396,10 +399,10 @@ export function LacakPermohonanView({
                             </p>
 
                             <p className="text-sm text-slate-700">
-                              Oleh{' '}
+                              Oleh{" "}
                               <span className="font-semibold text-slate-900">
                                 {entry.olehNama}
-                              </span>{' '}
+                              </span>{" "}
                               · {ROLE_PLAIN_LABELS[entry.olehRole]}
                             </p>
                           </div>

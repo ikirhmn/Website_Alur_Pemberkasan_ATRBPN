@@ -886,3 +886,51 @@
     color: #fff;
   }
 }
+
+/* ===== Perbaikan tampilan ===== */
+@media screen {
+  /* 1. sapaan tampil lagi */
+  .app main section.px-1 > div > div > h2 + p {
+    display: block;
+  }
+
+  /* 2. judul modul Petugas Ukur tanpa panel navy */
+  .app
+    main
+    div:has(> div > section[aria-label^="Daftar Tugas"])
+    > section.bg-white.border:first-child {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0.5rem 0.25rem 0;
+  }
+  .app
+    main
+    div:has(> div > section[aria-label^="Daftar Tugas"])
+    > section.bg-white.border:first-child
+    :is(h2, h2 *, p, p *) {
+    color: #111827;
+  }
+
+  /* 3. kartu angka satu baris, bisa digeser */
+  .app main section[aria-label="Ringkasan tugas saya"] {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.25rem 0.25rem 0.75rem;
+  }
+  .app main section[aria-label="Ringkasan tugas saya"] > button {
+    flex: 1 0 9.5rem;
+    scroll-snap-align: start;
+  }
+
+  /* 4. tombol aksi tidak terlipat */
+  .app main article > button:last-child {
+    white-space: nowrap;
+  }
+}
+@media screen and (min-width: 768px) {
+  .app main article.grid {
+    grid-template-columns: minmax(0, 1fr) 12rem 15.5rem;
+  }
+}

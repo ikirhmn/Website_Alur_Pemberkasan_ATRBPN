@@ -60,7 +60,7 @@ function formatDateTimeId(iso: string | undefined): string {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
-    timeZone: "Asia/Jakarta",
+    timeZone: "Asia/Makassar",
   }).format(new Date(iso));
 }
 
@@ -409,7 +409,7 @@ export function SpsView({
                     </strong>{" "}
                     · Jadwal Ukur:{" "}
                     <span className="font-mono tabular-nums">
-                      {formatDateTimeId(selected.jadwal ?? undefined)} WIB
+                      {formatDateTimeId(selected.jadwal ?? undefined)} WITA
                     </span>
                   </p>
                 </div>
@@ -508,7 +508,7 @@ export function SpsView({
                         </p>
                         <p className="font-mono font-bold text-slate-900 mt-0.5 tabular-nums">
                           {previewSpsDates
-                            ? `${formatDateTimeId(previewSpsDates.tanggalPemberitahuan)} WIB`
+                            ? `${formatDateTimeId(previewSpsDates.tanggalPemberitahuan)} WITA`
                             : "-"}
                         </p>
                       </div>
@@ -518,7 +518,7 @@ export function SpsView({
                         </p>
                         <p className="font-mono font-bold text-amber-800 mt-0.5 tabular-nums">
                           {previewSpsDates
-                            ? `${formatDateTimeId(previewSpsDates.tenggatBayar)} WIB`
+                            ? `${formatDateTimeId(previewSpsDates.tenggatBayar)} WITA`
                             : "-"}
                         </p>
                       </div>
@@ -656,7 +656,7 @@ export function SpsView({
                       <div>
                         <p className="text-slate-600">Batas Bayar (H-1)</p>
                         <p className="font-mono font-bold text-red-700 mt-0.5 tabular-nums">
-                          {formatDateTimeId(selected.sps.tenggatBayar)} WIB
+                          {formatDateTimeId(selected.sps.tenggatBayar)} WITA
                         </p>
                       </div>
                     </div>

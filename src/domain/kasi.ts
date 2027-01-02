@@ -1,4 +1,4 @@
-import { extractDatePart, getAsnAvailabilityForDate } from './loket';
+import { extractDatePart, getAsnAvailabilityForDate } from "./loket";
 import {
   STATUS_PERMOHONAN,
   type Permohonan,
@@ -6,43 +6,43 @@ import {
   type SkorPetugasValue,
   type StatusLog,
   type StatusPermohonan,
-} from './types';
-import { STATUS_LABELS } from './workflow';
+} from "./types";
+import { STATUS_LABELS } from "./workflow";
 
 const ACTIVE_WORKLOAD_STATUSES: ReadonlySet<StatusPermohonan> = new Set([
-  'LUNAS',
-  'SURAT_TUGAS_TERBIT',
-  'PENGUKURAN_BERHASIL',
-  'PENGOLAHAN_DATA',
-  'VERIFIKASI_GAGAL',
+  "LUNAS",
+  "SURAT_TUGAS_TERBIT",
+  "PENGUKURAN_BERHASIL",
+  "PENGOLAHAN_DATA",
+  "VERIFIKASI_GAGAL",
 ]);
 
 const BA_LAPANGAN_DONE_STATUSES: ReadonlySet<StatusPermohonan> = new Set([
-  'PENGUKURAN_BERHASIL',
-  'PENGOLAHAN_DATA',
-  'VERIFIKASI_LOLOS',
-  'VERIFIKASI_GAGAL',
-  'BERKAS_DITUTUP',
-  'KUTIPAN_PBT_DISERAHKAN',
+  "PENGUKURAN_BERHASIL",
+  "PENGOLAHAN_DATA",
+  "VERIFIKASI_LOLOS",
+  "VERIFIKASI_GAGAL",
+  "BERKAS_DITUTUP",
+  "KUTIPAN_PBT_DISERAHKAN",
 ]);
 
 const VERIFIKASI_SELESAI_STATUSES: ReadonlySet<StatusPermohonan> = new Set([
-  'VERIFIKASI_LOLOS',
-  'BERKAS_DITUTUP',
-  'KUTIPAN_PBT_DISERAHKAN',
-  'BATAL',
+  "VERIFIKASI_LOLOS",
+  "BERKAS_DITUTUP",
+  "KUTIPAN_PBT_DISERAHKAN",
+  "BATAL",
 ]);
 
 export function getJakartaDateStr(date: Date = new Date()): string {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Jakarta',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Makassar",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
   }).formatToParts(date);
-  const year = parts.find((p) => p.type === 'year')?.value ?? '2026';
-  const month = parts.find((p) => p.type === 'month')?.value ?? '01';
-  const day = parts.find((p) => p.type === 'day')?.value ?? '01';
+  const year = parts.find((p) => p.type === "year")?.value ?? "2026";
+  const month = parts.find((p) => p.type === "month")?.value ?? "01";
+  const day = parts.find((p) => p.type === "day")?.value ?? "01";
   return `${year}-${month}-${day}`;
 }
 
@@ -51,11 +51,11 @@ export function getJakartaMonthStr(date: Date = new Date()): string {
 }
 
 export function addDaysToYmd(dateStr: string, deltaDays: number): string {
-  const [y, m, d] = dateStr.split('-').map((n) => Number.parseInt(n, 10));
+  const [y, m, d] = dateStr.split("-").map((n) => Number.parseInt(n, 10));
   const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
   const yy = dt.getUTCFullYear();
-  const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
-  const dd = String(dt.getUTCDate()).padStart(2, '0');
+  const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(dt.getUTCDate()).padStart(2, "0");
   return `${yy}-${mm}-${dd}`;
 }
 
@@ -66,7 +66,7 @@ export interface WeekBounds {
 }
 
 export function getWeekBounds(dateStr: string): WeekBounds {
-  const [y, m, d] = dateStr.split('-').map((n) => Number.parseInt(n, 10));
+  const [y, m, d] = dateStr.split("-").map((n) => Number.parseInt(n, 10));
   const dt = new Date(Date.UTC(y, m - 1, d));
   const dayOfWeek = dt.getUTCDay(); // 0 = Minggu, 1 = Senin ... 6 = Sabtu
   const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
@@ -83,10 +83,10 @@ export function getWeekBounds(dateStr: string): WeekBounds {
 }
 
 export function generateNomorSuratTugas(
-  existing: Pick<Permohonan, 'suratTugas'>[],
-  year = new Date().getFullYear()
+  existing: Pick<Permohonan, "suratTugas">[],
+  year = new Date().getFullYear(),
 ): string {
-  const prefix = `ST/${year}/BPN-3273/`;
+  const prefix = `ST/${year}/BPN-5203/`;
   let maxSeq = 0;
   for (const item of existing) {
     const nomor = item.suratTugas?.nomorSuratTugas;
@@ -97,19 +97,19 @@ export function generateNomorSuratTugas(
       }
     }
   }
-  return `${prefix}${String(maxSeq + 1).padStart(3, '0')}`;
+  return `${prefix}${String(maxSeq + 1).padStart(3, "0")}`;
 }
 
 export function computePetugasWorkload(
   petugasId: string,
   permohonanList: Permohonan[],
-  excludePermohonanId?: string
+  excludePermohonanId?: string,
 ): number {
   return permohonanList.filter(
     (p) =>
       p.id !== excludePermohonanId &&
       p.petugasId === petugasId &&
-      ACTIVE_WORKLOAD_STATUSES.has(p.status)
+      ACTIVE_WORKLOAD_STATUSES.has(p.status),
   ).length;
 }
 
@@ -128,28 +128,29 @@ export interface PetugasRecommendationResult {
 export function recommendPetugasForPermohonan(
   permohonan: Permohonan,
   users: PublicUser[],
-  permohonanList: Permohonan[]
+  permohonanList: Permohonan[],
 ): PetugasRecommendationResult {
-  if (permohonan.jenisPetugas === 'KJSB') {
+  if (permohonan.jenisPetugas === "KJSB") {
     const activeKjsb = users
-      .filter((u) => u.aktif && u.role === 'KJSB')
+      .filter((u) => u.aktif && u.role === "KJSB")
       .map((user) => ({
         user,
         available: true,
         activeWorkload: computePetugasWorkload(
           user.id,
           permohonanList,
-          permohonan.id
+          permohonan.id,
         ),
       }))
       .sort(
         (a, b) =>
           a.activeWorkload - b.activeWorkload ||
-          a.user.nama.localeCompare(b.user.nama, 'id')
+          a.user.nama.localeCompare(b.user.nama, "id"),
       );
 
     const assignedMatch = permohonan.petugasId
-      ? activeKjsb.find((c) => c.user.id === permohonan.petugasId)?.user ?? null
+      ? (activeKjsb.find((c) => c.user.id === permohonan.petugasId)?.user ??
+        null)
       : null;
 
     return {
@@ -158,12 +159,12 @@ export function recommendPetugasForPermohonan(
     };
   }
 
-  const jadwalDate = extractDatePart(permohonan.jadwal) ?? '';
+  const jadwalDate = extractDatePart(permohonan.jadwal) ?? "";
   const availability = getAsnAvailabilityForDate(
     users,
     permohonanList,
     jadwalDate,
-    permohonan.id
+    permohonan.id,
   );
 
   const candidates: PetugasRecommendationCandidate[] = availability
@@ -174,7 +175,7 @@ export function recommendPetugasForPermohonan(
       activeWorkload: computePetugasWorkload(
         entry.user.id,
         permohonanList,
-        permohonan.id
+        permohonan.id,
       ),
     }))
     .sort((a, b) => {
@@ -182,7 +183,7 @@ export function recommendPetugasForPermohonan(
       if (a.activeWorkload !== b.activeWorkload) {
         return a.activeWorkload - b.activeWorkload;
       }
-      return a.user.nama.localeCompare(b.user.nama, 'id');
+      return a.user.nama.localeCompare(b.user.nama, "id");
     });
 
   const firstAvailable = candidates.find((c) => c.available)?.user ?? null;
@@ -193,7 +194,7 @@ export function recommendPetugasForPermohonan(
   };
 }
 
-export type PeringatanKode = 'BA_BELUM_DIBUAT' | 'VERIFIKASI_LEWAT_H1';
+export type PeringatanKode = "BA_BELUM_DIBUAT" | "VERIFIKASI_LEWAT_H1";
 
 export interface PeringatanKasi {
   kode: PeringatanKode;
@@ -215,9 +216,9 @@ export function hasBeritaAcaraLapangan(permohonan: Permohonan): boolean {
  */
 export function getPeringatanOtomatis(
   permohonan: Permohonan,
-  todayDateStr: string = getJakartaDateStr()
+  todayDateStr: string = getJakartaDateStr(),
 ): PeringatanKasi[] {
-  if (permohonan.status === 'BATAL') return [];
+  if (permohonan.status === "BATAL") return [];
   const jadwalDate = extractDatePart(permohonan.jadwal);
   if (!jadwalDate) return [];
 
@@ -227,13 +228,13 @@ export function getPeringatanOtomatis(
   if (
     todayDateStr >= jadwalDate &&
     !hasBeritaAcaraLapangan(permohonan) &&
-    ['LUNAS', 'SURAT_TUGAS_TERBIT', 'PENGUKURAN_GAGAL'].includes(
-      permohonan.status
+    ["LUNAS", "SURAT_TUGAS_TERBIT", "PENGUKURAN_GAGAL"].includes(
+      permohonan.status,
     )
   ) {
     warnings.push({
-      kode: 'BA_BELUM_DIBUAT',
-      label: 'BA Lapangan Belum Dibuat',
+      kode: "BA_BELUM_DIBUAT",
+      label: "BA Lapangan Belum Dibuat",
       detail: `Jadwal pengukuran ${jadwalDate} belum dilengkapi Berita Acara Lapangan.`,
     });
   }
@@ -244,17 +245,17 @@ export function getPeringatanOtomatis(
     todayDateStr >= hPlus1 &&
     !VERIFIKASI_SELESAI_STATUSES.has(permohonan.status) &&
     [
-      'LUNAS',
-      'SURAT_TUGAS_TERBIT',
-      'PENGUKURAN_BERHASIL',
-      'PENGUKURAN_GAGAL',
-      'PENGOLAHAN_DATA',
-      'VERIFIKASI_GAGAL',
+      "LUNAS",
+      "SURAT_TUGAS_TERBIT",
+      "PENGUKURAN_BERHASIL",
+      "PENGUKURAN_GAGAL",
+      "PENGOLAHAN_DATA",
+      "VERIFIKASI_GAGAL",
     ].includes(permohonan.status)
   ) {
     warnings.push({
-      kode: 'VERIFIKASI_LEWAT_H1',
-      label: 'Verifikasi Lewat H+1',
+      kode: "VERIFIKASI_LEWAT_H1",
+      label: "Verifikasi Lewat H+1",
       detail: `Batas verifikasi H+1 (${hPlus1}) setelah jadwal ukur ${jadwalDate} telah terlewati.`,
     });
   }
@@ -263,11 +264,11 @@ export function getPeringatanOtomatis(
 }
 
 export function findScheduleConflicts(
-  permohonanList: Permohonan[]
+  permohonanList: Permohonan[],
 ): Map<string, string[]> {
   const grouped = new Map<string, Permohonan[]>();
   for (const item of permohonanList) {
-    if (item.status === 'BATAL' || !item.petugasId || !item.jadwal) continue;
+    if (item.status === "BATAL" || !item.petugasId || !item.jadwal) continue;
     const datePart = extractDatePart(item.jadwal);
     if (!datePart) continue;
     const key = `${item.petugasId}::${datePart}`;
@@ -280,9 +281,7 @@ export function findScheduleConflicts(
   for (const list of grouped.values()) {
     if (list.length > 1) {
       for (const item of list) {
-        const others = list
-          .filter((o) => o.id !== item.id)
-          .map((o) => o.nomor);
+        const others = list.filter((o) => o.id !== item.id).map((o) => o.nomor);
         conflicts.set(item.id, others);
       }
     }
@@ -305,7 +304,7 @@ export interface KasiDashboardStats {
 
 export function computeKasiDashboardStats(
   permohonanList: Permohonan[],
-  todayDateStr: string = getJakartaDateStr()
+  todayDateStr: string = getJakartaDateStr(),
 ): KasiDashboardStats {
   const { monday, sunday } = getWeekBounds(todayDateStr);
   const countByStatus = {} as Record<StatusPermohonan, number>;
@@ -326,7 +325,7 @@ export function computeKasiDashboardStats(
     countByStatus[item.status] = (countByStatus[item.status] ?? 0) + 1;
 
     const jadwalDate = extractDatePart(item.jadwal);
-    if (jadwalDate && item.status !== 'BATAL') {
+    if (jadwalDate && item.status !== "BATAL") {
       if (jadwalDate === todayDateStr) {
         jadwalHariIni.push(item);
       }
@@ -336,13 +335,13 @@ export function computeKasiDashboardStats(
     }
 
     if (
-      item.status === 'PENGOLAHAN_DATA' ||
-      item.status === 'VERIFIKASI_GAGAL'
+      item.status === "PENGOLAHAN_DATA" ||
+      item.status === "VERIFIKASI_GAGAL"
     ) {
       antrianVerifikasiKartir.push(item);
     }
 
-    if (item.status === 'LUNAS') {
+    if (item.status === "LUNAS") {
       siapPenugasan.push(item);
     }
 
@@ -375,29 +374,29 @@ export interface PetugasScoringRow {
 }
 
 const SELESAI_PETUGAS_STATUSES: ReadonlySet<StatusPermohonan> = new Set([
-  'VERIFIKASI_LOLOS',
-  'BERKAS_DITUTUP',
-  'KUTIPAN_PBT_DISERAHKAN',
+  "VERIFIKASI_LOLOS",
+  "BERKAS_DITUTUP",
+  "KUTIPAN_PBT_DISERAHKAN",
 ]);
 
 export function computePetugasScoringSummary(
   users: PublicUser[],
   permohonanList: Permohonan[],
   logs: StatusLog[],
-  todayDateStr: string = getJakartaDateStr()
+  todayDateStr: string = getJakartaDateStr(),
 ): PetugasScoringRow[] {
   const officers = users.filter(
-    (u) => u.role === 'PETUGAS_UKUR' || u.role === 'KJSB'
+    (u) => u.role === "PETUGAS_UKUR" || u.role === "KJSB",
   );
 
   return officers.map((user) => {
     const assigned = permohonanList.filter(
-      (p) => p.petugasId === user.id && p.status !== 'BATAL'
+      (p) => p.petugasId === user.id && p.status !== "BATAL",
     );
     const assignedIds = new Set(assigned.map((p) => p.id));
 
     const selesaiList = assigned.filter((p) =>
-      SELESAI_PETUGAS_STATUSES.has(p.status)
+      SELESAI_PETUGAS_STATUSES.has(p.status),
     );
 
     // Ketepatan waktu: persentase pekerjaan selesai (atau sudah diukur/diverifikasi) yang tidak melewati H+1
@@ -428,12 +427,13 @@ export function computePetugasScoringSummary(
       logs
         .filter(
           (l) =>
-            assignedIds.has(l.permohonanId) && l.keStatus === 'VERIFIKASI_GAGAL'
+            assignedIds.has(l.permohonanId) &&
+            l.keStatus === "VERIFIKASI_GAGAL",
         )
-        .map((l) => l.permohonanId)
+        .map((l) => l.permohonanId),
     );
     for (const item of assigned) {
-      if (item.status === 'VERIFIKASI_GAGAL') {
+      if (item.status === "VERIFIKASI_GAGAL") {
         failedLogIds.add(item.id);
       }
     }
@@ -441,7 +441,7 @@ export function computePetugasScoringSummary(
     const scored = assigned.filter((p) => p.penilaianPetugas !== undefined);
     const totalSkor = scored.reduce(
       (sum, p) => sum + (p.penilaianPetugas?.skor ?? 0),
-      0
+      0,
     );
     const rataRataSkor =
       scored.length > 0
@@ -500,10 +500,10 @@ export function computeLaporanBulanan(
   users: PublicUser[],
   logs: StatusLog[],
   monthFilter: string,
-  todayDateStr: string = getJakartaDateStr()
+  todayDateStr: string = getJakartaDateStr(),
 ): LaporanBulananData {
   const filtered =
-    monthFilter === 'SEMUA'
+    monthFilter === "SEMUA"
       ? permohonanList
       : permohonanList.filter((p) => getPermohonanMonth(p) === monthFilter);
 
@@ -523,7 +523,7 @@ export function computeLaporanBulanan(
     users,
     filtered,
     logs,
-    todayDateStr
+    todayDateStr,
   );
 
   const rekapPerPetugas: LaporanPetugasRow[] = scoringRows.map((row) => ({
@@ -545,8 +545,8 @@ export function computeLaporanBulanan(
       daftarTunggakan.push({
         permohonan: item,
         petugasNama: item.petugasId
-          ? userMap.get(item.petugasId) ?? item.petugasId
-          : 'Belum ditugaskan',
+          ? (userMap.get(item.petugasId) ?? item.petugasId)
+          : "Belum ditugaskan",
         peringatan: warnings,
       });
     }
@@ -562,50 +562,52 @@ export function computeLaporanBulanan(
 }
 
 function escapeCsvCell(value: string | number | null | undefined): string {
-  const raw = value === null || value === undefined ? '' : String(value);
+  const raw = value === null || value === undefined ? "" : String(value);
   const safe = /^[=+\-@]/.test(raw) ? `'${raw}` : raw;
   return `"${safe.replace(/"/g, '""')}"`;
 }
 
 export function generateLaporanCsv(
   laporan: LaporanBulananData,
-  periodeLabel: string
+  periodeLabel: string,
 ): string {
   const lines: string[] = [];
 
   lines.push(
     [
-      'LAPORAN SEKSI SURVEI DAN PEMETAAN (BPN)',
+      "LAPORAN SEKSI SURVEI DAN PEMETAAN (BPN)",
       `Periode: ${periodeLabel}`,
       `Total Berkas: ${laporan.totalBerkas}`,
     ]
       .map(escapeCsvCell)
-      .join(',')
+      .join(","),
   );
-  lines.push('');
+  lines.push("");
 
-  lines.push('REKAP PER STATUS');
-  lines.push(['Kode Status', 'Label Status', 'Jumlah'].map(escapeCsvCell).join(','));
+  lines.push("REKAP PER STATUS");
+  lines.push(
+    ["Kode Status", "Label Status", "Jumlah"].map(escapeCsvCell).join(","),
+  );
   for (const row of laporan.rekapPerStatus) {
     lines.push(
-      [row.status, row.label, row.jumlah].map(escapeCsvCell).join(',')
+      [row.status, row.label, row.jumlah].map(escapeCsvCell).join(","),
     );
   }
-  lines.push('');
+  lines.push("");
 
-  lines.push('REKAP PER PETUGAS');
+  lines.push("REKAP PER PETUGAS");
   lines.push(
     [
-      'Nama Petugas',
-      'Peran',
-      'Total Tugas',
-      'Selesai',
-      'Dalam Proses',
-      'Verifikasi Gagal',
-      'Rata-rata Skor (1-5)',
+      "Nama Petugas",
+      "Peran",
+      "Total Tugas",
+      "Selesai",
+      "Dalam Proses",
+      "Verifikasi Gagal",
+      "Rata-rata Skor (1-5)",
     ]
       .map(escapeCsvCell)
-      .join(',')
+      .join(","),
   );
   for (const row of laporan.rekapPerPetugas) {
     lines.push(
@@ -616,26 +618,26 @@ export function generateLaporanCsv(
         row.selesai,
         row.berjalan,
         row.verifikasiGagal,
-        row.rataRataSkor ?? '-',
+        row.rataRataSkor ?? "-",
       ]
         .map(escapeCsvCell)
-        .join(',')
+        .join(","),
     );
   }
-  lines.push('');
+  lines.push("");
 
-  lines.push('DAFTAR TUNGGAKAN & PERINGATAN');
+  lines.push("DAFTAR TUNGGAKAN & PERINGATAN");
   lines.push(
     [
-      'Nomor Permohonan',
-      'Pemohon',
-      'Status',
-      'Jadwal Ukur',
-      'Petugas',
-      'Peringatan',
+      "Nomor Permohonan",
+      "Pemohon",
+      "Status",
+      "Jadwal Ukur",
+      "Petugas",
+      "Peringatan",
     ]
       .map(escapeCsvCell)
-      .join(',')
+      .join(","),
   );
   for (const item of laporan.daftarTunggakan) {
     lines.push(
@@ -643,16 +645,16 @@ export function generateLaporanCsv(
         item.permohonan.nomor,
         item.permohonan.namaPemohon,
         item.permohonan.status,
-        item.permohonan.jadwal ?? '-',
+        item.permohonan.jadwal ?? "-",
         item.petugasNama,
-        item.peringatan.map((w) => w.label).join('; '),
+        item.peringatan.map((w) => w.label).join("; "),
       ]
         .map(escapeCsvCell)
-        .join(',')
+        .join(","),
     );
   }
 
-  return `\uFEFF${lines.join('\r\n')}`;
+  return `\uFEFF${lines.join("\r\n")}`;
 }
 
 export function isValidSkorPetugas(skor: number): skor is SkorPetugasValue {

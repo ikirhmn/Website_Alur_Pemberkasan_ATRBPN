@@ -283,7 +283,7 @@ export function PermohonanDetailView({
             </h2>
             <p className="text-sm text-slate-700">
               NIK: <span className="font-mono">{maskNik(permohonan.nik)}</span>{" "}
-              · Diperbarui {formatDateTimeId(permohonan.updatedAt)} WIB
+              · Diperbarui {formatDateTimeId(permohonan.updatedAt)} WITA
             </p>
           </div>
 
@@ -522,7 +522,7 @@ export function PermohonanDetailView({
             <dt className="text-sm font-medium text-slate-500">Jadwal ukur</dt>
             <dd className="tabular-nums text-slate-900 font-medium mt-1">
               {permohonan.jadwal
-                ? `${formatDateTimeId(permohonan.jadwal)} WIB`
+                ? `${formatDateTimeId(permohonan.jadwal)} WITA`
                 : "Belum dijadwalkan"}
             </dd>
           </div>
@@ -634,7 +634,7 @@ export function PermohonanDetailView({
                       dateTime={entry.kapan}
                       className="font-mono text-sm tabular-nums text-slate-500"
                     >
-                      {formatDateTimeId(entry.kapan)} WIB
+                      {formatDateTimeId(entry.kapan)} WITA
                     </time>
                   </div>
 

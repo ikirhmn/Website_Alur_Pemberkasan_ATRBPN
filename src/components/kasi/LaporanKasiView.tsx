@@ -28,7 +28,7 @@ function formatMonthLabelId(ym: string): string {
   return new Intl.DateTimeFormat("id-ID", {
     month: "long",
     year: "numeric",
-    timeZone: "Asia/Jakarta",
+    timeZone: "Asia/Makassar",
   }).format(dt);
 }
 

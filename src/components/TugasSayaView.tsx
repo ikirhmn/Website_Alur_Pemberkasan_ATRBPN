@@ -153,12 +153,18 @@ export function TugasSayaView({
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-              Tugas saya
+              Halo,{" "}
+              {
+                user.nama
+                  .replace(/^(Ir\.|Drs\.|Dra\.|H\.|Hj\.)\s*/i, "")
+                  .split(/[ ,]/)[0]
+              }{" "}
+              👋
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
-              Halo,{" "}
-              <span className="font-semibold text-slate-900">{user.nama}</span>.{" "}
-              Berikut berkas yang perlu ditindaklanjuti hari ini.
+              {displayedItems.length > 0
+                ? `Ada ${displayedItems.length} berkas menunggu Anda.`
+                : "Tidak ada berkas yang menunggu Anda."}
             </p>
           </div>
 

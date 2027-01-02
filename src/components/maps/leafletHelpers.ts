@@ -1,10 +1,10 @@
-import L from 'leaflet';
-import type { StatusBadgeColor } from '../../domain/statusDisplay';
-import type { Koordinat } from '../../domain/types';
+import L from "leaflet";
+import type { StatusBadgeColor } from "../../domain/statusDisplay";
+import type { Koordinat } from "../../domain/types";
 
 export const DEFAULT_BANDUNG_CENTER: Koordinat = {
-  lat: -6.9175,
-  lng: 107.6191,
+  lat: -8.6505,
+  lng: 116.5317,
 };
 
 export interface PinStyle {
@@ -15,39 +15,39 @@ export interface PinStyle {
 
 export const PIN_STYLE_BY_COLOR: Record<StatusBadgeColor, PinStyle> = {
   gray: {
-    fill: '#475569',
-    border: '#1e293b',
-    swatchClass: 'bg-slate-600',
+    fill: "#475569",
+    border: "#1e293b",
+    swatchClass: "bg-slate-600",
   },
   red: {
-    fill: '#b91c1c',
-    border: '#7f1d1d',
-    swatchClass: 'bg-red-700',
+    fill: "#b91c1c",
+    border: "#7f1d1d",
+    swatchClass: "bg-red-700",
   },
   blue: {
-    fill: '#1e40af',
-    border: '#1e3a8a',
-    swatchClass: 'bg-blue-800',
+    fill: "#1e40af",
+    border: "#1e3a8a",
+    swatchClass: "bg-blue-800",
   },
   yellow: {
-    fill: '#b45309',
-    border: '#78350f',
-    swatchClass: 'bg-amber-700',
+    fill: "#b45309",
+    border: "#78350f",
+    swatchClass: "bg-amber-700",
   },
   purple: {
-    fill: '#6d28d9',
-    border: '#4c1d95',
-    swatchClass: 'bg-violet-700',
+    fill: "#6d28d9",
+    border: "#4c1d95",
+    swatchClass: "bg-violet-700",
   },
   green: {
-    fill: '#047857',
-    border: '#064e3b',
-    swatchClass: 'bg-emerald-700',
+    fill: "#047857",
+    border: "#064e3b",
+    swatchClass: "bg-emerald-700",
   },
 };
 
 export function isValidKoordinat(
-  koordinat: Koordinat | null | undefined
+  koordinat: Koordinat | null | undefined,
 ): koordinat is Koordinat {
   if (!koordinat) return false;
   return (
@@ -68,25 +68,29 @@ export function createBaseLayers(): {
   street: L.TileLayer;
   satellite: L.TileLayer;
 } {
-  const street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  const street = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution:
       '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
   });
 
   const satellite = L.tileLayer(
-    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     {
       maxZoom: 19,
       attribution:
-        'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, dan kontributor GIS',
-    }
+        "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, dan kontributor GIS",
+    },
   );
 
   return { street, satellite };
 }
 
-export function createPinIcon(fill: string, border: string, active = false): L.DivIcon {
+export function createPinIcon(
+  fill: string,
+  border: string,
+  active = false,
+): L.DivIcon {
   const width = active ? 34 : 28;
   const height = active ? 44 : 36;
 
@@ -96,11 +100,11 @@ export function createPinIcon(fill: string, border: string, active = false): L.D
     `<path d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14C1.5 23.2 14 34.5 14 34.5C14 34.5 26.5 23.2 26.5 14C26.5 7.1 20.9 1.5 14 1.5Z" fill="${fill}" stroke="${border}" stroke-width="2"/>`,
     `<circle cx="14" cy="13.5" r="5" fill="#ffffff"/>`,
     `</svg>`,
-  ].join('');
+  ].join("");
 
   return L.divIcon({
     html: svg,
-    className: 'bg-transparent border-0',
+    className: "bg-transparent border-0",
     iconSize: [width, height],
     iconAnchor: [width / 2, height - 1],
     popupAnchor: [0, -(height - 4)],

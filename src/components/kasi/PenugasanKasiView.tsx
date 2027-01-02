@@ -313,7 +313,7 @@ export function PenugasanKasiView({
                     Lokasi: {selected.alamatLokasi}
                   </p>
                   <p className="text-sm text-slate-600 font-mono tabular-nums mt-0.5">
-                    Jadwal ukur: {formatDateTimeId(selected.jadwal)} WIB ·
+                    Jadwal ukur: {formatDateTimeId(selected.jadwal)} WITA ·
                     Jalur: {selected.jenisPetugas ?? "ASN"}
                   </p>
                 </div>
@@ -475,7 +475,7 @@ export function PenugasanKasiView({
                           required
                           value={nomorSuratTugas}
                           onChange={(e) => setNomorSuratTugas(e.target.value)}
-                          placeholder="ST/2026/BPN-3273/003"
+                          placeholder="ST/2026/BPN-5203/003"
                           className="w-full px-3 py-2.5 min-h-[44px] text-sm font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800"
                         />
                       </div>

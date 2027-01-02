@@ -214,7 +214,7 @@ export function LacakPublikView({
                   setInputNomor(e.target.value);
                   if (errorMsg) setErrorMsg(null);
                 }}
-                placeholder="Contoh: 2026/BPN-3273/001"
+                placeholder="Contoh: 2026/BPN-5203/001"
                 autoComplete="off"
                 className="w-full pl-11 pr-11 py-3 min-h-[48px] text-sm sm:text-base font-mono tabular-nums border border-slate-300 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-blue-800"
               />
@@ -339,7 +339,7 @@ export function LacakPublikView({
                 >
                   <Clock className="w-5 h-5 shrink-0" aria-hidden="true" />
                   Bayar biaya pengukuran sebelum{" "}
-                  {formatDateTimeId(result.tenggatBayar)} WIB agar berkas tidak
+                  {formatDateTimeId(result.tenggatBayar)} WITA agar berkas tidak
                   batal otomatis.
                 </p>
               )}
@@ -376,7 +376,7 @@ export function LacakPublikView({
                     Icon: Calendar,
                     label: "Jadwal ukur",
                     value: result.jadwal
-                      ? `${formatDateTimeId(result.jadwal)} WIB`
+                      ? `${formatDateTimeId(result.jadwal)} WITA`
                       : "Belum dijadwalkan",
                   },
                   {
@@ -418,7 +418,7 @@ export function LacakPublikView({
                       dateTime={entry.kapan}
                       className="block text-xs text-slate-500"
                     >
-                      {formatDateTimeId(entry.kapan)} WIB
+                      {formatDateTimeId(entry.kapan)} WITA
                     </time>
                     <p className="text-sm text-slate-800 mt-0.5">
                       {entry.ringkasan}

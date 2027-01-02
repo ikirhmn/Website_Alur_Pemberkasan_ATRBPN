@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   AlertCircle,
   AlertTriangle,
@@ -6,17 +6,17 @@ import {
   CheckCircle2,
   Printer,
   UserCheck,
-} from 'lucide-react';
+} from "lucide-react";
 import {
   extractDatePart,
   getAsnAvailabilityForDate,
   isWeekday,
-} from '../../domain/loket';
-import type { JenisPetugas, Permohonan, PublicUser } from '../../domain/types';
-import type { PenjadwalanInput } from '../../services/dataService';
-import { StatusBadge } from '../StatusBadge';
-import { TermTooltip } from '../TermTooltip';
-import { TandaTerimaModal } from './TandaTerimaModal';
+} from "../../domain/loket";
+import type { JenisPetugas, Permohonan, PublicUser } from "../../domain/types";
+import type { PenjadwalanInput } from "../../services/dataService";
+import { StatusBadge } from "../StatusBadge";
+import { TermTooltip } from "../TermTooltip";
+import { TandaTerimaModal } from "./TandaTerimaModal";
 
 interface PenjadwalanViewProps {
   permohonanList: Permohonan[];
@@ -24,12 +24,12 @@ interface PenjadwalanViewProps {
   initialSelectedId?: string;
   onSimpanPenjadwalan: (
     permohonanId: string,
-    input: PenjadwalanInput
+    input: PenjadwalanInput,
   ) => Promise<Permohonan>;
   onNavigateSps: (permohonanId: string) => void;
 }
 
-const TIME_SLOTS = ['09:00', '10:30', '13:00', '14:30'] as const;
+const TIME_SLOTS = ["09:00", "10:30", "13:00", "14:30"] as const;
 
 function getNextWeekdayDate(): string {
   const dt = new Date();
@@ -38,8 +38,8 @@ function getNextWeekdayDate(): string {
     dt.setDate(dt.getDate() + 1);
   }
   const y = dt.getFullYear();
-  const m = String(dt.getMonth() + 1).padStart(2, '0');
-  const d = String(dt.getDate()).padStart(2, '0');
+  const m = String(dt.getMonth() + 1).padStart(2, "0");
+  const d = String(dt.getDate()).padStart(2, "0");
   return `${y}-${m}-${d}`;
 }
 
@@ -54,11 +54,11 @@ export function PenjadwalanView({
     () =>
       permohonanList.filter(
         (p) =>
-          p.status === 'LENGKAP' ||
-          p.status === 'PENGUKURAN_GAGAL' ||
-          p.status === 'JADWAL_DIPILIH'
+          p.status === "LENGKAP" ||
+          p.status === "PENGUKURAN_GAGAL" ||
+          p.status === "JADWAL_DIPILIH",
       ),
-    [permohonanList]
+    [permohonanList],
   );
 
   const [selectedId, setSelectedId] = useState<string>(() => {
@@ -69,9 +69,9 @@ export function PenjadwalanView({
       return initialSelectedId;
     }
     const firstReady = queueItems.find(
-      (p) => p.status === 'LENGKAP' || p.status === 'PENGUKURAN_GAGAL'
+      (p) => p.status === "LENGKAP" || p.status === "PENGUKURAN_GAGAL",
     );
-    return firstReady?.id ?? queueItems[0]?.id ?? '';
+    return firstReady?.id ?? queueItems[0]?.id ?? "";
   });
 
   useEffect(() => {
@@ -85,30 +85,30 @@ export function PenjadwalanView({
 
   const selected = useMemo(
     () => permohonanList.find((p) => p.id === selectedId) ?? null,
-    [permohonanList, selectedId]
+    [permohonanList, selectedId],
   );
 
   const [tanggal, setTanggal] = useState<string>(() => getNextWeekdayDate());
-  const [jam, setJam] = useState<string>('09:00');
-  const [jenisPetugas, setJenisPetugas] = useState<JenisPetugas>('ASN');
-  const [petugasId, setPetugasId] = useState<string>('');
-  const [catatan, setCatatan] = useState<string>('');
+  const [jam, setJam] = useState<string>("09:00");
+  const [jenisPetugas, setJenisPetugas] = useState<JenisPetugas>("ASN");
+  const [petugasId, setPetugasId] = useState<string>("");
+  const [catatan, setCatatan] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [savedPermohonan, setSavedPermohonan] = useState<Permohonan | null>(
-    null
+    null,
   );
   const [tandaTerimaTarget, setTandaTerimaTarget] = useState<Permohonan | null>(
-    null
+    null,
   );
 
   useEffect(() => {
     if (!selected) return;
     const existingDate = extractDatePart(selected.jadwal);
     setTanggal(existingDate ?? getNextWeekdayDate());
-    setJenisPetugas(selected.jenisPetugas ?? 'ASN');
-    setPetugasId(selected.petugasId ?? '');
-    setCatatan('');
+    setJenisPetugas(selected.jenisPetugas ?? "ASN");
+    setPetugasId(selected.petugasId ?? "");
+    setCatatan("");
     setErrorMessage(null);
   }, [selected?.id]);
 
@@ -120,41 +120,41 @@ export function PenjadwalanView({
       petugasOptions,
       permohonanList,
       tanggal,
-      selected?.id
+      selected?.id,
     );
   }, [dateIsWeekday, petugasOptions, permohonanList, tanggal, selected?.id]);
 
   const availableAsn = useMemo(
     () => asnAvailability.filter((a) => a.available),
-    [asnAvailability]
+    [asnAvailability],
   );
 
   const kjsbOptions = useMemo(
-    () => petugasOptions.filter((u) => u.aktif && u.role === 'KJSB'),
-    [petugasOptions]
+    () => petugasOptions.filter((u) => u.aktif && u.role === "KJSB"),
+    [petugasOptions],
   );
 
   // Sinkronkan pilihan default petugas saat tanggal atau jenisPetugas berubah
   useEffect(() => {
-    if (jenisPetugas === 'ASN') {
+    if (jenisPetugas === "ASN") {
       const stillAvailable = availableAsn.some((a) => a.user.id === petugasId);
       if (!stillAvailable) {
-        setPetugasId(availableAsn[0]?.user.id ?? '');
+        setPetugasId(availableAsn[0]?.user.id ?? "");
       }
     } else {
       const stillKjsb = kjsbOptions.some((u) => u.id === petugasId);
       if (!stillKjsb) {
-        setPetugasId(kjsbOptions[0]?.id ?? '');
+        setPetugasId(kjsbOptions[0]?.id ?? "");
       }
     }
   }, [jenisPetugas, availableAsn, kjsbOptions, petugasId]);
 
   const canScheduleSelected =
     selected &&
-    (selected.status === 'LENGKAP' || selected.status === 'PENGUKURAN_GAGAL');
+    (selected.status === "LENGKAP" || selected.status === "PENGUKURAN_GAGAL");
 
   const allAsnFull =
-    jenisPetugas === 'ASN' && dateIsWeekday && availableAsn.length === 0;
+    jenisPetugas === "ASN" && dateIsWeekday && availableAsn.length === 0;
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -164,16 +164,16 @@ export function PenjadwalanView({
 
     if (!dateIsWeekday) {
       setErrorMessage(
-        'Tanggal pengukuran hanya diperbolehkan pada hari kerja (Senin–Jumat). Akhir pekan ditolak.'
+        "Tanggal pengukuran hanya diperbolehkan pada hari kerja (Senin–Jumat). Akhir pekan ditolak.",
       );
       return;
     }
 
     if (!petugasId) {
       setErrorMessage(
-        jenisPetugas === 'ASN'
-          ? 'Tidak ada petugas ASN yang tersedia pada tanggal tersebut. Silakan pilih tanggal lain atau gunakan KJSB.'
-          : 'Pilih petugas pelaksana KJSB terlebih dahulu.'
+        jenisPetugas === "ASN"
+          ? "Tidak ada petugas ASN yang tersedia pada tanggal tersebut. Silakan pilih tanggal lain atau gunakan KJSB."
+          : "Pilih petugas pelaksana KJSB terlebih dahulu.",
       );
       return;
     }
@@ -190,7 +190,7 @@ export function PenjadwalanView({
       setSavedPermohonan(updated);
     } catch (err) {
       setErrorMessage(
-        err instanceof Error ? err.message : 'Gagal menyimpan jadwal ukur.'
+        err instanceof Error ? err.message : "Gagal menyimpan jadwal ukur.",
       );
     } finally {
       setSubmitting(false);
@@ -209,7 +209,9 @@ export function PenjadwalanView({
           Atur Jadwal Ukur &amp; Tanda Terima Berkas
         </h2>
         <p className="text-sm text-slate-700 mt-1">
-          Pilih tanggal hari kerja (Senin–Jumat) dan jenis petugas (Petugas Ukur BPN atau <TermTooltip term="KJSB" />). Sistem memeriksa bentrok jadwal secara otomatis.
+          Pilih tanggal hari kerja (Senin–Jumat) dan jenis petugas (Petugas Ukur
+          BPN atau <TermTooltip term="KJSB" />
+          ). Sistem memeriksa bentrok jadwal secara otomatis.
         </p>
       </section>
 
@@ -228,7 +230,8 @@ export function PenjadwalanView({
                 Jadwal berkas {savedPermohonan.nomor} telah disimpan.
               </p>
               <p className="text-sm text-blue-900 mt-0.5">
-                Silakan cetak Tanda Terima Berkas untuk pemohon atau lanjutkan ke penerbitan tagihan.
+                Silakan cetak Tanda Terima Berkas untuk pemohon atau lanjutkan
+                ke penerbitan tagihan.
               </p>
             </div>
           </div>
@@ -278,7 +281,9 @@ export function PenjadwalanView({
                     setSavedPermohonan(null);
                   }}
                   className={`w-full text-left p-4 transition-colors cursor-pointer ${
-                    item.id === selected?.id ? 'bg-blue-50' : 'hover:bg-slate-50'
+                    item.id === selected?.id
+                      ? "bg-blue-50"
+                      : "hover:bg-slate-50"
                   }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
@@ -354,7 +359,7 @@ export function PenjadwalanView({
                     htmlFor="jadwal-tanggal"
                     className="block text-sm font-medium text-slate-800 mb-1.5"
                   >
-                    Tanggal Pengukuran (Senin–Jumat){' '}
+                    Tanggal Pengukuran (Senin–Jumat){" "}
                     <span className="text-red-600">*</span>
                   </label>
                   <input
@@ -370,7 +375,8 @@ export function PenjadwalanView({
                       role="alert"
                       className="text-sm font-medium text-red-700 mt-1.5"
                     >
-                      Akhir pekan (Sabtu/Minggu) ditolak. Pilih hari Senin–Jumat.
+                      Akhir pekan (Sabtu/Minggu) ditolak. Pilih hari
+                      Senin–Jumat.
                     </p>
                   )}
                 </div>
@@ -380,7 +386,7 @@ export function PenjadwalanView({
                     htmlFor="jadwal-jam"
                     className="block text-sm font-medium text-slate-800 mb-1.5"
                   >
-                    Sesi Waktu (WIB)
+                    Sesi Waktu (WITA)
                   </label>
                   <select
                     id="jadwal-jam"
@@ -391,7 +397,7 @@ export function PenjadwalanView({
                   >
                     {TIME_SLOTS.map((slot) => (
                       <option key={slot} value={slot}>
-                        {slot} WIB
+                        {slot} WITA
                       </option>
                     ))}
                   </select>
@@ -404,7 +410,7 @@ export function PenjadwalanView({
                   Jenis Petugas Pelaksana
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {(['ASN', 'KJSB'] as const).map((type) => {
+                  {(["ASN", "KJSB"] as const).map((type) => {
                     const active = jenisPetugas === type;
                     return (
                       <button
@@ -414,19 +420,19 @@ export function PenjadwalanView({
                         onClick={() => setJenisPetugas(type)}
                         className={`p-3.5 min-h-[52px] text-left rounded-xl border transition-colors cursor-pointer disabled:opacity-70 ${
                           active
-                            ? 'bg-blue-50 border-blue-800 text-blue-950'
-                            : 'bg-white border-slate-300 text-slate-800 hover:bg-slate-50'
+                            ? "bg-blue-50 border-blue-800 text-blue-950"
+                            : "bg-white border-slate-300 text-slate-800 hover:bg-slate-50"
                         }`}
                       >
                         <p className="text-sm font-bold">
-                          {type === 'ASN'
-                            ? 'Petugas Ukur BPN (ASN)'
-                            : 'Petugas Swasta (KJSB)'}
+                          {type === "ASN"
+                            ? "Petugas Ukur BPN (ASN)"
+                            : "Petugas Swasta (KJSB)"}
                         </p>
                         <p className="text-sm text-slate-600 mt-0.5">
-                          {type === 'ASN'
-                            ? 'Menggunakan tagihan resmi dengan batas bayar H-1.'
-                            : 'Pembayaran langsung melalui petugas KJSB.'}
+                          {type === "ASN"
+                            ? "Menggunakan tagihan resmi dengan batas bayar H-1."
+                            : "Pembayaran langsung melalui petugas KJSB."}
                         </p>
                       </button>
                     );
@@ -435,15 +441,16 @@ export function PenjadwalanView({
               </div>
 
               {/* Ketersediaan ASN atau Pilihan KJSB */}
-              {jenisPetugas === 'ASN' ? (
+              {jenisPetugas === "ASN" ? (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium text-slate-800">
-                      Ketersediaan Petugas Ukur pada{' '}
+                      Ketersediaan Petugas Ukur pada{" "}
                       <span className="font-mono tabular-nums">{tanggal}</span>
                     </span>
                     <span className="font-mono text-sm text-slate-700 tabular-nums">
-                      {availableAsn.length} dari {asnAvailability.length} tersedia
+                      {availableAsn.length} dari {asnAvailability.length}{" "}
+                      tersedia
                     </span>
                   </div>
 
@@ -462,14 +469,16 @@ export function PenjadwalanView({
                             Seluruh petugas ukur BPN penuh pada tanggal ini.
                           </p>
                           <p className="text-sm text-amber-900 mt-0.5">
-                            Disarankan mengalihkan penjadwalan ke <TermTooltip term="KJSB" /> agar jadwal pemohon tidak tertunda.
+                            Disarankan mengalihkan penjadwalan ke{" "}
+                            <TermTooltip term="KJSB" /> agar jadwal pemohon
+                            tidak tertunda.
                           </p>
                         </div>
                       </div>
                       {canScheduleSelected && (
                         <button
                           type="button"
-                          onClick={() => setJenisPetugas('KJSB')}
+                          onClick={() => setJenisPetugas("KJSB")}
                           className="px-4 py-2 min-h-[42px] bg-amber-700 hover:bg-amber-800 text-white text-sm font-semibold rounded-lg shrink-0 cursor-pointer"
                         >
                           Alihkan ke KJSB
@@ -486,17 +495,19 @@ export function PenjadwalanView({
                           key={entry.user.id}
                           className={`flex items-center justify-between gap-3 p-3.5 min-h-[50px] rounded-xl border ${
                             !entry.available
-                              ? 'bg-slate-50 border-slate-200 opacity-70 cursor-not-allowed'
+                              ? "bg-slate-50 border-slate-200 opacity-70 cursor-not-allowed"
                               : isChosen
-                              ? 'bg-blue-50 border-blue-800 cursor-pointer'
-                              : 'bg-white border-slate-200 hover:bg-slate-50 cursor-pointer'
+                                ? "bg-blue-50 border-blue-800 cursor-pointer"
+                                : "bg-white border-slate-200 hover:bg-slate-50 cursor-pointer"
                           }`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <input
                               type="radio"
                               name="petugas-asn"
-                              disabled={!canScheduleSelected || !entry.available}
+                              disabled={
+                                !canScheduleSelected || !entry.available
+                              }
                               checked={isChosen}
                               onChange={() => setPetugasId(entry.user.id)}
                               className="h-4 w-4 text-blue-800 focus:ring-blue-800"
@@ -512,7 +523,10 @@ export function PenjadwalanView({
                           </div>
                           {entry.available ? (
                             <span className="inline-flex items-center gap-1 text-sm font-semibold text-blue-800 shrink-0">
-                              <UserCheck className="w-4 h-4" aria-hidden="true" />
+                              <UserCheck
+                                className="w-4 h-4"
+                                aria-hidden="true"
+                              />
                               Tersedia
                             </span>
                           ) : (
@@ -576,14 +590,15 @@ export function PenjadwalanView({
                   >
                     <CalendarClock className="w-4 h-4" aria-hidden="true" />
                     <span>
-                      {submitting ? 'Menyimpan Jadwal...' : 'Tetapkan Jadwal'}
+                      {submitting ? "Menyimpan Jadwal..." : "Tetapkan Jadwal"}
                     </span>
                   </button>
                 </div>
               ) : (
                 <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
                   <p className="text-sm text-slate-700">
-                    Jadwal telah ditetapkan. Lanjutkan ke penerbitan tagihan atau cetak ulang tanda terima.
+                    Jadwal telah ditetapkan. Lanjutkan ke penerbitan tagihan
+                    atau cetak ulang tanda terima.
                   </p>
                   <button
                     type="button"

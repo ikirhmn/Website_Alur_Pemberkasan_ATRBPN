@@ -157,7 +157,7 @@ export function TvLiveView({
     };
   }, [fetchSnapshot, paused]);
 
-  // Jam digital WIB
+  // Jam digital WITA
   useEffect(() => {
     const clockTimer = window.setInterval(() => {
       setNow(new Date());
@@ -244,7 +244,7 @@ export function TvLiveView({
     minute: "2-digit",
     second: "2-digit",
     hour12: false,
-    timeZone: "Asia/Jakarta",
+    timeZone: "Asia/Makassar",
   }).format(now);
 
   const formattedToday = new Intl.DateTimeFormat("id-ID", {
@@ -252,7 +252,7 @@ export function TvLiveView({
     day: "numeric",
     month: "short",
     year: "numeric",
-    timeZone: "Asia/Jakarta",
+    timeZone: "Asia/Makassar",
   }).format(now);
 
   return (
@@ -287,7 +287,7 @@ export function TvLiveView({
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <div className="text-right pr-3 border-r border-slate-800 hidden sm:block">
               <p className="text-lg lg:text-xl font-bold font-mono tabular-nums text-white leading-none">
-                {formattedClock} WIB
+                {formattedClock} WITA
               </p>
               <p className="text-[11px] text-slate-300 mt-0.5 whitespace-nowrap">
                 {formattedToday}

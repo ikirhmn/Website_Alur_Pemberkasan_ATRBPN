@@ -1,4 +1,10 @@
-import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import {
   AlertCircle,
   AlertTriangle,
@@ -11,24 +17,24 @@ import {
   Phone,
   Search,
   Upload,
-} from 'lucide-react';
-import { getJakartaDateStr } from '../../domain/kasi';
+} from "lucide-react";
+import { getJakartaDateStr } from "../../domain/kasi";
 import {
   buildMapUrl,
   isBeritaAcaraTerlambat,
   sortTugasByJadwalAsc,
-} from '../../domain/lapangan';
-import { getStatusDisplay } from '../../domain/statusDisplay';
+} from "../../domain/lapangan";
+import { getStatusDisplay } from "../../domain/statusDisplay";
 import type {
   LampiranBerkas,
   Permohonan,
   PublicUser,
-} from '../../domain/types';
-import { formatKoordinat, maskNik } from '../../domain/workflow';
-import type { SubmitPengolahanKjsbInput } from '../../services/dataService';
-import { formatDateTimeId } from '../../utils/formatters';
-import { StatusBadge } from '../StatusBadge';
-import { TermTooltip } from '../TermTooltip';
+} from "../../domain/types";
+import { formatKoordinat, maskNik } from "../../domain/workflow";
+import type { SubmitPengolahanKjsbInput } from "../../services/dataService";
+import { formatDateTimeId } from "../../utils/formatters";
+import { StatusBadge } from "../StatusBadge";
+import { TermTooltip } from "../TermTooltip";
 
 interface ModulKjsbViewProps {
   currentUser: PublicUser;
@@ -36,7 +42,7 @@ interface ModulKjsbViewProps {
   initialSelectedId?: string;
   onSubmitKjsb: (
     permohonanId: string,
-    input: SubmitPengolahanKjsbInput
+    input: SubmitPengolahanKjsbInput,
   ) => Promise<Permohonan>;
   onOpenDetail: (permohonanId: string) => void;
 }
@@ -49,23 +55,23 @@ export function ModulKjsbView({
   onOpenDetail,
 }: ModulKjsbViewProps) {
   const todayStr = getJakartaDateStr();
-  const [filterMode, setFilterMode] = useState<'aktif' | 'semua'>('aktif');
-  const [search, setSearch] = useState('');
+  const [filterMode, setFilterMode] = useState<"aktif" | "semua">("aktif");
+  const [search, setSearch] = useState("");
 
   const sortedTasks = useMemo(
     () => sortTugasByJadwalAsc(permohonanList),
-    [permohonanList]
+    [permohonanList],
   );
 
   const visibleTasks = useMemo(() => {
     const q = search.trim().toLowerCase();
     return sortedTasks.filter((p) => {
-      if (filterMode === 'aktif') {
+      if (filterMode === "aktif") {
         const isActive =
-          p.status === 'SURAT_TUGAS_TERBIT' ||
-          p.status === 'PENGUKURAN_BERHASIL' ||
-          p.status === 'VERIFIKASI_GAGAL' ||
-          (p.status === 'PENGOLAHAN_DATA' && p.perluPerbaikanPemetaan === true);
+          p.status === "SURAT_TUGAS_TERBIT" ||
+          p.status === "PENGUKURAN_BERHASIL" ||
+          p.status === "VERIFIKASI_GAGAL" ||
+          (p.status === "PENGOLAHAN_DATA" && p.perluPerbaikanPemetaan === true);
         if (!isActive) return false;
       }
       if (!q) return true;
@@ -86,16 +92,16 @@ export function ModulKjsbView({
     }
     const firstActive = sortedTasks.find(
       (p) =>
-        p.status === 'SURAT_TUGAS_TERBIT' ||
-        p.status === 'PENGUKURAN_BERHASIL' ||
-        p.status === 'VERIFIKASI_GAGAL' ||
-        (p.status === 'PENGOLAHAN_DATA' && p.perluPerbaikanPemetaan === true)
+        p.status === "SURAT_TUGAS_TERBIT" ||
+        p.status === "PENGUKURAN_BERHASIL" ||
+        p.status === "VERIFIKASI_GAGAL" ||
+        (p.status === "PENGOLAHAN_DATA" && p.perluPerbaikanPemetaan === true),
     );
-    return firstActive?.id ?? sortedTasks[0]?.id ?? '';
+    return firstActive?.id ?? sortedTasks[0]?.id ?? "";
   });
 
   const [mobileDetailOpen, setMobileDetailOpen] = useState<boolean>(() =>
-    Boolean(initialSelectedId)
+    Boolean(initialSelectedId),
   );
 
   useEffect(() => {
@@ -107,13 +113,16 @@ export function ModulKjsbView({
       setMobileDetailOpen(true);
       return;
     }
-    if (sortedTasks.length > 0 && !sortedTasks.some((p) => p.id === selectedId)) {
+    if (
+      sortedTasks.length > 0 &&
+      !sortedTasks.some((p) => p.id === selectedId)
+    ) {
       const firstActive = sortedTasks.find(
         (p) =>
-          p.status === 'SURAT_TUGAS_TERBIT' ||
-          p.status === 'PENGUKURAN_BERHASIL' ||
-          p.status === 'VERIFIKASI_GAGAL' ||
-          (p.status === 'PENGOLAHAN_DATA' && p.perluPerbaikanPemetaan === true)
+          p.status === "SURAT_TUGAS_TERBIT" ||
+          p.status === "PENGUKURAN_BERHASIL" ||
+          p.status === "VERIFIKASI_GAGAL" ||
+          (p.status === "PENGOLAHAN_DATA" && p.perluPerbaikanPemetaan === true),
       );
       setSelectedId(firstActive?.id ?? sortedTasks[0].id);
     }
@@ -121,17 +130,17 @@ export function ModulKjsbView({
 
   const selected = useMemo(
     () => sortedTasks.find((p) => p.id === selectedId) ?? null,
-    [sortedTasks, selectedId]
+    [sortedTasks, selectedId],
   );
 
   const [tanggalPengukuran, setTanggalPengukuran] = useState(todayStr);
   const [gambarKartir, setGambarKartir] = useState<LampiranBerkas | undefined>(
-    undefined
+    undefined,
   );
   const [beritaAcaraKjsb, setBeritaAcaraKjsb] = useState<
     LampiranBerkas | undefined
   >(undefined);
-  const [catatan, setCatatan] = useState('');
+  const [catatan, setCatatan] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -140,23 +149,23 @@ export function ModulKjsbView({
     setTanggalPengukuran(todayStr);
     setGambarKartir(undefined);
     setBeritaAcaraKjsb(undefined);
-    setCatatan('');
+    setCatatan("");
     setErrorMessage(null);
     setSuccessMessage(null);
   }, [selected?.id, todayStr]);
 
   const isPerbaikanPemetaan = Boolean(
     selected &&
-      selected.status === 'PENGOLAHAN_DATA' &&
-      selected.perluPerbaikanPemetaan === true
+    selected.status === "PENGOLAHAN_DATA" &&
+    selected.perluPerbaikanPemetaan === true,
   );
 
   const canUpload = Boolean(
     selected &&
-      (selected.status === 'SURAT_TUGAS_TERBIT' ||
-        selected.status === 'PENGUKURAN_BERHASIL' ||
-        selected.status === 'VERIFIKASI_GAGAL' ||
-        isPerbaikanPemetaan)
+    (selected.status === "SURAT_TUGAS_TERBIT" ||
+      selected.status === "PENGUKURAN_BERHASIL" ||
+      selected.status === "VERIFIKASI_GAGAL" ||
+      isPerbaikanPemetaan),
   );
 
   const terlambatWarning = selected
@@ -169,8 +178,8 @@ export function ModulKjsbView({
   }
 
   function handleFileUpload(
-    target: 'gambarKartir' | 'baLapanganKjsb',
-    e: ChangeEvent<HTMLInputElement>
+    target: "gambarKartir" | "baLapanganKjsb",
+    e: ChangeEvent<HTMLInputElement>,
   ) {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -179,15 +188,15 @@ export function ModulKjsbView({
       jenis: target,
       namaFile: file.name,
       ukuranByte: file.size,
-      tipeMime: file.type || 'application/octet-stream',
+      tipeMime: file.type || "application/octet-stream",
       uploadedAt: new Date().toISOString(),
     };
-    if (target === 'gambarKartir') {
+    if (target === "gambarKartir") {
       setGambarKartir(doc);
     } else {
       setBeritaAcaraKjsb(doc);
     }
-    e.target.value = '';
+    e.target.value = "";
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -198,15 +207,15 @@ export function ModulKjsbView({
     setSuccessMessage(null);
 
     if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggalPengukuran)) {
-      setErrorMessage('Tanggal pelaksanaan pengukuran wajib diisi.');
+      setErrorMessage("Tanggal pelaksanaan pengukuran wajib diisi.");
       return;
     }
     if (!gambarKartir) {
-      setErrorMessage('Unggah Gambar Kartir terlebih dahulu.');
+      setErrorMessage("Unggah Gambar Kartir terlebih dahulu.");
       return;
     }
     if (!beritaAcaraKjsb) {
-      setErrorMessage('Unggah Berita Acara terlebih dahulu.');
+      setErrorMessage("Unggah Berita Acara terlebih dahulu.");
       return;
     }
 
@@ -219,13 +228,13 @@ export function ModulKjsbView({
         catatan,
       });
       setSuccessMessage(
-        'Gambar kartir dan berita acara berhasil diunggah. Berkas kini masuk antrean pemeriksaan Kasi.'
+        "Gambar kartir dan berita acara berhasil diunggah. Berkas kini masuk antrean pemeriksaan Kasi.",
       );
     } catch (err) {
       setErrorMessage(
         err instanceof Error
           ? err.message
-          : 'Gagal mengunggah dokumen pengukuran KJSB.'
+          : "Gagal mengunggah dokumen pengukuran KJSB.",
       );
     } finally {
       setSubmitting(false);
@@ -239,9 +248,13 @@ export function ModulKjsbView({
           Daftar tugas pengukuran mitra <TermTooltip term="KJSB" />
         </h2>
         <p className="text-sm text-slate-600 mt-1">
-          Menampilkan permohonan yang ditugaskan kepada{' '}
-          <span className="font-semibold text-slate-900">{currentUser.nama}</span>
-          . Unggah <TermTooltip term="Gambar kartir" /> dan <TermTooltip term="Berita acara" /> untuk diteruskan ke pemeriksaan Kasi.
+          Menampilkan permohonan yang ditugaskan kepada{" "}
+          <span className="font-semibold text-slate-900">
+            {currentUser.nama}
+          </span>
+          . Unggah <TermTooltip term="Gambar kartir" /> dan{" "}
+          <TermTooltip term="Berita acara" /> untuk diteruskan ke pemeriksaan
+          Kasi.
         </p>
       </section>
 
@@ -250,29 +263,29 @@ export function ModulKjsbView({
         <section
           aria-label="Daftar Tugas KJSB"
           className={`lg:col-span-4 space-y-3 ${
-            mobileDetailOpen ? 'hidden lg:block' : 'block'
+            mobileDetailOpen ? "hidden lg:block" : "block"
           }`}
         >
           <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-3">
             <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
               <button
                 type="button"
-                onClick={() => setFilterMode('aktif')}
+                onClick={() => setFilterMode("aktif")}
                 className={`flex-1 py-2 min-h-[42px] text-sm font-semibold rounded-md cursor-pointer ${
-                  filterMode === 'aktif'
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                  filterMode === "aktif"
+                    ? "bg-white text-slate-900 shadow-sm"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 Perlu diunggah
               </button>
               <button
                 type="button"
-                onClick={() => setFilterMode('semua')}
+                onClick={() => setFilterMode("semua")}
                 className={`flex-1 py-2 min-h-[42px] text-sm font-semibold rounded-md cursor-pointer ${
-                  filterMode === 'semua'
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                  filterMode === "semua"
+                    ? "bg-white text-slate-900 shadow-sm"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 Semua ({sortedTasks.length})
@@ -304,7 +317,7 @@ export function ModulKjsbView({
               {visibleTasks.map((item) => {
                 const isSelected = item.id === selected?.id;
                 const isLateBa =
-                  item.status === 'SURAT_TUGAS_TERBIT' &&
+                  item.status === "SURAT_TUGAS_TERBIT" &&
                   isBeritaAcaraTerlambat(item.jadwal, todayStr);
                 return (
                   <button
@@ -313,8 +326,8 @@ export function ModulKjsbView({
                     onClick={() => handleSelectTask(item.id)}
                     className={`w-full text-left bg-white border rounded-xl p-4 space-y-2 transition-colors cursor-pointer ${
                       isSelected
-                        ? 'border-blue-800 ring-1 ring-blue-800 bg-blue-50/40'
-                        : 'border-slate-200 hover:bg-slate-50'
+                        ? "border-blue-800 ring-1 ring-blue-800 bg-blue-50/40"
+                        : "border-slate-200 hover:bg-slate-50"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -353,7 +366,7 @@ export function ModulKjsbView({
                         <span>Melewati jadwal pengukuran</span>
                       </div>
                     )}
-                    {item.status === 'PENGOLAHAN_DATA' &&
+                    {item.status === "PENGOLAHAN_DATA" &&
                       item.perluPerbaikanPemetaan && (
                         <div className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-sm font-semibold text-amber-900">
                           <AlertTriangle
@@ -374,7 +387,7 @@ export function ModulKjsbView({
         <section
           aria-label="Detail dan Unggah Dokumen KJSB"
           className={`lg:col-span-8 space-y-4 ${
-            mobileDetailOpen ? 'block' : 'hidden lg:block'
+            mobileDetailOpen ? "block" : "hidden lg:block"
           }`}
         >
           <div className="lg:hidden">
@@ -390,7 +403,8 @@ export function ModulKjsbView({
 
           {!selected ? (
             <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-600">
-              Pilih salah satu berkas penugasan untuk mengunggah gambar kartir dan berita acara.
+              Pilih salah satu berkas penugasan untuk mengunggah gambar kartir
+              dan berita acara.
             </div>
           ) : (
             <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
@@ -411,8 +425,9 @@ export function ModulKjsbView({
                       NIK: {maskNik(selected.nik)}
                       {selected.suratTugas?.nomorSuratTugas ? (
                         <>
-                          {' '}
-                          · <TermTooltip term="Surat tugas" />: {selected.suratTugas.nomorSuratTugas}
+                          {" "}
+                          · <TermTooltip term="Surat tugas" />:{" "}
+                          {selected.suratTugas.nomorSuratTugas}
                         </>
                       ) : null}
                     </p>
@@ -455,14 +470,14 @@ export function ModulKjsbView({
                         {selected.kontakWa}
                       </p>
                       <p className="font-mono text-blue-800 font-semibold">
-                        Jadwal: {formatDateTimeId(selected.jadwal)} WIB
+                        Jadwal: {formatDateTimeId(selected.jadwal)} WITA
                       </p>
                     </div>
 
                     <a
                       href={buildMapUrl(
                         selected.koordinat,
-                        selected.shareLocationUrl
+                        selected.shareLocationUrl,
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -522,28 +537,37 @@ export function ModulKjsbView({
                         <div>
                           <dt className="text-slate-600">Waktu unggah</dt>
                           <dd className="font-mono text-slate-800 mt-0.5">
-                            {formatDateTimeId(selected.pengolahanData.disimpanAt)}
+                            {formatDateTimeId(
+                              selected.pengolahanData.disimpanAt,
+                            )}
                           </dd>
                         </div>
                       </dl>
                     ) : (
                       <p className="text-sm text-slate-600">
-                        Status berkas saat ini adalah{' '}
+                        Status berkas saat ini adalah{" "}
                         <span className="font-semibold">
                           {getStatusDisplay(selected.status).label}
-                        </span>{' '}
+                        </span>{" "}
                         dan tidak memerlukan unggahan dokumen saat ini.
                       </p>
                     )}
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                  <form
+                    onSubmit={handleSubmit}
+                    className="space-y-5"
+                    noValidate
+                  >
                     <div>
                       <h4 className="text-base font-bold text-slate-900">
-                        Unggah <TermTooltip term="Gambar kartir" /> &amp; <TermTooltip term="Berita acara" /> (<TermTooltip term="KJSB" />)
+                        Unggah <TermTooltip term="Gambar kartir" /> &amp;{" "}
+                        <TermTooltip term="Berita acara" /> (
+                        <TermTooltip term="KJSB" />)
                       </h4>
                       <p className="text-sm text-slate-600 mt-0.5">
-                        Setelah dokumen dikirim, berkas otomatis masuk ke antrean pemeriksaan Kasi.
+                        Setelah dokumen dikirim, berkas otomatis masuk ke
+                        antrean pemeriksaan Kasi.
                       </p>
                     </div>
 
@@ -557,7 +581,7 @@ export function ModulKjsbView({
                         </p>
                         <p>
                           {selected.catatanPerbaikanPemetaan ||
-                            'Silakan perbaiki gambar kartir dan unggah ulang untuk diperiksa kembali oleh Kasi.'}
+                            "Silakan perbaiki gambar kartir dan unggah ulang untuk diperiksa kembali oleh Kasi."}
                         </p>
                       </div>
                     )}
@@ -624,8 +648,8 @@ export function ModulKjsbView({
 
                     <div className="p-4 rounded-xl border border-slate-200 space-y-2.5">
                       <p className="text-sm font-bold text-slate-900">
-                        1. <TermTooltip term="Gambar kartir" /> / Gambar ukur (Versi KJSB){' '}
-                        <span className="text-red-600">*</span>
+                        1. <TermTooltip term="Gambar kartir" /> / Gambar ukur
+                        (Versi KJSB) <span className="text-red-600">*</span>
                       </p>
                       <label
                         htmlFor="kjsb-gambar-kartir"
@@ -634,27 +658,28 @@ export function ModulKjsbView({
                         <Upload className="w-4 h-4" aria-hidden="true" />
                         <span>
                           {gambarKartir
-                            ? 'Ganti gambar kartir'
-                            : 'Pilih file gambar kartir'}
+                            ? "Ganti gambar kartir"
+                            : "Pilih file gambar kartir"}
                         </span>
                       </label>
                       <input
                         id="kjsb-gambar-kartir"
                         type="file"
                         accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,application/pdf,image/*"
-                        onChange={(e) => handleFileUpload('gambarKartir', e)}
+                        onChange={(e) => handleFileUpload("gambarKartir", e)}
                         className="sr-only"
                       />
                       <p className="text-sm text-slate-600 break-all">
                         {gambarKartir
                           ? `Terlampir: ${gambarKartir.namaFile}`
-                          : 'Format PDF, DWG, DXF, atau gambar.'}
+                          : "Format PDF, DWG, DXF, atau gambar."}
                       </p>
                     </div>
 
                     <div className="p-4 rounded-xl border border-slate-200 space-y-2.5">
                       <p className="text-sm font-bold text-slate-900">
-                        2. <TermTooltip term="Berita acara" /> pengukuran &amp; kualitas data (Versi KJSB){' '}
+                        2. <TermTooltip term="Berita acara" /> pengukuran &amp;
+                        kualitas data (Versi KJSB){" "}
                         <span className="text-red-600">*</span>
                       </p>
                       <label
@@ -664,21 +689,21 @@ export function ModulKjsbView({
                         <Upload className="w-4 h-4" aria-hidden="true" />
                         <span>
                           {beritaAcaraKjsb
-                            ? 'Ganti file berita acara'
-                            : 'Pilih file berita acara'}
+                            ? "Ganti file berita acara"
+                            : "Pilih file berita acara"}
                         </span>
                       </label>
                       <input
                         id="kjsb-berita-acara"
                         type="file"
                         accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/*"
-                        onChange={(e) => handleFileUpload('baLapanganKjsb', e)}
+                        onChange={(e) => handleFileUpload("baLapanganKjsb", e)}
                         className="sr-only"
                       />
                       <p className="text-sm text-slate-600 break-all">
                         {beritaAcaraKjsb
                           ? `Terlampir: ${beritaAcaraKjsb.namaFile}`
-                          : 'Format PDF atau hasil pindai berita acara resmi KJSB.'}
+                          : "Format PDF atau hasil pindai berita acara resmi KJSB."}
                       </p>
                     </div>
 
@@ -707,8 +732,8 @@ export function ModulKjsbView({
                       <Layers className="w-4 h-4" aria-hidden="true" />
                       <span>
                         {submitting
-                          ? 'Mengirim dokumen...'
-                          : 'Kirim dokumen ke pemeriksaan Kasi'}
+                          ? "Mengirim dokumen..."
+                          : "Kirim dokumen ke pemeriksaan Kasi"}
                       </span>
                     </button>
                   </form>
