@@ -1,4 +1,10 @@
-import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -7,17 +13,21 @@ import {
   Sparkles,
   Upload,
   UserCheck,
-} from 'lucide-react';
+} from "lucide-react";
 import {
   generateNomorSuratTugas,
   getJakartaDateStr,
   recommendPetugasForPermohonan,
-} from '../../domain/kasi';
-import type { LampiranBerkas, Permohonan, PublicUser } from '../../domain/types';
-import type { TerbitkanSuratTugasInput } from '../../services/dataService';
-import { formatDateTimeId } from '../../utils/formatters';
-import { StatusBadge } from '../StatusBadge';
-import { TermTooltip } from '../TermTooltip';
+} from "../../domain/kasi";
+import type {
+  LampiranBerkas,
+  Permohonan,
+  PublicUser,
+} from "../../domain/types";
+import type { TerbitkanSuratTugasInput } from "../../services/dataService";
+import { formatDateTimeId } from "../../utils/formatters";
+import { StatusBadge } from "../StatusBadge";
+import { TermTooltip } from "../TermTooltip";
 
 interface PenugasanKasiViewProps {
   permohonanList: Permohonan[];
@@ -25,7 +35,7 @@ interface PenugasanKasiViewProps {
   initialSelectedId?: string;
   onTerbitkanSuratTugas: (
     permohonanId: string,
-    input: TerbitkanSuratTugasInput
+    input: TerbitkanSuratTugasInput,
   ) => Promise<Permohonan>;
   onOpenDetail: (permohonanId: string) => void;
 }
@@ -41,12 +51,12 @@ export function PenugasanKasiView({
     () =>
       permohonanList.filter(
         (p) =>
-          p.status === 'LUNAS' ||
-          p.status === 'PENGUKURAN_GAGAL' ||
-          p.status === 'VERIFIKASI_GAGAL' ||
-          p.status === 'SURAT_TUGAS_TERBIT'
+          p.status === "LUNAS" ||
+          p.status === "PENGUKURAN_GAGAL" ||
+          p.status === "VERIFIKASI_GAGAL" ||
+          p.status === "SURAT_TUGAS_TERBIT",
       ),
-    [permohonanList]
+    [permohonanList],
   );
 
   const [selectedId, setSelectedId] = useState<string>(() => {
@@ -58,11 +68,11 @@ export function PenugasanKasiView({
     }
     const firstLunas = queueItems.find(
       (p) =>
-        p.status === 'LUNAS' ||
-        p.status === 'PENGUKURAN_GAGAL' ||
-        p.status === 'VERIFIKASI_GAGAL'
+        p.status === "LUNAS" ||
+        p.status === "PENGUKURAN_GAGAL" ||
+        p.status === "VERIFIKASI_GAGAL",
     );
-    return firstLunas?.id ?? queueItems[0]?.id ?? '';
+    return firstLunas?.id ?? queueItems[0]?.id ?? "";
   });
 
   useEffect(() => {
@@ -76,23 +86,27 @@ export function PenugasanKasiView({
 
   const selected = useMemo(
     () => permohonanList.find((p) => p.id === selectedId) ?? null,
-    [permohonanList, selectedId]
+    [permohonanList, selectedId],
   );
 
   const recommendation = useMemo(() => {
     if (!selected) return null;
-    return recommendPetugasForPermohonan(selected, petugasOptions, permohonanList);
+    return recommendPetugasForPermohonan(
+      selected,
+      petugasOptions,
+      permohonanList,
+    );
   }, [selected, petugasOptions, permohonanList]);
 
-  const [nomorSuratTugas, setNomorSuratTugas] = useState('');
+  const [nomorSuratTugas, setNomorSuratTugas] = useState("");
   const [tanggalSuratTugas, setTanggalSuratTugas] = useState(() =>
-    getJakartaDateStr()
+    getJakartaDateStr(),
   );
-  const [petugasId, setPetugasId] = useState('');
-  const [alasanGantiPetugas, setAlasanGantiPetugas] = useState('');
+  const [petugasId, setPetugasId] = useState("");
+  const [alasanGantiPetugas, setAlasanGantiPetugas] = useState("");
   const [fileTte, setFileTte] = useState<LampiranBerkas | undefined>(undefined);
   const [sudahTte, setSudahTte] = useState(false);
-  const [catatan, setCatatan] = useState('');
+  const [catatan, setCatatan] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -102,33 +116,33 @@ export function PenugasanKasiView({
     if (!selected) return;
     setNomorSuratTugas(
       selected.suratTugas?.nomorSuratTugas ??
-        generateNomorSuratTugas(permohonanList)
+        generateNomorSuratTugas(permohonanList),
     );
     setTanggalSuratTugas(
-      selected.suratTugas?.tanggalSuratTugas ?? getJakartaDateStr()
+      selected.suratTugas?.tanggalSuratTugas ?? getJakartaDateStr(),
     );
     setPetugasId(
       selected.suratTugas?.petugasId ??
         recommendation?.recommendedUser?.id ??
         selected.petugasId ??
-        ''
+        "",
     );
-    setAlasanGantiPetugas(selected.suratTugas?.alasanGantiPetugas ?? '');
+    setAlasanGantiPetugas(selected.suratTugas?.alasanGantiPetugas ?? "");
     setFileTte(selected.suratTugas?.fileTte);
     setSudahTte(selected.suratTugas?.sudahTte ?? false);
-    setCatatan('');
+    setCatatan("");
     setErrorMessage(null);
   }, [selected?.id, selected?.status, recommendation?.recommendedUser?.id]);
 
   const canIssueSuratTugas =
     selected &&
-    (selected.status === 'LUNAS' ||
-      selected.status === 'PENGUKURAN_GAGAL' ||
-      selected.status === 'VERIFIKASI_GAGAL');
+    (selected.status === "LUNAS" ||
+      selected.status === "PENGUKURAN_GAGAL" ||
+      selected.status === "VERIFIKASI_GAGAL");
 
   const recommendedId = recommendation?.recommendedUser?.id;
   const isReplacedFromRecommendation = Boolean(
-    recommendedId && petugasId && petugasId !== recommendedId
+    recommendedId && petugasId && petugasId !== recommendedId,
   );
 
   function handleTteFileChange(e: ChangeEvent<HTMLInputElement>) {
@@ -136,14 +150,14 @@ export function PenugasanKasiView({
     if (!file) return;
     setFileTte({
       id: `doc-tte-${Date.now()}`,
-      jenis: 'suratTugasTte',
+      jenis: "suratTugasTte",
       namaFile: file.name,
       ukuranByte: file.size,
-      tipeMime: file.type || 'application/pdf',
+      tipeMime: file.type || "application/pdf",
       uploadedAt: new Date().toISOString(),
     });
     setSudahTte(true);
-    e.target.value = '';
+    e.target.value = "";
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -153,22 +167,22 @@ export function PenugasanKasiView({
     setSuccessMessage(null);
 
     if (!nomorSuratTugas.trim()) {
-      setErrorMessage('Nomor Surat Tugas wajib diisi.');
+      setErrorMessage("Nomor Surat Tugas wajib diisi.");
       return;
     }
     if (!petugasId) {
-      setErrorMessage('Pilih petugas ukur yang akan ditugaskan.');
+      setErrorMessage("Pilih petugas ukur yang akan ditugaskan.");
       return;
     }
     if (isReplacedFromRecommendation && alasanGantiPetugas.trim().length < 3) {
       setErrorMessage(
-        'Karena petugas diganti dari saran sistem, alasan penggantian wajib diisi minimal 3 karakter.'
+        "Karena petugas diganti dari saran sistem, alasan penggantian wajib diisi minimal 3 karakter.",
       );
       return;
     }
     if (!sudahTte && !fileTte) {
       setErrorMessage(
-        'Unggah berkas Surat Tugas bertanda tangan elektronik atau centang konfirmasi sudah ditandatangani.'
+        "Unggah berkas Surat Tugas bertanda tangan elektronik atau centang konfirmasi sudah ditandatangani.",
       );
       return;
     }
@@ -188,11 +202,11 @@ export function PenugasanKasiView({
         catatan,
       });
       setSuccessMessage(
-        `Surat Tugas ${updated.suratTugas?.nomorSuratTugas} berhasil diterbitkan untuk ${updated.suratTugas?.petugasNama}. Berkas kini siap diukur di lapangan.`
+        `Surat Tugas ${updated.suratTugas?.nomorSuratTugas} berhasil diterbitkan untuk ${updated.suratTugas?.petugasNama}. Berkas kini siap diukur di lapangan.`,
       );
     } catch (err) {
       setErrorMessage(
-        err instanceof Error ? err.message : 'Gagal menerbitkan Surat Tugas.'
+        err instanceof Error ? err.message : "Gagal menerbitkan Surat Tugas.",
       );
     } finally {
       setSubmitting(false);
@@ -200,13 +214,15 @@ export function PenugasanKasiView({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="antrean space-y-6">
       <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
         <h2 className="text-lg sm:text-xl font-bold text-slate-900">
           Tunjuk Petugas Ukur &amp; <TermTooltip term="Surat tugas" />
         </h2>
         <p className="text-sm text-slate-600 mt-1">
-          Untuk berkas yang sudah lunas, sistem menyarankan petugas yang tersedia pada tanggal ukur dengan beban paling sedikit. Anda dapat mengganti petugas dengan mengisi alasan.
+          Untuk berkas yang sudah lunas, sistem menyarankan petugas yang
+          tersedia pada tanggal ukur dengan beban paling sedikit. Anda dapat
+          mengganti petugas dengan mengisi alasan.
         </p>
       </section>
 
@@ -249,7 +265,9 @@ export function PenugasanKasiView({
                     setSuccessMessage(null);
                   }}
                   className={`w-full text-left p-4 transition-colors cursor-pointer ${
-                    item.id === selected?.id ? 'bg-blue-50/70' : 'hover:bg-slate-50'
+                    item.id === selected?.id
+                      ? "bg-blue-50/70"
+                      : "hover:bg-slate-50"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -262,7 +280,7 @@ export function PenugasanKasiView({
                     {item.namaPemohon}
                   </p>
                   <p className="text-sm text-slate-600 mt-0.5">
-                    {item.jenisPetugas ?? 'ASN'} · Jadwal:{' '}
+                    {item.jenisPetugas ?? "ASN"} · Jadwal:{" "}
                     {formatDateTimeId(item.jadwal)}
                   </p>
                 </button>
@@ -275,7 +293,8 @@ export function PenugasanKasiView({
         <div className="lg:col-span-8">
           {!selected ? (
             <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-600">
-              Pilih berkas dari daftar untuk menunjuk petugas ukur dan menerbitkan Surat Tugas.
+              Pilih berkas dari daftar untuk menunjuk petugas ukur dan
+              menerbitkan Surat Tugas.
             </div>
           ) : (
             <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5">
@@ -294,8 +313,8 @@ export function PenugasanKasiView({
                     Lokasi: {selected.alamatLokasi}
                   </p>
                   <p className="text-sm text-slate-600 font-mono tabular-nums mt-0.5">
-                    Jadwal ukur: {formatDateTimeId(selected.jadwal)} WIB · Jalur:{' '}
-                    {selected.jenisPetugas ?? 'ASN'}
+                    Jadwal ukur: {formatDateTimeId(selected.jadwal)} WIB ·
+                    Jalur: {selected.jenisPetugas ?? "ASN"}
                   </p>
                 </div>
                 <button
@@ -331,11 +350,13 @@ export function PenugasanKasiView({
                       />
                       <div>
                         <p className="font-bold">
-                          Saran petugas dari sistem (beban paling sedikit):{' '}
+                          Saran petugas dari sistem (beban paling sedikit):{" "}
                           {recommendation.recommendedUser.nama}
                         </p>
                         <p className="text-blue-900 mt-0.5">
-                          Dipilih dari petugas yang jadwalnya tidak bentrok dan tugas aktifnya paling sedikit. Anda dapat menggantinya di bawah ini dengan mengisi alasan.
+                          Dipilih dari petugas yang jadwalnya tidak bentrok dan
+                          tugas aktifnya paling sedikit. Anda dapat menggantinya
+                          di bawah ini dengan mengisi alasan.
                         </p>
                       </div>
                     </div>
@@ -345,7 +366,7 @@ export function PenugasanKasiView({
                   <div className="space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-sm font-semibold text-slate-900">
-                        Pilih petugas ukur ({selected.jenisPetugas ?? 'ASN'})
+                        Pilih petugas ukur ({selected.jenisPetugas ?? "ASN"})
                       </span>
                       <span className="text-sm text-slate-600">
                         Diurutkan berdasarkan ketersediaan &amp; beban kerja
@@ -361,10 +382,10 @@ export function PenugasanKasiView({
                             key={cand.user.id}
                             className={`flex items-center justify-between gap-3 p-4 min-h-[52px] rounded-xl border ${
                               !cand.available
-                                ? 'bg-slate-50 border-slate-200 opacity-70 cursor-not-allowed'
+                                ? "bg-slate-50 border-slate-200 opacity-70 cursor-not-allowed"
                                 : isSelected
-                                ? 'bg-blue-50/70 border-blue-800 cursor-pointer'
-                                : 'bg-white border-slate-200 hover:bg-slate-50 cursor-pointer'
+                                  ? "bg-blue-50/70 border-blue-800 cursor-pointer"
+                                  : "bg-white border-slate-200 hover:bg-slate-50 cursor-pointer"
                             }`}
                           >
                             <div className="flex items-center gap-3 min-w-0">
@@ -386,14 +407,18 @@ export function PenugasanKasiView({
                                   )}
                                 </p>
                                 <p className="text-sm text-slate-600 font-mono tabular-nums">
-                                  Beban aktif: {cand.activeWorkload} tugas · {cand.user.email}
+                                  Beban aktif: {cand.activeWorkload} tugas ·{" "}
+                                  {cand.user.email}
                                 </p>
                               </div>
                             </div>
 
                             {cand.available ? (
                               <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 shrink-0">
-                                <UserCheck className="w-4 h-4" aria-hidden="true" />
+                                <UserCheck
+                                  className="w-4 h-4"
+                                  aria-hidden="true"
+                                />
                                 Tersedia
                               </span>
                             ) : (
@@ -413,7 +438,7 @@ export function PenugasanKasiView({
                         htmlFor="alasan-ganti-petugas"
                         className="block text-sm font-semibold text-amber-950"
                       >
-                        Alasan mengganti saran petugas{' '}
+                        Alasan mengganti saran petugas{" "}
                         <span className="text-red-700">*</span>
                       </label>
                       <input
@@ -431,7 +456,8 @@ export function PenugasanKasiView({
                   {/* Data Surat Tugas & TTE */}
                   <div className="border-t border-slate-200 pt-4 space-y-4">
                     <h4 className="text-sm font-bold text-slate-900">
-                      Detail <TermTooltip term="Surat tugas" /> &amp; tanda tangan elektronik (<TermTooltip term="TTE" />)
+                      Detail <TermTooltip term="Surat tugas" /> &amp; tanda
+                      tangan elektronik (<TermTooltip term="TTE" />)
                     </h4>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -440,7 +466,8 @@ export function PenugasanKasiView({
                           htmlFor="st-nomor"
                           className="block text-sm font-medium text-slate-800 mb-1.5"
                         >
-                          Nomor surat tugas <span className="text-red-600">*</span>
+                          Nomor surat tugas{" "}
+                          <span className="text-red-600">*</span>
                         </label>
                         <input
                           id="st-nomor"
@@ -458,7 +485,8 @@ export function PenugasanKasiView({
                           htmlFor="st-tanggal"
                           className="block text-sm font-medium text-slate-800 mb-1.5"
                         >
-                          Tanggal surat tugas <span className="text-red-600">*</span>
+                          Tanggal surat tugas{" "}
+                          <span className="text-red-600">*</span>
                         </label>
                         <input
                           id="st-tanggal"
@@ -473,7 +501,8 @@ export function PenugasanKasiView({
 
                     <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                       <p className="text-sm font-semibold text-slate-800">
-                        Lengkapi salah satu atau keduanya sebelum menerbitkan surat tugas:
+                        Lengkapi salah satu atau keduanya sebelum menerbitkan
+                        surat tugas:
                       </p>
 
                       <div className="flex flex-wrap items-center gap-3">
@@ -484,8 +513,8 @@ export function PenugasanKasiView({
                           <Upload className="w-4 h-4" aria-hidden="true" />
                           <span>
                             {fileTte
-                              ? 'Ganti file surat tugas bertanda tangan'
-                              : 'Unggah surat tugas bertanda tangan'}
+                              ? "Ganti file surat tugas bertanda tangan"
+                              : "Unggah surat tugas bertanda tangan"}
                           </span>
                         </label>
                         <input
@@ -510,7 +539,8 @@ export function PenugasanKasiView({
                           className="h-5 w-5 rounded border-slate-300 text-blue-800 focus:ring-blue-800"
                         />
                         <span className="text-sm font-medium text-slate-900">
-                          Surat tugas sudah ditandatangani secara elektronik (<TermTooltip term="TTE" />)
+                          Surat tugas sudah ditandatangani secara elektronik (
+                          <TermTooltip term="TTE" />)
                         </span>
                       </label>
                     </div>
@@ -542,8 +572,8 @@ export function PenugasanKasiView({
                       <FileCheck2 className="w-4 h-4" aria-hidden="true" />
                       <span>
                         {submitting
-                          ? 'Menerbitkan surat tugas...'
-                          : 'Tunjuk petugas ukur & terbitkan surat tugas'}
+                          ? "Menerbitkan surat tugas..."
+                          : "Tunjuk petugas ukur & terbitkan surat tugas"}
                       </span>
                     </button>
                   </div>
@@ -577,14 +607,16 @@ export function PenugasanKasiView({
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-slate-600">Tanda tangan elektronik</dt>
+                          <dt className="text-slate-600">
+                            Tanda tangan elektronik
+                          </dt>
                           <dd className="font-semibold text-emerald-700 mt-0.5">
                             {selected.suratTugas.sudahTte
-                              ? 'Sudah ditandatangani'
-                              : 'Menunggu tanda tangan'}
+                              ? "Sudah ditandatangani"
+                              : "Menunggu tanda tangan"}
                             {selected.suratTugas.fileTte
                               ? ` · ${selected.suratTugas.fileTte.namaFile}`
-                              : ''}
+                              : ""}
                           </dd>
                         </div>
                         {selected.suratTugas.alasanGantiPetugas && (

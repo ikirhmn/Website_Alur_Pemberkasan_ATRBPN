@@ -778,3 +778,110 @@
     padding: 1.25rem;
   }
 }
+
+/* ===== Layar HP ===== */
+@media screen and (max-width: 640px) {
+  .app main {
+    padding-inline: 0.75rem;
+  }
+  .app > div > header {
+    margin-inline: 0.5rem;
+    border-radius: 1.5rem;
+  }
+  .app main h2 {
+    font-size: 1.35rem;
+  }
+  .app main section:first-child:has(h2),
+  .app main section.px-1,
+  .app .antrean > section:first-child {
+    padding: 1.25rem;
+  }
+  .app main .bg-white.border.rounded-xl {
+    border-radius: 1.25rem;
+  }
+
+  /* form lapangan: isian besar, 16px agar HP tidak zoom otomatis */
+  .app main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .app main select,
+  .app main textarea {
+    font-size: 16px;
+    min-height: 3.25rem;
+    width: 100%;
+  }
+
+  /* tab tahapan */
+  .app main div[aria-label="Tahapan pekerjaan lapangan"] {
+    border-radius: 1.25rem;
+  }
+  .app main div[aria-label="Tahapan pekerjaan lapangan"] > button {
+    border-radius: 1rem;
+    min-height: 3.5rem;
+    font-size: 0.75rem;
+  }
+
+  /* tombol kirim menempel di bawah layar */
+  .app main section[aria-label^="Detail dan"] {
+    overflow: visible;
+  }
+  .app main section[aria-label^="Detail dan"] form button[type="submit"] {
+    position: sticky;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    z-index: 20;
+    width: 100%;
+    justify-content: center;
+    min-height: 3.5rem;
+    border-radius: 999px;
+    box-shadow: 0 10px 28px rgb(6 29 56 / 0.35);
+  }
+}
+
+/* ===== Penugasan, Jadwal, Admin ===== */
+@media screen {
+  .app .antrean aside .divide-y > button[class*="bg-blue-50"] {
+    background: #fff7d6;
+    box-shadow: inset 0 0 0 2px #fccc24;
+  }
+
+  /* jadwal: kolom hari lebar dan bisa digeser */
+  .app main section.grid.xl\:grid-cols-7 {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.75rem;
+  }
+  .app main section.grid.xl\:grid-cols-7 > div {
+    flex: 0 0 min(16rem, 85%);
+    scroll-snap-align: start;
+    border: 0;
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 22px rgb(6 29 56 / 0.08);
+  }
+  .app main section.grid.xl\:grid-cols-7 article {
+    border-radius: 1.25rem;
+  }
+
+  /* admin: judul panel navy, tab pil */
+  .app .admin > div:first-child {
+    background:
+      radial-gradient(at 0% 0%, rgb(12 156 204 / 0.55), transparent 55%),
+      radial-gradient(at 100% 100%, rgb(252 204 36 / 0.25), transparent 45%),
+      #061d38;
+    border-radius: 2rem;
+    padding: 2rem;
+  }
+  .app .admin > div:first-child :is(h2, h2 *, p, p *) {
+    color: #fff;
+  }
+  .app .admin > div:first-child button.bg-blue-800 {
+    background: #fccc24;
+    color: #061d38;
+  }
+  .app .admin [role="tablist"],
+  .app .admin [role="tab"] {
+    border-radius: 999px;
+  }
+  .app .admin [role="tab"][aria-selected="true"] {
+    background: #061d38;
+    color: #fff;
+  }
+}

@@ -97,7 +97,42 @@ export function AlurInteraktif() {
         Klik tiap langkah untuk melihat detailnya.
       </p>
 
-      <div className="relative mt-10">
+      <ol className="sm:hidden mt-8 space-y-2">
+        {TAHAP.map((item, i) => (
+          <li
+            key={item.judul}
+            className={`rounded-3xl overflow-hidden ${i === aktif ? "petak text-white" : "bg-white"}`}
+          >
+            <button
+              type="button"
+              onClick={() => setAktif(i)}
+              aria-expanded={i === aktif}
+              className="w-full min-h-[64px] px-4 flex items-center gap-3 text-left cursor-pointer"
+            >
+              <span
+                className={`w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-lg ${i === aktif ? "bg-lime-300" : "bg-blue-50"}`}
+              >
+                {item.emoji}
+              </span>
+              <span className="flex-1 font-bold">{item.judul}</span>
+              <span className="text-xs opacity-60">0{i + 1}</span>
+            </button>
+            {i === aktif && (
+              <div className="muncul px-4 pb-5 space-y-3">
+                <p className="text-sm text-blue-100/85">{item.isi}</p>
+                <div className="rounded-2xl bg-white/10 p-4">
+                  <p className="text-xs text-blue-200">
+                    Yang perlu kamu lakukan
+                  </p>
+                  <p className="mt-1 text-sm font-bold">{item.kamu}</p>
+                </div>
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <div className="hidden sm:block relative mt-10">
         <div
           className="absolute left-0 right-0 top-7 h-1 rounded-full bg-white"
           aria-hidden="true"
@@ -131,7 +166,7 @@ export function AlurInteraktif() {
 
       <div
         key={aktif}
-        className="muncul mt-10 petak text-white rounded-[2.5rem] p-8 sm:p-12 grid md:grid-cols-[1.5fr_1fr] gap-8"
+        className="muncul mt-10 petak text-white rounded-[2.5rem] p-8 sm:p-12 hidden sm:grid md:grid-cols-[1.5fr_1fr] gap-8"
       >
         <div>
           <p className="text-lime-300 font-extrabold">

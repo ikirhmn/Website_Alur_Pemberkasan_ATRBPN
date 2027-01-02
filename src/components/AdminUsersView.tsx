@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -7,23 +7,23 @@ import {
   Search,
   Trash2,
   X,
-} from 'lucide-react';
-import { ROLE_PLAIN_LABELS } from '../domain/statusDisplay';
+} from "lucide-react";
+import { ROLE_PLAIN_LABELS } from "../domain/statusDisplay";
 import {
   USER_ROLES,
   type MasterDataStore,
   type PublicUser,
   type UserRole,
-} from '../domain/types';
+} from "../domain/types";
 import type {
   CreateMasterDataInput,
   CreateUserInput,
   MasterDataKategori,
   UpdateMasterDataInput,
   UpdateUserInput,
-} from '../services/dataService';
-import { formatDateShortId } from '../utils/formatters';
-import { AdminMasterDataPanel } from './AdminMasterDataPanel';
+} from "../services/dataService";
+import { formatDateShortId } from "../utils/formatters";
+import { AdminMasterDataPanel } from "./AdminMasterDataPanel";
 
 interface AdminUsersViewProps {
   currentUser: PublicUser;
@@ -35,21 +35,21 @@ interface AdminUsersViewProps {
   onDeleteUser: (userId: string) => Promise<void>;
   onCreateMasterItem: (
     kategori: MasterDataKategori,
-    input: CreateMasterDataInput
+    input: CreateMasterDataInput,
   ) => Promise<void>;
   onUpdateMasterItem: (
     kategori: MasterDataKategori,
     itemId: string,
-    input: UpdateMasterDataInput
+    input: UpdateMasterDataInput,
   ) => Promise<void>;
   onDeleteMasterItem: (
     kategori: MasterDataKategori,
-    itemId: string
+    itemId: string,
   ) => Promise<void>;
 }
 
 interface UserFormState {
-  mode: 'create' | 'edit';
+  mode: "create" | "edit";
   userId?: string;
   nama: string;
   email: string;
@@ -70,14 +70,14 @@ export function AdminUsersView({
   onUpdateMasterItem,
   onDeleteMasterItem,
 }: AdminUsersViewProps) {
-  const [activeTab, setActiveTab] = useState<'pengguna' | 'master'>('pengguna');
-  const [search, setSearch] = useState('');
-  const [roleFilter, setRoleFilter] = useState<UserRole | 'SEMUA'>('SEMUA');
+  const [activeTab, setActiveTab] = useState<"pengguna" | "master">("pengguna");
+  const [search, setSearch] = useState("");
+  const [roleFilter, setRoleFilter] = useState<UserRole | "SEMUA">("SEMUA");
   const [formModal, setFormModal] = useState<UserFormState | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<PublicUser | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [bannerMsg, setBannerMsg] = useState<{
-    type: 'success' | 'error';
+    type: "success" | "error";
     text: string;
   } | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -85,11 +85,10 @@ export function AdminUsersView({
   const filteredUsers = useMemo(() => {
     const q = search.trim().toLowerCase();
     return users.filter((u) => {
-      if (roleFilter !== 'SEMUA' && u.role !== roleFilter) return false;
+      if (roleFilter !== "SEMUA" && u.role !== roleFilter) return false;
       if (!q) return true;
       return (
-        u.nama.toLowerCase().includes(q) ||
-        u.email.toLowerCase().includes(q)
+        u.nama.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)
       );
     });
   }, [users, search, roleFilter]);
@@ -97,11 +96,11 @@ export function AdminUsersView({
   function openCreateModal() {
     setFormError(null);
     setFormModal({
-      mode: 'create',
-      nama: '',
-      email: '',
-      password: '',
-      role: 'LOKET',
+      mode: "create",
+      nama: "",
+      email: "",
+      password: "",
+      role: "LOKET",
       aktif: true,
     });
   }
@@ -109,11 +108,11 @@ export function AdminUsersView({
   function openEditModal(target: PublicUser) {
     setFormError(null);
     setFormModal({
-      mode: 'edit',
+      mode: "edit",
       userId: target.id,
       nama: target.nama,
       email: target.email,
-      password: '',
+      password: "",
       role: target.role,
       aktif: target.aktif,
     });
@@ -126,7 +125,7 @@ export function AdminUsersView({
     setFormError(null);
     setSubmitting(true);
     try {
-      if (formModal.mode === 'create') {
+      if (formModal.mode === "create") {
         await onCreateUser({
           nama: formModal.nama,
           email: formModal.email,
@@ -135,7 +134,7 @@ export function AdminUsersView({
           aktif: formModal.aktif,
         });
         setBannerMsg({
-          type: 'success',
+          type: "success",
           text: `Pengguna ${formModal.nama.trim()} berhasil ditambahkan.`,
         });
       } else if (formModal.userId) {
@@ -147,14 +146,14 @@ export function AdminUsersView({
           aktif: formModal.aktif,
         });
         setBannerMsg({
-          type: 'success',
+          type: "success",
           text: `Data pengguna ${formModal.nama.trim()} berhasil diperbarui.`,
         });
       }
       setFormModal(null);
     } catch (err) {
       setFormError(
-        err instanceof Error ? err.message : 'Gagal menyimpan data pengguna.'
+        err instanceof Error ? err.message : "Gagal menyimpan data pengguna.",
       );
     } finally {
       setSubmitting(false);
@@ -166,18 +165,18 @@ export function AdminUsersView({
     try {
       await onUpdateUser(target.id, { aktif: !target.aktif });
       setBannerMsg({
-        type: 'success',
+        type: "success",
         text: `Status pengguna ${target.nama} diubah menjadi ${
-          !target.aktif ? 'Aktif' : 'Nonaktif'
+          !target.aktif ? "Aktif" : "Nonaktif"
         }.`,
       });
     } catch (err) {
       setBannerMsg({
-        type: 'error',
+        type: "error",
         text:
           err instanceof Error
             ? err.message
-            : 'Gagal memperbarui status pengguna.',
+            : "Gagal memperbarui status pengguna.",
       });
     }
   }
@@ -188,15 +187,14 @@ export function AdminUsersView({
     try {
       await onDeleteUser(deleteTarget.id);
       setBannerMsg({
-        type: 'success',
+        type: "success",
         text: `Pengguna ${deleteTarget.nama} telah dihapus.`,
       });
       setDeleteTarget(null);
     } catch (err) {
       setBannerMsg({
-        type: 'error',
-        text:
-          err instanceof Error ? err.message : 'Gagal menghapus pengguna.',
+        type: "error",
+        text: err instanceof Error ? err.message : "Gagal menghapus pengguna.",
       });
       setDeleteTarget(null);
     } finally {
@@ -205,18 +203,19 @@ export function AdminUsersView({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="admin space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-slate-900">
             Administrasi Sistem & Master Data
           </h2>
           <p className="text-sm text-slate-600 mt-0.5">
-            Kelola akun pengguna dashboard serta master data alat ukur dan metode ukur lapangan.
+            Kelola akun pengguna dashboard serta master data alat ukur dan
+            metode ukur lapangan.
           </p>
         </div>
 
-        {activeTab === 'pengguna' && (
+        {activeTab === "pengguna" && (
           <button
             type="button"
             onClick={openCreateModal}
@@ -237,12 +236,12 @@ export function AdminUsersView({
         <button
           type="button"
           role="tab"
-          aria-selected={activeTab === 'pengguna'}
-          onClick={() => setActiveTab('pengguna')}
+          aria-selected={activeTab === "pengguna"}
+          onClick={() => setActiveTab("pengguna")}
           className={`px-4 py-2 min-h-[40px] text-sm font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
-            activeTab === 'pengguna'
-              ? 'bg-white text-slate-900 shadow-sm'
-              : 'text-slate-700 hover:text-slate-900'
+            activeTab === "pengguna"
+              ? "bg-white text-slate-900 shadow-sm"
+              : "text-slate-700 hover:text-slate-900"
           }`}
         >
           Pengguna &amp; Peran ({users.length})
@@ -250,12 +249,12 @@ export function AdminUsersView({
         <button
           type="button"
           role="tab"
-          aria-selected={activeTab === 'master'}
-          onClick={() => setActiveTab('master')}
+          aria-selected={activeTab === "master"}
+          onClick={() => setActiveTab("master")}
           className={`px-4 py-2 min-h-[40px] text-sm font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
-            activeTab === 'master'
-              ? 'bg-white text-slate-900 shadow-sm'
-              : 'text-slate-700 hover:text-slate-900'
+            activeTab === "master"
+              ? "bg-white text-slate-900 shadow-sm"
+              : "text-slate-700 hover:text-slate-900"
           }`}
         >
           Daftar Alat &amp; Metode Ukur (
@@ -263,7 +262,7 @@ export function AdminUsersView({
         </button>
       </div>
 
-      {activeTab === 'master' ? (
+      {activeTab === "master" ? (
         <AdminMasterDataPanel
           masterData={masterData}
           onCreateItem={onCreateMasterItem}
@@ -272,258 +271,271 @@ export function AdminUsersView({
         />
       ) : (
         <>
-
-      {bannerMsg && (
-        <div
-          role={bannerMsg.type === 'error' ? 'alert' : 'status'}
-          className={`p-3.5 rounded-xl border text-sm flex items-center justify-between gap-3 ${
-            bannerMsg.type === 'error'
-              ? 'bg-red-50 border-red-200 text-red-900'
-              : 'bg-blue-50 border-blue-200 text-blue-950'
-          }`}
-        >
-          <div className="flex items-center gap-2">
-            {bannerMsg.type === 'error' ? (
-              <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-            ) : (
-              <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-            )}
-            <span>{bannerMsg.text}</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setBannerMsg(null)}
-            aria-label="Tutup notifikasi"
-            className="text-sm font-medium underline shrink-0"
-          >
-            Tutup
-          </button>
-        </div>
-      )}
-
-      {/* Filter & Pencarian */}
-      <section className="bg-white border border-slate-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-12 gap-3">
-        <div className="sm:col-span-7">
-          <label
-            htmlFor="cari-user"
-            className="block text-sm font-medium text-slate-700 mb-1"
-          >
-            Cari Nama atau Email
-          </label>
-          <div className="relative">
-            <Search
-              className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              id="cari-user"
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Cari nama staf atau alamat email..."
-              className="w-full pl-9 pr-3 py-2 min-h-[44px] text-sm border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-blue-800"
-            />
-          </div>
-        </div>
-
-        <div className="sm:col-span-5">
-          <label
-            htmlFor="filter-role"
-            className="block text-sm font-medium text-slate-700 mb-1"
-          >
-            Filter Peran
-          </label>
-          <select
-            id="filter-role"
-            value={roleFilter}
-            onChange={(e) => setRoleFilter(e.target.value as UserRole | 'SEMUA')}
-            className="w-full px-3 py-2 min-h-[44px] text-sm border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-blue-800"
-          >
-            <option value="SEMUA">Semua Peran</option>
-            {USER_ROLES.map((r) => (
-              <option key={r} value={r}>
-                {ROLE_PLAIN_LABELS[r]}
-              </option>
-            ))}
-          </select>
-        </div>
-      </section>
-
-      {loading ? (
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-3">
-          <div className="h-10 bg-slate-100 rounded" />
-          <div className="h-10 bg-slate-100 rounded" />
-        </div>
-      ) : filteredUsers.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-xl p-8 text-center">
-          <p className="text-sm font-semibold text-slate-800">
-            Tidak ada pengguna yang sesuai dengan pencarian.
-          </p>
-        </div>
-      ) : (
-        <>
-          {/* Tabel Desktop */}
-          <div className="hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-sm font-semibold text-slate-700 whitespace-nowrap">
-                    <th scope="col" className="py-3.5 px-4">
-                      Nama Lengkap
-                    </th>
-                    <th scope="col" className="py-3.5 px-4">
-                      Email
-                    </th>
-                    <th scope="col" className="py-3.5 px-4">
-                      Peran
-                    </th>
-                    <th scope="col" className="py-3.5 px-4">
-                      Status Akun
-                    </th>
-                    <th scope="col" className="py-3.5 px-4">
-                      Terdaftar
-                    </th>
-                    <th scope="col" className="py-3.5 px-4 text-right">
-                      Tindakan
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 text-sm">
-                  {filteredUsers.map((u) => {
-                    const isSelf = u.id === currentUser.id;
-                    return (
-                      <tr key={u.id} className="hover:bg-slate-50">
-                        <td className="py-3.5 px-4 font-semibold text-slate-900">
-                          {u.nama}
-                          {isSelf && (
-                            <span className="ml-2 text-sm font-normal text-slate-600">
-                              (Anda)
-                            </span>
-                          )}
-                        </td>
-                        <td className="py-3.5 px-4 font-mono text-sm text-slate-700 whitespace-nowrap">
-                          {u.email}
-                        </td>
-                        <td className="py-3.5 px-4 text-slate-800">
-                          {ROLE_PLAIN_LABELS[u.role]}
-                        </td>
-                        <td className="py-3.5 px-4 whitespace-nowrap">
-                          <span
-                            className={`text-sm font-semibold ${
-                              u.aktif ? 'text-emerald-700' : 'text-red-700'
-                            }`}
-                          >
-                            {u.aktif ? 'Aktif' : 'Nonaktif'}
-                          </span>
-                        </td>
-                        <td className="py-3.5 px-4 text-sm text-slate-600 tabular-nums whitespace-nowrap">
-                          {formatDateShortId(u.createdAt)}
-                        </td>
-                        <td className="py-3.5 px-4 text-right whitespace-nowrap space-x-2">
-                          <button
-                            type="button"
-                            onClick={() => openEditModal(u)}
-                            aria-label={`Ubah pengguna ${u.nama}`}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg cursor-pointer"
-                          >
-                            <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>Ubah</span>
-                          </button>
-
-                          <button
-                            type="button"
-                            disabled={isSelf}
-                            onClick={() => handleToggleAktif(u)}
-                            aria-label={`${u.aktif ? 'Nonaktifkan' : 'Aktifkan'} pengguna ${u.nama}`}
-                            className="inline-flex items-center px-3 py-1.5 min-h-[44px] text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg cursor-pointer"
-                          >
-                            {u.aktif ? 'Nonaktifkan' : 'Aktifkan'}
-                          </button>
-
-                          <button
-                            type="button"
-                            disabled={isSelf}
-                            onClick={() => setDeleteTarget(u)}
-                            aria-label={`Hapus pengguna ${u.nama}`}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] text-sm font-medium text-red-700 bg-white border border-red-200 hover:bg-red-50 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg cursor-pointer"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>Hapus</span>
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+          {bannerMsg && (
+            <div
+              role={bannerMsg.type === "error" ? "alert" : "status"}
+              className={`p-3.5 rounded-xl border text-sm flex items-center justify-between gap-3 ${
+                bannerMsg.type === "error"
+                  ? "bg-red-50 border-red-200 text-red-900"
+                  : "bg-blue-50 border-blue-200 text-blue-950"
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                {bannerMsg.type === "error" ? (
+                  <AlertCircle
+                    className="w-4 h-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <CheckCircle2
+                    className="w-4 h-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                )}
+                <span>{bannerMsg.text}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setBannerMsg(null)}
+                aria-label="Tutup notifikasi"
+                className="text-sm font-medium underline shrink-0"
+              >
+                Tutup
+              </button>
             </div>
-          </div>
+          )}
 
-          {/* Kartu Mobile */}
-          <div className="md:hidden space-y-3">
-            {filteredUsers.map((u) => {
-              const isSelf = u.id === currentUser.id;
-              return (
-                <article
-                  key={u.id}
-                  className="bg-white border border-slate-200 rounded-xl p-4 space-y-3"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="text-sm font-bold text-slate-900">
-                        {u.nama}
+          {/* Filter & Pencarian */}
+          <section className="bg-white border border-slate-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div className="sm:col-span-7">
+              <label
+                htmlFor="cari-user"
+                className="block text-sm font-medium text-slate-700 mb-1"
+              >
+                Cari Nama atau Email
+              </label>
+              <div className="relative">
+                <Search
+                  className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  id="cari-user"
+                  type="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Cari nama staf atau alamat email..."
+                  className="w-full pl-9 pr-3 py-2 min-h-[44px] text-sm border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-blue-800"
+                />
+              </div>
+            </div>
+
+            <div className="sm:col-span-5">
+              <label
+                htmlFor="filter-role"
+                className="block text-sm font-medium text-slate-700 mb-1"
+              >
+                Filter Peran
+              </label>
+              <select
+                id="filter-role"
+                value={roleFilter}
+                onChange={(e) =>
+                  setRoleFilter(e.target.value as UserRole | "SEMUA")
+                }
+                className="w-full px-3 py-2 min-h-[44px] text-sm border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-blue-800"
+              >
+                <option value="SEMUA">Semua Peran</option>
+                {USER_ROLES.map((r) => (
+                  <option key={r} value={r}>
+                    {ROLE_PLAIN_LABELS[r]}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </section>
+
+          {loading ? (
+            <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-3">
+              <div className="h-10 bg-slate-100 rounded" />
+              <div className="h-10 bg-slate-100 rounded" />
+            </div>
+          ) : filteredUsers.length === 0 ? (
+            <div className="bg-white border border-slate-200 rounded-xl p-8 text-center">
+              <p className="text-sm font-semibold text-slate-800">
+                Tidak ada pengguna yang sesuai dengan pencarian.
+              </p>
+            </div>
+          ) : (
+            <>
+              {/* Tabel Desktop */}
+              <div className="hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-slate-200 bg-slate-50 text-sm font-semibold text-slate-700 whitespace-nowrap">
+                        <th scope="col" className="py-3.5 px-4">
+                          Nama Lengkap
+                        </th>
+                        <th scope="col" className="py-3.5 px-4">
+                          Email
+                        </th>
+                        <th scope="col" className="py-3.5 px-4">
+                          Peran
+                        </th>
+                        <th scope="col" className="py-3.5 px-4">
+                          Status Akun
+                        </th>
+                        <th scope="col" className="py-3.5 px-4">
+                          Terdaftar
+                        </th>
+                        <th scope="col" className="py-3.5 px-4 text-right">
+                          Tindakan
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200 text-sm">
+                      {filteredUsers.map((u) => {
+                        const isSelf = u.id === currentUser.id;
+                        return (
+                          <tr key={u.id} className="hover:bg-slate-50">
+                            <td className="py-3.5 px-4 font-semibold text-slate-900">
+                              {u.nama}
+                              {isSelf && (
+                                <span className="ml-2 text-sm font-normal text-slate-600">
+                                  (Anda)
+                                </span>
+                              )}
+                            </td>
+                            <td className="py-3.5 px-4 font-mono text-sm text-slate-700 whitespace-nowrap">
+                              {u.email}
+                            </td>
+                            <td className="py-3.5 px-4 text-slate-800">
+                              {ROLE_PLAIN_LABELS[u.role]}
+                            </td>
+                            <td className="py-3.5 px-4 whitespace-nowrap">
+                              <span
+                                className={`text-sm font-semibold ${
+                                  u.aktif ? "text-emerald-700" : "text-red-700"
+                                }`}
+                              >
+                                {u.aktif ? "Aktif" : "Nonaktif"}
+                              </span>
+                            </td>
+                            <td className="py-3.5 px-4 text-sm text-slate-600 tabular-nums whitespace-nowrap">
+                              {formatDateShortId(u.createdAt)}
+                            </td>
+                            <td className="py-3.5 px-4 text-right whitespace-nowrap space-x-2">
+                              <button
+                                type="button"
+                                onClick={() => openEditModal(u)}
+                                aria-label={`Ubah pengguna ${u.nama}`}
+                                className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg cursor-pointer"
+                              >
+                                <Pencil
+                                  className="w-3.5 h-3.5"
+                                  aria-hidden="true"
+                                />
+                                <span>Ubah</span>
+                              </button>
+
+                              <button
+                                type="button"
+                                disabled={isSelf}
+                                onClick={() => handleToggleAktif(u)}
+                                aria-label={`${u.aktif ? "Nonaktifkan" : "Aktifkan"} pengguna ${u.nama}`}
+                                className="inline-flex items-center px-3 py-1.5 min-h-[44px] text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg cursor-pointer"
+                              >
+                                {u.aktif ? "Nonaktifkan" : "Aktifkan"}
+                              </button>
+
+                              <button
+                                type="button"
+                                disabled={isSelf}
+                                onClick={() => setDeleteTarget(u)}
+                                aria-label={`Hapus pengguna ${u.nama}`}
+                                className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] text-sm font-medium text-red-700 bg-white border border-red-200 hover:bg-red-50 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg cursor-pointer"
+                              >
+                                <Trash2
+                                  className="w-3.5 h-3.5"
+                                  aria-hidden="true"
+                                />
+                                <span>Hapus</span>
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Kartu Mobile */}
+              <div className="md:hidden space-y-3">
+                {filteredUsers.map((u) => {
+                  const isSelf = u.id === currentUser.id;
+                  return (
+                    <article
+                      key={u.id}
+                      className="bg-white border border-slate-200 rounded-xl p-4 space-y-3"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <p className="text-sm font-bold text-slate-900">
+                            {u.nama}
+                          </p>
+                          <p className="font-mono text-sm text-slate-600 mt-0.5">
+                            {u.email}
+                          </p>
+                        </div>
+                        <span
+                          className={`text-sm font-semibold ${
+                            u.aktif ? "text-emerald-700" : "text-red-700"
+                          }`}
+                        >
+                          {u.aktif ? "Aktif" : "Nonaktif"}
+                        </span>
+                      </div>
+
+                      <p className="text-sm text-slate-700">
+                        {ROLE_PLAIN_LABELS[u.role]}
                       </p>
-                      <p className="font-mono text-sm text-slate-600 mt-0.5">
-                        {u.email}
-                      </p>
-                    </div>
-                    <span
-                      className={`text-sm font-semibold ${
-                        u.aktif ? 'text-emerald-700' : 'text-red-700'
-                      }`}
-                    >
-                      {u.aktif ? 'Aktif' : 'Nonaktif'}
-                    </span>
-                  </div>
 
-                  <p className="text-sm text-slate-700">
-                    {ROLE_PLAIN_LABELS[u.role]}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
-                    <button
-                      type="button"
-                      onClick={() => openEditModal(u)}
-                      aria-label={`Ubah pengguna ${u.nama}`}
-                      className="flex-1 min-h-[44px] text-sm font-medium text-slate-800 bg-slate-50 border border-slate-300 rounded-lg"
-                    >
-                      Ubah
-                    </button>
-                    <button
-                      type="button"
-                      disabled={isSelf}
-                      onClick={() => handleToggleAktif(u)}
-                      aria-label={`${u.aktif ? 'Nonaktifkan' : 'Aktifkan'} pengguna ${u.nama}`}
-                      className="flex-1 min-h-[44px] text-sm font-medium text-slate-800 bg-slate-50 border border-slate-300 rounded-lg disabled:opacity-40"
-                    >
-                      {u.aktif ? 'Nonaktifkan' : 'Aktifkan'}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={isSelf}
-                      onClick={() => setDeleteTarget(u)}
-                      aria-label={`Hapus pengguna ${u.nama}`}
-                      className="min-h-[44px] px-3 text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg disabled:opacity-40"
-                    >
-                      Hapus
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </>
-      )}
+                      <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                        <button
+                          type="button"
+                          onClick={() => openEditModal(u)}
+                          aria-label={`Ubah pengguna ${u.nama}`}
+                          className="flex-1 min-h-[44px] text-sm font-medium text-slate-800 bg-slate-50 border border-slate-300 rounded-lg"
+                        >
+                          Ubah
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isSelf}
+                          onClick={() => handleToggleAktif(u)}
+                          aria-label={`${u.aktif ? "Nonaktifkan" : "Aktifkan"} pengguna ${u.nama}`}
+                          className="flex-1 min-h-[44px] text-sm font-medium text-slate-800 bg-slate-50 border border-slate-300 rounded-lg disabled:opacity-40"
+                        >
+                          {u.aktif ? "Nonaktifkan" : "Aktifkan"}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isSelf}
+                          onClick={() => setDeleteTarget(u)}
+                          aria-label={`Hapus pengguna ${u.nama}`}
+                          className="min-h-[44px] px-3 text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg disabled:opacity-40"
+                        >
+                          Hapus
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </>
       )}
 
@@ -537,10 +549,13 @@ export function AdminUsersView({
         >
           <div className="bg-white border border-slate-200 rounded-lg w-full max-w-md p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <h3 id="user-modal-title" className="text-lg font-bold text-slate-900">
-                {formModal.mode === 'create'
-                  ? 'Tambah Pengguna Baru'
-                  : 'Ubah Data Pengguna'}
+              <h3
+                id="user-modal-title"
+                className="text-lg font-bold text-slate-900"
+              >
+                {formModal.mode === "create"
+                  ? "Tambah Pengguna Baru"
+                  : "Ubah Data Pengguna"}
               </h3>
               <button
                 type="button"
@@ -607,14 +622,14 @@ export function AdminUsersView({
                   htmlFor="user-password"
                   className="block text-sm font-medium text-slate-700 mb-1"
                 >
-                  {formModal.mode === 'create'
-                    ? 'Kata Sandi'
-                    : 'Kata Sandi Baru (Kosongkan jika tidak diubah)'}
+                  {formModal.mode === "create"
+                    ? "Kata Sandi"
+                    : "Kata Sandi Baru (Kosongkan jika tidak diubah)"}
                 </label>
                 <input
                   id="user-password"
                   type="password"
-                  required={formModal.mode === 'create'}
+                  required={formModal.mode === "create"}
                   value={formModal.password}
                   onChange={(e) =>
                     setFormModal({ ...formModal, password: e.target.value })
@@ -681,7 +696,7 @@ export function AdminUsersView({
                   disabled={submitting}
                   className="px-5 py-2 min-h-[44px] text-sm font-semibold text-white bg-blue-800 hover:bg-blue-900 disabled:opacity-60 rounded-lg cursor-pointer"
                 >
-                  {submitting ? 'Menyimpan...' : 'Simpan'}
+                  {submitting ? "Menyimpan..." : "Simpan"}
                 </button>
               </div>
             </form>
@@ -698,14 +713,17 @@ export function AdminUsersView({
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
         >
           <div className="bg-white border border-slate-200 rounded-lg w-full max-w-sm p-6 space-y-4">
-            <h3 id="delete-modal-title" className="text-base font-bold text-slate-900">
+            <h3
+              id="delete-modal-title"
+              className="text-base font-bold text-slate-900"
+            >
               Hapus Pengguna
             </h3>
             <p className="text-sm text-slate-600">
-              Apakah Anda yakin ingin menghapus akun{' '}
+              Apakah Anda yakin ingin menghapus akun{" "}
               <span className="font-semibold text-slate-900">
                 {deleteTarget.nama}
-              </span>{' '}
+              </span>{" "}
               ({deleteTarget.email})?
             </p>
             <div className="flex items-center justify-end gap-3 pt-2">
@@ -722,7 +740,7 @@ export function AdminUsersView({
                 onClick={handleConfirmDelete}
                 className="px-4 py-2 min-h-[44px] text-sm font-semibold text-white bg-red-700 hover:bg-red-800 disabled:opacity-60 rounded-md cursor-pointer"
               >
-                {submitting ? 'Menghapus...' : 'Hapus Akun'}
+                {submitting ? "Menghapus..." : "Hapus Akun"}
               </button>
             </div>
           </div>

@@ -1,18 +1,18 @@
-import { useMemo, useState } from 'react';
-import { RotateCcw, Search } from 'lucide-react';
+import { useMemo, useState } from "react";
+import { RotateCcw, Search } from "lucide-react";
 import {
   filterAuditLogs,
   getLogActionType,
   type AuditLogActionFilter,
-} from '../domain/akhir';
+} from "../domain/akhir";
 import {
   PLAIN_STATUS_GROUPS,
   ROLE_PLAIN_LABELS,
   getStatusDisplay,
-} from '../domain/statusDisplay';
-import type { PublicUser, StatusLog } from '../domain/types';
-import { formatDateTimeId } from '../utils/formatters';
-import { StatusBadge } from './StatusBadge';
+} from "../domain/statusDisplay";
+import type { PublicUser, StatusLog } from "../domain/types";
+import { formatDateTimeId } from "../utils/formatters";
+import { StatusBadge } from "./StatusBadge";
 
 interface AuditLogViewProps {
   logs: StatusLog[];
@@ -27,11 +27,11 @@ export function AuditLogView({
   loading = false,
   onOpenPermohonan,
 }: AuditLogViewProps) {
-  const [search, setSearch] = useState('');
-  const [userIdFilter, setUserIdFilter] = useState<string>('SEMUA');
-  const [tanggalDari, setTanggalDari] = useState('');
-  const [tanggalSampai, setTanggalSampai] = useState('');
-  const [aksiFilter, setAksiFilter] = useState<AuditLogActionFilter>('SEMUA');
+  const [search, setSearch] = useState("");
+  const [userIdFilter, setUserIdFilter] = useState<string>("SEMUA");
+  const [tanggalDari, setTanggalDari] = useState("");
+  const [tanggalSampai, setTanggalSampai] = useState("");
+  const [aksiFilter, setAksiFilter] = useState<AuditLogActionFilter>("SEMUA");
 
   const actorOptions = useMemo(() => {
     const map = new Map<string, { id: string; label: string }>();
@@ -49,7 +49,9 @@ export function AuditLogView({
         });
       }
     }
-    return [...map.values()].sort((a, b) => a.label.localeCompare(b.label, 'id'));
+    return [...map.values()].sort((a, b) =>
+      a.label.localeCompare(b.label, "id"),
+    );
   }, [users, logs]);
 
   const filteredLogs = useMemo(() => {
@@ -61,7 +63,7 @@ export function AuditLogView({
           userId: userIdFilter,
           tanggalDari,
           tanggalSampai,
-          aksi: 'SEMUA',
+          aksi: "SEMUA",
           search,
         });
         return baseMatches.length > 0;
@@ -77,27 +79,28 @@ export function AuditLogView({
   }, [logs, userIdFilter, tanggalDari, tanggalSampai, aksiFilter, search]);
 
   const hasActiveFilter =
-    search.trim() !== '' ||
-    userIdFilter !== 'SEMUA' ||
-    tanggalDari !== '' ||
-    tanggalSampai !== '' ||
-    aksiFilter !== 'SEMUA';
+    search.trim() !== "" ||
+    userIdFilter !== "SEMUA" ||
+    tanggalDari !== "" ||
+    tanggalSampai !== "" ||
+    aksiFilter !== "SEMUA";
 
   function handleResetFilters() {
-    setSearch('');
-    setUserIdFilter('SEMUA');
-    setTanggalDari('');
-    setTanggalSampai('');
-    setAksiFilter('SEMUA');
+    setSearch("");
+    setUserIdFilter("SEMUA");
+    setTanggalDari("");
+    setTanggalSampai("");
+    setAksiFilter("SEMUA");
   }
 
   return (
-    <div className="space-y-5">
+    <div className="admin space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
         <div>
           <h2 className="text-xl font-bold text-slate-900">Log Aktivitas</h2>
           <p className="text-sm text-slate-700 mt-0.5">
-            Catatan lengkap seluruh aktivitas, perubahan status, perbaikan gambar, dan pembatalan otomatis.
+            Catatan lengkap seluruh aktivitas, perubahan status, perbaikan
+            gambar, dan pembatalan otomatis.
           </p>
         </div>
         <p className="font-mono text-sm tabular-nums text-slate-600">
@@ -149,10 +152,10 @@ export function AuditLogView({
               className="w-full px-3 py-2 min-h-[44px] text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-800"
             >
               <option value="SEMUA">Semua Kejadian</option>
-              <option value="PERBAIKAN_PEMETAAN">
-                Perlu perbaikan gambar
+              <option value="PERBAIKAN_PEMETAAN">Perlu perbaikan gambar</option>
+              <option value="AUTO_BATAL">
+                Batal otomatis (lewat batas bayar)
               </option>
-              <option value="AUTO_BATAL">Batal otomatis (lewat batas bayar)</option>
               {PLAIN_STATUS_GROUPS.map((group) => (
                 <option key={group.key} value={group.key}>
                   {group.label}
@@ -267,16 +270,16 @@ export function AuditLogView({
                     <span className="text-sm text-slate-600">
                       {entry.dariStatus
                         ? getStatusDisplay(entry.dariStatus).label
-                        : 'Awal'}{' '}
+                        : "Awal"}{" "}
                       →
                     </span>
                     <StatusBadge status={entry.keStatus} />
-                    {actionInfo.code === 'PERBAIKAN_PEMETAAN' && (
+                    {actionInfo.code === "PERBAIKAN_PEMETAAN" && (
                       <span className="px-2.5 py-0.5 text-sm font-semibold rounded-md border border-amber-300 bg-amber-50 text-amber-900">
                         Perlu perbaikan gambar
                       </span>
                     )}
-                    {actionInfo.code === 'AUTO_BATAL' && (
+                    {actionInfo.code === "AUTO_BATAL" && (
                       <span className="px-2.5 py-0.5 text-sm font-semibold rounded-md border border-red-300 bg-red-50 text-red-900">
                         Batal otomatis
                       </span>

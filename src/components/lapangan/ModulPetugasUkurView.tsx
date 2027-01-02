@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -7,30 +7,30 @@ import {
   MapPin,
   Phone,
   Search,
-} from 'lucide-react';
-import { getJakartaDateStr } from '../../domain/kasi';
+} from "lucide-react";
+import { getJakartaDateStr } from "../../domain/kasi";
 import {
   buildMapUrl,
   isBeritaAcaraTerlambat,
   sortTugasByJadwalAsc,
-} from '../../domain/lapangan';
+} from "../../domain/lapangan";
 import type {
   MasterDataStore,
   Permohonan,
   PublicUser,
-} from '../../domain/types';
-import { formatKoordinat, maskNik } from '../../domain/workflow';
+} from "../../domain/types";
+import { formatKoordinat, maskNik } from "../../domain/workflow";
 import type {
   SimpanPersiapanInput,
   SubmitBeritaAcaraInput,
   SubmitPengolahanAsnInput,
-} from '../../services/dataService';
-import { formatDateTimeId } from '../../utils/formatters';
-import { StatusBadge } from '../StatusBadge';
-import { TermTooltip } from '../TermTooltip';
-import { FormBeritaAcaraLapangan } from './FormBeritaAcaraLapangan';
-import { FormPengolahanDataAsn } from './FormPengolahanDataAsn';
-import { FormPersiapanPengukuran } from './FormPersiapanPengukuran';
+} from "../../services/dataService";
+import { formatDateTimeId } from "../../utils/formatters";
+import { StatusBadge } from "../StatusBadge";
+import { TermTooltip } from "../TermTooltip";
+import { FormBeritaAcaraLapangan } from "./FormBeritaAcaraLapangan";
+import { FormPengolahanDataAsn } from "./FormPengolahanDataAsn";
+import { FormPersiapanPengukuran } from "./FormPersiapanPengukuran";
 
 interface ModulPetugasUkurViewProps {
   currentUser: PublicUser;
@@ -39,20 +39,20 @@ interface ModulPetugasUkurViewProps {
   initialSelectedId?: string;
   onSimpanPersiapan: (
     permohonanId: string,
-    input: SimpanPersiapanInput
+    input: SimpanPersiapanInput,
   ) => Promise<Permohonan>;
   onSubmitBeritaAcara: (
     permohonanId: string,
-    input: SubmitBeritaAcaraInput
+    input: SubmitBeritaAcaraInput,
   ) => Promise<Permohonan>;
   onSubmitPengolahanData: (
     permohonanId: string,
-    input: SubmitPengolahanAsnInput
+    input: SubmitPengolahanAsnInput,
   ) => Promise<Permohonan>;
   onOpenDetail: (permohonanId: string) => void;
 }
 
-type FieldTab = 'persiapan' | 'berita-acara' | 'pengolahan';
+type FieldTab = "persiapan" | "berita-acara" | "pengolahan";
 
 export function ModulPetugasUkurView({
   currentUser,
@@ -65,23 +65,23 @@ export function ModulPetugasUkurView({
   onOpenDetail,
 }: ModulPetugasUkurViewProps) {
   const todayStr = getJakartaDateStr();
-  const [filterMode, setFilterMode] = useState<'aktif' | 'semua'>('aktif');
-  const [search, setSearch] = useState('');
+  const [filterMode, setFilterMode] = useState<"aktif" | "semua">("aktif");
+  const [search, setSearch] = useState("");
 
   const sortedTasks = useMemo(
     () => sortTugasByJadwalAsc(permohonanList),
-    [permohonanList]
+    [permohonanList],
   );
 
   const visibleTasks = useMemo(() => {
     const q = search.trim().toLowerCase();
     return sortedTasks.filter((p) => {
-      if (filterMode === 'aktif') {
+      if (filterMode === "aktif") {
         const isActive =
-          p.status === 'SURAT_TUGAS_TERBIT' ||
-          p.status === 'PENGUKURAN_BERHASIL' ||
-          p.status === 'VERIFIKASI_GAGAL' ||
-          (p.status === 'PENGOLAHAN_DATA' && p.perluPerbaikanPemetaan === true);
+          p.status === "SURAT_TUGAS_TERBIT" ||
+          p.status === "PENGUKURAN_BERHASIL" ||
+          p.status === "VERIFIKASI_GAGAL" ||
+          (p.status === "PENGOLAHAN_DATA" && p.perluPerbaikanPemetaan === true);
         if (!isActive) return false;
       }
       if (!q) return true;
@@ -102,18 +102,18 @@ export function ModulPetugasUkurView({
     }
     const firstActive = sortedTasks.find(
       (p) =>
-        p.status === 'SURAT_TUGAS_TERBIT' ||
-        p.status === 'PENGUKURAN_BERHASIL' ||
-        p.status === 'VERIFIKASI_GAGAL' ||
-        (p.status === 'PENGOLAHAN_DATA' && p.perluPerbaikanPemetaan === true)
+        p.status === "SURAT_TUGAS_TERBIT" ||
+        p.status === "PENGUKURAN_BERHASIL" ||
+        p.status === "VERIFIKASI_GAGAL" ||
+        (p.status === "PENGOLAHAN_DATA" && p.perluPerbaikanPemetaan === true),
     );
-    return firstActive?.id ?? sortedTasks[0]?.id ?? '';
+    return firstActive?.id ?? sortedTasks[0]?.id ?? "";
   });
 
   const [mobileDetailOpen, setMobileDetailOpen] = useState<boolean>(() =>
-    Boolean(initialSelectedId)
+    Boolean(initialSelectedId),
   );
-  const [activeTab, setActiveTab] = useState<FieldTab>('persiapan');
+  const [activeTab, setActiveTab] = useState<FieldTab>("persiapan");
 
   useEffect(() => {
     if (
@@ -124,13 +124,16 @@ export function ModulPetugasUkurView({
       setMobileDetailOpen(true);
       return;
     }
-    if (sortedTasks.length > 0 && !sortedTasks.some((p) => p.id === selectedId)) {
+    if (
+      sortedTasks.length > 0 &&
+      !sortedTasks.some((p) => p.id === selectedId)
+    ) {
       const firstActive = sortedTasks.find(
         (p) =>
-          p.status === 'SURAT_TUGAS_TERBIT' ||
-          p.status === 'PENGUKURAN_BERHASIL' ||
-          p.status === 'VERIFIKASI_GAGAL' ||
-          (p.status === 'PENGOLAHAN_DATA' && p.perluPerbaikanPemetaan === true)
+          p.status === "SURAT_TUGAS_TERBIT" ||
+          p.status === "PENGUKURAN_BERHASIL" ||
+          p.status === "VERIFIKASI_GAGAL" ||
+          (p.status === "PENGOLAHAN_DATA" && p.perluPerbaikanPemetaan === true),
       );
       setSelectedId(firstActive?.id ?? sortedTasks[0].id);
     }
@@ -138,21 +141,21 @@ export function ModulPetugasUkurView({
 
   const selected = useMemo(
     () => sortedTasks.find((p) => p.id === selectedId) ?? null,
-    [sortedTasks, selectedId]
+    [sortedTasks, selectedId],
   );
 
   useEffect(() => {
     if (!selected) return;
     if (
-      selected.status === 'PENGUKURAN_BERHASIL' ||
-      selected.status === 'VERIFIKASI_GAGAL' ||
-      selected.status === 'PENGOLAHAN_DATA'
+      selected.status === "PENGUKURAN_BERHASIL" ||
+      selected.status === "VERIFIKASI_GAGAL" ||
+      selected.status === "PENGOLAHAN_DATA"
     ) {
-      setActiveTab('pengolahan');
+      setActiveTab("pengolahan");
     } else if (selected.persiapanPengukuran) {
-      setActiveTab('berita-acara');
+      setActiveTab("berita-acara");
     } else {
-      setActiveTab('persiapan');
+      setActiveTab("persiapan");
     }
   }, [selected?.id, selected?.status, selected?.perluPerbaikanPemetaan]);
 
@@ -168,8 +171,10 @@ export function ModulPetugasUkurView({
           Daftar tugas pengukuran lapangan
         </h2>
         <p className="text-sm text-slate-600 mt-1">
-          Diurutkan dari jadwal ukur terdekat · Petugas:{' '}
-          <span className="font-semibold text-slate-900">{currentUser.nama}</span>
+          Diurutkan dari jadwal ukur terdekat · Petugas:{" "}
+          <span className="font-semibold text-slate-900">
+            {currentUser.nama}
+          </span>
         </p>
       </section>
 
@@ -178,29 +183,29 @@ export function ModulPetugasUkurView({
         <section
           aria-label="Daftar Tugas Saya"
           className={`lg:col-span-4 space-y-3 ${
-            mobileDetailOpen ? 'hidden lg:block' : 'block'
+            mobileDetailOpen ? "hidden lg:block" : "block"
           }`}
         >
           <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-3">
             <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
               <button
                 type="button"
-                onClick={() => setFilterMode('aktif')}
+                onClick={() => setFilterMode("aktif")}
                 className={`flex-1 py-2 min-h-[42px] text-sm font-semibold rounded-md cursor-pointer ${
-                  filterMode === 'aktif'
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                  filterMode === "aktif"
+                    ? "bg-white text-slate-900 shadow-sm"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 Perlu dikerjakan
               </button>
               <button
                 type="button"
-                onClick={() => setFilterMode('semua')}
+                onClick={() => setFilterMode("semua")}
                 className={`flex-1 py-2 min-h-[42px] text-sm font-semibold rounded-md cursor-pointer ${
-                  filterMode === 'semua'
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                  filterMode === "semua"
+                    ? "bg-white text-slate-900 shadow-sm"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 Semua ({sortedTasks.length})
@@ -232,7 +237,7 @@ export function ModulPetugasUkurView({
               {visibleTasks.map((item) => {
                 const isSelected = item.id === selected?.id;
                 const isLateBa =
-                  item.status === 'SURAT_TUGAS_TERBIT' &&
+                  item.status === "SURAT_TUGAS_TERBIT" &&
                   isBeritaAcaraTerlambat(item.jadwal, todayStr);
                 return (
                   <button
@@ -241,8 +246,8 @@ export function ModulPetugasUkurView({
                     onClick={() => handleSelectTask(item.id)}
                     className={`w-full text-left bg-white border rounded-xl p-4 space-y-2 transition-colors cursor-pointer ${
                       isSelected
-                        ? 'border-blue-800 ring-1 ring-blue-800 bg-blue-50/40'
-                        : 'border-slate-200 hover:bg-slate-50'
+                        ? "border-blue-800 ring-1 ring-blue-800 bg-blue-50/40"
+                        : "border-slate-200 hover:bg-slate-50"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -274,11 +279,14 @@ export function ModulPetugasUkurView({
 
                     {isLateBa && (
                       <div className="inline-flex items-center gap-1.5 rounded-lg border border-red-300 bg-red-50 px-2.5 py-1 text-sm font-semibold text-red-800">
-                        <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <AlertTriangle
+                          className="w-4 h-4 shrink-0"
+                          aria-hidden="true"
+                        />
                         <span>Berita acara melewati hari ukur</span>
                       </div>
                     )}
-                    {item.status === 'PENGOLAHAN_DATA' &&
+                    {item.status === "PENGOLAHAN_DATA" &&
                       item.perluPerbaikanPemetaan && (
                         <div className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-sm font-semibold text-amber-900">
                           <AlertTriangle
@@ -299,7 +307,7 @@ export function ModulPetugasUkurView({
         <section
           aria-label="Detail dan Formulir Lapangan"
           className={`lg:col-span-8 space-y-4 ${
-            mobileDetailOpen ? 'block' : 'hidden lg:block'
+            mobileDetailOpen ? "block" : "hidden lg:block"
           }`}
         >
           <div className="lg:hidden">
@@ -315,7 +323,8 @@ export function ModulPetugasUkurView({
 
           {!selected ? (
             <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-600">
-              Pilih salah satu tugas pengukuran untuk mengisi persiapan, berita acara, atau pengolahan gambar.
+              Pilih salah satu tugas pengukuran untuk mengisi persiapan, berita
+              acara, atau pengolahan gambar.
             </div>
           ) : (
             <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
@@ -336,8 +345,9 @@ export function ModulPetugasUkurView({
                       NIK: {maskNik(selected.nik)}
                       {selected.suratTugas?.nomorSuratTugas ? (
                         <>
-                          {' '}
-                          · <TermTooltip term="Surat tugas" />: {selected.suratTugas.nomorSuratTugas}
+                          {" "}
+                          · <TermTooltip term="Surat tugas" />:{" "}
+                          {selected.suratTugas.nomorSuratTugas}
                         </>
                       ) : null}
                     </p>
@@ -355,7 +365,10 @@ export function ModulPetugasUkurView({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm bg-slate-50 border border-slate-200 rounded-xl p-4">
                   <div className="space-y-1">
                     <p className="font-semibold text-slate-700 flex items-center gap-1.5">
-                      <MapPin className="w-4 h-4 text-blue-800" aria-hidden="true" />
+                      <MapPin
+                        className="w-4 h-4 text-blue-800"
+                        aria-hidden="true"
+                      />
                       <span>Lokasi bidang &amp; koordinat</span>
                     </p>
                     <p className="text-slate-900">{selected.alamatLokasi}</p>
@@ -367,7 +380,10 @@ export function ModulPetugasUkurView({
                   <div className="space-y-2 sm:text-right flex flex-col sm:items-end justify-between">
                     <div className="space-y-1">
                       <p className="font-semibold text-slate-700 flex items-center sm:justify-end gap-1.5">
-                        <Phone className="w-4 h-4 text-slate-500" aria-hidden="true" />
+                        <Phone
+                          className="w-4 h-4 text-slate-500"
+                          aria-hidden="true"
+                        />
                         <span>Kontak pemohon</span>
                       </p>
                       <p className="font-mono text-slate-900 tabular-nums">
@@ -381,7 +397,7 @@ export function ModulPetugasUkurView({
                     <a
                       href={buildMapUrl(
                         selected.koordinat,
-                        selected.shareLocationUrl
+                        selected.shareLocationUrl,
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -399,69 +415,72 @@ export function ModulPetugasUkurView({
                   aria-label="Tahapan pekerjaan lapangan"
                   className="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl"
                 >
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={activeTab === 'persiapan'}
-                    onClick={() => setActiveTab('persiapan')}
-                    className={`px-2 py-2.5 min-h-[44px] text-sm font-semibold rounded-lg cursor-pointer transition-colors ${
-                      activeTab === 'persiapan'
-                        ? 'bg-white text-slate-900 shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    1. Persiapan
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={activeTab === 'berita-acara'}
-                    onClick={() => setActiveTab('berita-acara')}
-                    className={`px-2 py-2.5 min-h-[44px] text-sm font-semibold rounded-lg cursor-pointer transition-colors ${
-                      activeTab === 'berita-acara'
-                        ? 'bg-white text-slate-900 shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    2. Berita acara
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={activeTab === 'pengolahan'}
-                    onClick={() => setActiveTab('pengolahan')}
-                    className={`px-2 py-2.5 min-h-[44px] text-sm font-semibold rounded-lg cursor-pointer transition-colors ${
-                      activeTab === 'pengolahan'
-                        ? 'bg-white text-slate-900 shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    3. Pengolahan
-                  </button>
+                  {(
+                    [
+                      ["persiapan", "1. Persiapan", true],
+                      [
+                        "berita-acara",
+                        "2. Berita acara",
+                        Boolean(
+                          selected.persiapanPengukuran ||
+                          selected.beritaAcaraLapangan,
+                        ),
+                      ],
+                      [
+                        "pengolahan",
+                        "3. Pengolahan",
+                        selected.beritaAcaraLapangan?.hasil === "BERHASIL" ||
+                          [
+                            "PENGUKURAN_BERHASIL",
+                            "VERIFIKASI_GAGAL",
+                            "PENGOLAHAN_DATA",
+                          ].includes(selected.status),
+                      ],
+                    ] as const
+                  ).map(([kunci, label, terbuka]) => (
+                    <button
+                      key={kunci}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTab === kunci}
+                      disabled={!terbuka}
+                      onClick={() => setActiveTab(kunci)}
+                      className={`px-2 py-2.5 min-h-[44px] text-sm font-semibold rounded-lg transition-colors ${
+                        activeTab === kunci
+                          ? "bg-white text-slate-900 shadow-sm"
+                          : "text-slate-600"
+                      } ${terbuka ? "cursor-pointer" : "opacity-40 cursor-not-allowed"}`}
+                    >
+                      {terbuka ? label : `🔒 ${label}`}
+                    </button>
+                  ))}
                 </div>
+                <p className="mt-2 text-xs text-slate-500">
+                  Tahap berikutnya terbuka setelah tahap sebelumnya disimpan.
+                </p>
               </div>
 
               <div className="p-4 sm:p-6">
-                {activeTab === 'persiapan' && (
+                {activeTab === "persiapan" && (
                   <FormPersiapanPengukuran
                     permohonan={selected}
                     masterData={masterData}
                     onSimpan={onSimpanPersiapan}
-                    onProceedToBa={() => setActiveTab('berita-acara')}
+                    onProceedToBa={() => setActiveTab("berita-acara")}
                   />
                 )}
 
-                {activeTab === 'berita-acara' && (
+                {activeTab === "berita-acara" && (
                   <FormBeritaAcaraLapangan
                     permohonan={selected}
                     currentUser={currentUser}
                     masterData={masterData}
                     onSubmitBa={onSubmitBeritaAcara}
-                    onProceedToPengolahan={() => setActiveTab('pengolahan')}
+                    onProceedToPengolahan={() => setActiveTab("pengolahan")}
                   />
                 )}
 
-                {activeTab === 'pengolahan' && (
+                {activeTab === "pengolahan" && (
                   <FormPengolahanDataAsn
                     permohonan={selected}
                     onSubmitPengolahan={onSubmitPengolahanData}
