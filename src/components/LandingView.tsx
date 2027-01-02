@@ -249,7 +249,7 @@ export function LandingView({ onLogin, onCekStatus }: LandingViewProps) {
             Email
           </a>
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Kantor+Pertanahan+Kabupaten+Lombok+Timur"
+            href="https://www.google.com/maps/place/Kantor+BPN+Kabupaten+Lombok+Timur/@-8.6488736,116.5297971,18z/data=!4m10!1m2!2m1!1sKantor+Pertanahan+Kabupaten+Lombok+Timur!3m6!1s0x2dcc4eb961d07069:0x8cf41ffb37199399!8m2!3d-8.6488941!4d116.5320897!15sCihLYW50b3IgUGVydGFuYWhhbiBLYWJ1cGF0ZW4gTG9tYm9rIFRpbXVyIgOIAQGSARFnb3Zlcm5tZW50X29mZmljZeABAA!16s%2Fg%2F11dfj1_5dk?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 min-h-[50px] rounded-full border border-white/25"
