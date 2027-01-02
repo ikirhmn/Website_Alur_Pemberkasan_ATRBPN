@@ -156,7 +156,10 @@ export function TugasSayaView({
               Halo,{" "}
               {
                 user.nama
-                  .replace(/^(Ir\.|Drs\.|Dra\.|H\.|Hj\.)\s*/i, "")
+                  .replace(
+                    /^(Ir\.|Drs\.|Dra\.|H\.|Hj\.|Muhammad|Muhamad)\s*/i,
+                    "",
+                  )
                   .split(/[ ,]/)[0]
               }{" "}
               👋

@@ -101,7 +101,7 @@ export const SEED_USERS: User[] = [
   },
   {
     id: "usr-kasi-1",
-    nama: "Ir. Hendra Wijaya, M.T.",
+    nama: "Martein Adigana, S.T., M.P.W.K",
     email: "kasi@bpn.go.id",
     password: "demo123",
     role: "KASI",
@@ -111,8 +111,8 @@ export const SEED_USERS: User[] = [
   },
   {
     id: "usr-petugas-1",
-    nama: "Budi Santoso, S.T.",
-    email: "petugas@bpn.go.id",
+    nama: "Setyawan, S.Tr.",
+    email: "setyawan.ukur@bpn.go.id",
     password: "demo123",
     role: "PETUGAS_UKUR",
     aktif: true,
@@ -121,8 +121,8 @@ export const SEED_USERS: User[] = [
   },
   {
     id: "usr-petugas-2",
-    nama: "Dedi Kurniawan, S.T.",
-    email: "dedi.ukur@bpn.go.id",
+    nama: "Muhammad Haris Prasetya, S.H.",
+    email: "haris.ukur@bpn.go.id",
     password: "demo123",
     role: "PETUGAS_UKUR",
     aktif: true,
@@ -131,8 +131,8 @@ export const SEED_USERS: User[] = [
   },
   {
     id: "usr-petugas-3",
-    nama: "Wahyu Pratama, A.Ptnh.",
-    email: "wahyu.ukur@bpn.go.id",
+    nama: "Muhamad Jailani",
+    email: "jailani.ukur@bpn.go.id",
     password: "demo123",
     role: "PETUGAS_UKUR",
     aktif: true,
