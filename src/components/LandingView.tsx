@@ -85,13 +85,27 @@ export function LandingView({ onLogin, onCekStatus }: LandingViewProps) {
             </button>
           ))}
         </nav>
-        <button
-          type="button"
-          onClick={onLogin}
-          className="inline-flex items-center gap-2 px-5 min-h-[42px] rounded-full bg-blue-950 text-lime-300 text-sm font-bold hover:scale-105 transition-transform cursor-pointer"
-        >
-          Login <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onCekStatus}
+            className="inline-flex items-center gap-2 px-3 sm:px-4 min-h-[42px] rounded-full border border-blue-950/15 bg-white text-sm font-bold whitespace-nowrap hover:bg-lime-300 transition-colors cursor-pointer"
+          >
+            <Search className="hidden sm:block w-4 h-4" aria-hidden="true" />
+            Cek berkas
+          </button>
+          <button
+            type="button"
+            onClick={onLogin}
+            className="inline-flex items-center gap-2 px-4 sm:px-5 min-h-[42px] rounded-full bg-blue-950 text-lime-300 text-sm font-bold hover:scale-105 transition-transform cursor-pointer"
+          >
+            Login{" "}
+            <ArrowRight
+              className="hidden sm:block w-4 h-4"
+              aria-hidden="true"
+            />
+          </button>
+        </div>
       </header>
 
       <section className="muncul max-w-6xl mx-auto px-5 pt-36 pb-16 grid lg:grid-cols-[1.4fr_1fr] gap-12 items-center">

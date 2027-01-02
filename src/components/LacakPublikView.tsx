@@ -153,7 +153,17 @@ export function LacakPublikView({
               <Monitor className="w-4 h-4 text-blue-800" aria-hidden="true" />
               <span>TV Live</span>
             </button>
-
+            {!isAuthenticated && (
+              <button
+                type="button"
+                onClick={() => {
+                  window.location.hash = "/";
+                }}
+                className="inline-flex items-center px-3.5 min-h-[44px] rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-800 cursor-pointer"
+              >
+                Beranda
+              </button>
+            )}
             <button
               type="button"
               onClick={onBack}
@@ -248,22 +258,6 @@ export function LacakPublikView({
               <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{errorMsg}</span>
             </p>
-          )}
-
-          {samples.length > 0 && (
-            <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-slate-600">Coba contoh nomor:</span>
-              {samples.map((nomor) => (
-                <button
-                  key={nomor}
-                  type="button"
-                  onClick={() => handleSelectSample(nomor)}
-                  className="px-3 py-1.5 min-h-[38px] rounded-lg bg-slate-100 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 font-mono text-xs sm:text-sm font-semibold text-slate-800 hover:text-blue-900 tabular-nums transition-colors cursor-pointer"
-                >
-                  {nomor}
-                </button>
-              ))}
-            </div>
           )}
         </section>
 
