@@ -119,7 +119,7 @@ export function LandingView({ onLogin, onCekStatus }: LandingViewProps) {
             className="absolute -inset-6 bg-lime-300/60 blur-3xl rounded-full"
             aria-hidden="true"
           />
-          <div className="relative petak rounded-[2.5rem] p-7 text-white rotate-2 hover:rotate-0 transition-transform duration-500 shadow-2xl">
+          <div className="relative petak rounded-3xl p-7 text-white rotate-2 hover:rotate-0 transition-transform duration-500 shadow-2xl">
             <p className="text-xs text-blue-200">Contoh tampilan status</p>
             <p className="mt-1 text-2xl font-extrabold tracking-tight">
               Berkas kamu 📍
@@ -163,7 +163,7 @@ export function LandingView({ onLogin, onCekStatus }: LandingViewProps) {
           id="tentang"
           className="scroll-mt-28 grid md:grid-cols-5 gap-4"
         >
-          <article className="md:col-span-3 petak text-white rounded-[2rem] p-9">
+          <article className="md:col-span-3 petak text-white rounded-2xl p-9">
             <h2 className="text-3xl font-extrabold tracking-tight">
               Siapa kami?
             </h2>
@@ -172,7 +172,7 @@ export function LandingView({ onLogin, onCekStatus }: LandingViewProps) {
               tangan ATR/BPN di kabupaten, berkantor di Selong.
             </p>
           </article>
-          <article className="md:col-span-2 bg-lime-300 rounded-[2rem] p-9">
+          <article className="md:col-span-2 bg-lime-300 rounded-2xl p-9">
             <h2 className="text-3xl font-extrabold tracking-tight">
               ATR/BPN itu apa?
             </h2>
@@ -191,7 +191,7 @@ export function LandingView({ onLogin, onCekStatus }: LandingViewProps) {
             {LAYANAN.map(({ Icon, judul, isi }) => (
               <article
                 key={judul}
-                className="group bg-white rounded-[2rem] p-8 hover:bg-blue-950 hover:text-white transition-colors duration-300"
+                className="group bg-white rounded-2xl p-8 hover:bg-blue-950 hover:text-white transition-colors duration-300"
               >
                 <span className="w-14 h-14 rounded-2xl bg-lime-300 text-blue-950 flex items-center justify-center group-hover:rotate-12 transition-transform">
                   <Icon className="w-7 h-7" aria-hidden="true" />
@@ -210,7 +210,7 @@ export function LandingView({ onLogin, onCekStatus }: LandingViewProps) {
 
       <footer
         id="kontak"
-        className="petak text-white mx-4 mb-4 rounded-[2.5rem] px-6 py-16 text-center"
+        className="petak text-white mx-4 mb-4 rounded-3xl px-6 py-16 text-center"
       >
         <h2 className="text-4xl sm:text-6xl font-extrabold tracking-tighter">
           Ada yang mau

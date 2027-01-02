@@ -166,7 +166,7 @@ export function AlurInteraktif() {
 
       <div
         key={aktif}
-        className="muncul mt-10 petak text-white rounded-[2.5rem] p-8 sm:p-12 hidden sm:grid md:grid-cols-[1.5fr_1fr] gap-8"
+        className="muncul mt-10 petak text-white rounded-3xl p-8 sm:p-12 hidden sm:grid md:grid-cols-[1.5fr_1fr] gap-8"
       >
         <div>
           <p className="text-lime-300 font-extrabold">

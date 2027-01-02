@@ -82,7 +82,7 @@ export function LoginView({
           </p>
         </div>
 
-        <div className="w-full max-w-md mx-auto rounded-[2.5rem] bg-white/[0.06] border border-white/10 backdrop-blur-xl p-8 sm:p-10 shadow-2xl">
+        <div className="w-full max-w-md mx-auto rounded-3xl bg-white/[0.06] border border-white/10 backdrop-blur-xl p-8 sm:p-10 shadow-2xl">
           <h2 className="text-3xl font-extrabold tracking-tight">
             Halo, selamat datang 👋
           </h2>

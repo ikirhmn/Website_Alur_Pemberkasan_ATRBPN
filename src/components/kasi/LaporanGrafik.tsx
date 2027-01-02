@@ -18,7 +18,7 @@ const WARNA = [
   "#98a1b0",
   "#dc2626",
 ];
-const KARTU = "bg-white rounded-[2rem] p-6 shadow-lg shadow-blue-900/5";
+const KARTU = "bg-white rounded-2xl p-6 shadow-lg shadow-blue-900/5";
 
 const TAHAP = [
   "Terima berkas",
@@ -201,7 +201,7 @@ export function LaporanGrafik({
         ].map((k) => (
           <div
             key={k.label}
-            className={`rounded-[2rem] p-6 shadow-lg shadow-blue-900/5 ${k.gaya}`}
+            className={`rounded-2xl p-6 shadow-lg shadow-blue-900/5 ${k.gaya}`}
           >
             <p className="text-sm font-semibold opacity-75">{k.label}</p>
             <p className="mt-2 text-5xl font-extrabold tracking-tighter tabular-nums">

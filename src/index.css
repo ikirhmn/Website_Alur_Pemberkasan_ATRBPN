@@ -6,7 +6,8 @@
   --font-mono: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
+  --radius-2xl: 0.875rem;
+  --radius-3xl: 1rem;
   --color-blue-50: #eef5fc;
   --color-blue-100: #d9e8f7;
   --color-blue-200: #b6d3ef;
@@ -198,7 +199,7 @@
 .tv-live main > section:last-child > div:last-child > div {
   background: rgb(255 255 255 / 0.05);
   border-color: rgb(255 255 255 / 0.1);
-  border-radius: 1.25rem;
+  border-radius: 0.75rem;
 }
 .tv-live section[aria-label] > div {
   padding: 1rem 1.25rem;
@@ -259,7 +260,7 @@
 }
 .lacak main section {
   border-color: rgb(6 29 56 / 0.06);
-  border-radius: 1.5rem;
+  border-radius: 0.875rem;
   box-shadow: 0 12px 32px rgb(6 29 56 / 0.06);
 }
 
@@ -269,7 +270,7 @@
     radial-gradient(at 15% 0%, rgb(12 156 204 / 0.6), transparent 55%),
     radial-gradient(at 90% 100%, rgb(132 204 60 / 0.3), transparent 50%),
     #061d38;
-  border-radius: 2rem;
+  border-radius: 1rem;
   padding: 3rem 1.5rem;
   text-align: center;
 }
@@ -285,7 +286,7 @@
 .lacak main > section:first-child form {
   background: #fff;
   padding: 0.5rem;
-  border-radius: 1.25rem;
+  border-radius: 0.75rem;
   max-width: 40rem;
   margin-inline: auto;
 }
@@ -346,7 +347,7 @@
   /* kartu, tombol, isian, tabel */
   .app main .bg-white.border.rounded-xl {
     border-color: rgb(6 29 56 / 0.07);
-    border-radius: 1.25rem;
+    border-radius: 0.75rem;
     box-shadow: 0 8px 24px rgb(6 29 56 / 0.05);
   }
   .app main button.rounded-lg,
@@ -369,7 +370,7 @@
 
   /* kartu angka Tugas saya */
   .app section[aria-label="Ringkasan tugas saya"] button {
-    border-radius: 1.25rem;
+    border-radius: 0.75rem;
     padding: 1.25rem;
     transition:
       transform 0.15s,
@@ -395,7 +396,7 @@
 @media screen {
   .app main .bg-white.border.rounded-xl {
     border-color: transparent;
-    border-radius: 1.5rem;
+    border-radius: 0.875rem;
     box-shadow:
       0 1px 2px rgb(6 29 56 / 0.06),
       0 12px 32px rgb(6 29 56 / 0.07);
@@ -485,7 +486,7 @@
       radial-gradient(at 0% 0%, rgb(12 156 204 / 0.55), transparent 55%),
       radial-gradient(at 100% 100%, rgb(252 204 36 / 0.25), transparent 45%),
       #061d38;
-    border-radius: 2rem;
+    border-radius: 1rem;
     padding: 2.25rem;
   }
   .app main section.px-1 :is(h2, p, p span) {
@@ -500,7 +501,7 @@
     line-height: 1.15;
   }
   .app main .bg-white.border.rounded-xl {
-    border-radius: 2rem;
+    border-radius: 1rem;
   }
   .app main button:is(.bg-blue-700, .bg-blue-800) {
     border-radius: 999px;
@@ -512,12 +513,12 @@
     border-radius: 999px;
   }
   .app main textarea {
-    border-radius: 1.25rem;
+    border-radius: 0.75rem;
   }
 
   /* aksen emas */
   .app section[aria-label="Ringkasan tugas saya"] button {
-    border-radius: 2rem;
+    border-radius: 1rem;
   }
   .app section[aria-label="Ringkasan tugas saya"] button:has(.text-blue-700) {
     background: linear-gradient(140deg, #11497f, #061d38);
@@ -583,7 +584,7 @@
   .app main section.grid.divide-y > div {
     background: #fff;
     border: 0;
-    border-radius: 2rem;
+    border-radius: 1rem;
     padding: 1.5rem;
     box-shadow: 0 10px 28px rgb(6 29 56 / 0.07);
   }
@@ -636,7 +637,7 @@
   /* kartu tugas */
   .app main section[aria-label^="Daftar Tugas"] button.w-full.border {
     border-color: transparent;
-    border-radius: 1.5rem;
+    border-radius: 0.875rem;
     padding: 1.25rem;
     box-shadow: 0 8px 22px rgb(6 29 56 / 0.08);
     transition:
@@ -657,7 +658,7 @@
   .app main section[aria-label^="Detail dan"] .grid.bg-slate-50 {
     background: #eef5fc;
     border: 0;
-    border-radius: 1.5rem;
+    border-radius: 0.875rem;
     padding: 1.25rem;
   }
   .app main section[aria-label^="Detail dan"] h3 {
@@ -682,7 +683,7 @@
       radial-gradient(at 100% 100%, rgb(252 204 36 / 0.25), transparent 45%),
       #061d38;
     border: 0;
-    border-radius: 1.75rem;
+    border-radius: 1rem;
     padding: 1.75rem;
   }
   .app
@@ -709,7 +710,7 @@
   /* data jadi kotak-kotak rapi */
   .detail .d-data > div {
     background: #f4f7fb;
-    border-radius: 1.25rem;
+    border-radius: 0.75rem;
     padding: 1rem 1.25rem;
   }
 }
@@ -723,7 +724,7 @@
       radial-gradient(at 100% 100%, rgb(252 204 36 / 0.25), transparent 45%),
       #061d38;
     border: 0;
-    border-radius: 2rem;
+    border-radius: 1rem;
     padding: 2.25rem;
   }
   .app .antrean > section:first-child :is(h2, h2 *, h2 + p, h2 + p *) {
@@ -734,14 +735,14 @@
   .app .antrean > div.bg-blue-50 {
     background: #fff7d6;
     border: 0;
-    border-radius: 1.5rem;
+    border-radius: 0.875rem;
     color: #061d38;
   }
 
   /* antrean berkas jadi kartu */
   .app .antrean aside {
     border: 0;
-    border-radius: 2rem;
+    border-radius: 1rem;
     box-shadow: 0 10px 28px rgb(6 29 56 / 0.07);
   }
   .app .antrean aside .divide-y {
@@ -749,7 +750,7 @@
   }
   .app .antrean aside .divide-y > button {
     border: 0;
-    border-radius: 1.25rem;
+    border-radius: 0.75rem;
     margin-bottom: 0.25rem;
   }
   .app .antrean aside .divide-y > button.bg-blue-50 {
@@ -774,7 +775,7 @@
   }
   .app .antrean .bg-emerald-50 {
     border: 0;
-    border-radius: 1.5rem;
+    border-radius: 0.875rem;
     padding: 1.25rem;
   }
 }
@@ -786,7 +787,7 @@
   }
   .app > div > header {
     margin-inline: 0.5rem;
-    border-radius: 1.5rem;
+    border-radius: 0.875rem;
   }
   .app main h2 {
     font-size: 1.35rem;
@@ -797,7 +798,7 @@
     padding: 1.25rem;
   }
   .app main .bg-white.border.rounded-xl {
-    border-radius: 1.25rem;
+    border-radius: 0.75rem;
   }
 
   /* form lapangan: isian besar, 16px agar HP tidak zoom otomatis */
@@ -811,7 +812,7 @@
 
   /* tab tahapan */
   .app main div[aria-label="Tahapan pekerjaan lapangan"] {
-    border-radius: 1.25rem;
+    border-radius: 0.75rem;
   }
   .app main div[aria-label="Tahapan pekerjaan lapangan"] > button {
     border-radius: 1rem;
@@ -853,11 +854,11 @@
     flex: 0 0 min(16rem, 85%);
     scroll-snap-align: start;
     border: 0;
-    border-radius: 1.5rem;
+    border-radius: 0.875rem;
     box-shadow: 0 8px 22px rgb(6 29 56 / 0.08);
   }
   .app main section.grid.xl\:grid-cols-7 article {
-    border-radius: 1.25rem;
+    border-radius: 0.75rem;
   }
 
   /* admin: judul panel navy, tab pil */
@@ -866,7 +867,7 @@
       radial-gradient(at 0% 0%, rgb(12 156 204 / 0.55), transparent 55%),
       radial-gradient(at 100% 100%, rgb(252 204 36 / 0.25), transparent 45%),
       #061d38;
-    border-radius: 2rem;
+    border-radius: 1rem;
     padding: 2rem;
   }
   .app .admin > div:first-child :is(h2, h2 *, p, p *) {
