@@ -156,17 +156,6 @@ export function LoginView({
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </form>
-
-          {onOpenTvLive && (
-            <button
-              type="button"
-              onClick={onOpenTvLive}
-              className="mt-5 w-full inline-flex items-center justify-center gap-2 min-h-[44px] text-sm font-bold text-lime-300 cursor-pointer"
-            >
-              <Monitor className="w-4 h-4" aria-hidden="true" />
-              Buka TV Live
-            </button>
-          )}
           <p className="mt-2 text-center text-xs text-blue-100/50">
             Lupa kata sandi? Hubungi Admin Kantor Pertanahan.
           </p>

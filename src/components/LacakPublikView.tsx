@@ -145,14 +145,6 @@ export function LacakPublikView({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={onOpenTvLive}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-800 transition-colors cursor-pointer"
-            >
-              <Monitor className="w-4 h-4 text-blue-800" aria-hidden="true" />
-              <span>TV Live</span>
-            </button>
             {!isAuthenticated && (
               <button
                 type="button"

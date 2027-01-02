@@ -770,7 +770,7 @@ export default function App() {
     );
   }
 
-  if (parsedRawRoute.key === "tv-live") {
+  if (parsedRawRoute.key === "tv-live" && currentUser) {
     return (
       <ErrorBoundary
         variant="fullscreen"
